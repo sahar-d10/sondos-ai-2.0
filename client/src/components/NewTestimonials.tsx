@@ -13,27 +13,35 @@ export default function NewTestimonials() {
         en: 'Al Waha International Hotel'
       },
       text: {
-        ar: 'بفضل منصة سندس، تحسنت تجربة ضيوفنا بشكل ملحوظ. نستقبل الحجوزات والاستفسارات على مدار الساعة بكفاءة عالية.',
-        en: 'Thanks to Sondos platform, our guests\' experience has improved significantly. We receive reservations and inquiries 24/7 with high efficiency.'
+        ar: 'الحمد لله، كانت تجربتنا مع منصة Sondos AI في فندق الواحة الدولية تجربة مميزة أثرت بشكل إيجابي في مستوى خدمة النزلاء وسرعة الاستجابة لاحتياجاتهم. فقد ساعدتنا المنصة في تنظيم الاتصالات وتوثيق الملاحظات ومتابعة الطلبات بفاعلية عالية، مما رفع من مستوى رضا العملاء وجودة الخدمة. كما أبدى فريق الدعم الفني تعاونًا رائعًا واستجابة فورية لأي استفسار أو ملاحظة. نوصي باستخدام المنصة بكل ثقة، فهي شريك حقيقي في الارتقاء بخدمة العملاء.',
+        en: 'Thanks to God, our experience with the Sondos AI platform at Al Waha International Hotel has been exceptional, positively impacting guest service levels and response speed. The platform helped us organize communications, document observations, and follow up on requests with high efficiency, which improved customer satisfaction and service quality. The technical support team showed excellent cooperation and immediate response to any inquiry or note. We recommend using the platform with full confidence, as it is a true partner in elevating customer service.'
       },
       author: {
-        ar: 'مدير العمليات',
-        en: 'Operations Manager'
+        ar: 'محمد العتيبي',
+        en: 'Mohammed Al-Otaibi'
+      },
+      position: {
+        ar: 'المدير العام لفندق الواحة الدولية',
+        en: 'General Manager of Al Waha International Hotel'
       },
       rating: 5
     },
     {
       company: {
-        ar: 'مكتب إدارة الخدمات الحكومية',
-        en: 'Government Services Management Office'
+        ar: 'مكتب إدارة الخدمات',
+        en: 'Services Management Office'
       },
       text: {
-        ar: 'خدمة استثنائية ساعدتنا في تقليل زمن انتظار المواطنين وتحسين جودة الردود على استفساراتهم.',
-        en: 'Exceptional service that helped us reduce citizens\' waiting time and improve the quality of responses to their inquiries.'
+        ar: 'نحن في مكتب ادارة الخدمات نفخر باستخدامنا لمنصة Sondos AI التي أحدثت نقلة نوعية في أسلوب تواصلنا مع المراجعين وتنظيم سير المعاملات اليومية. فقد ساعدتنا المنصة على إدارة المكالمات بكفاءة عالية، وتوفير تقارير دقيقة عن الأداء والاتصالات، مما أسهم في رفع جودة الخدمة وتسريع إنجاز الطلبات. كما قدم فريق الدعم الفني مساندة متميزة على مدار الساعة. نوصي جميع الجهات الحكومية والخاصة بالاستفادة من هذه المنصة الرائدة في مجال الذكاء الاصطناعي وخدمة العملاء.',
+        en: 'We at the Services Management Office are proud to use the Sondos AI platform, which has brought a qualitative shift in our communication style with clients and the organization of daily transactions. The platform helped us manage calls with high efficiency and provide accurate reports on performance and communications, which contributed to improving service quality and accelerating request completion. The technical support team also provided excellent support around the clock. We recommend all government and private entities to benefit from this leading platform in the field of artificial intelligence and customer service.'
       },
       author: {
-        ar: 'مدير خدمة العملاء',
-        en: 'Customer Service Manager'
+        ar: 'سارة الدوسري',
+        en: 'Sarah Al-Dosari'
+      },
+      position: {
+        ar: 'مديرة مكتب إدارة الخدمات',
+        en: 'Director of Services Management Office'
       },
       rating: 5
     }
@@ -69,16 +77,16 @@ export default function NewTestimonials() {
                 ))}
               </div>
 
-              <p className='text-gray-700 text-lg mb-6 leading-relaxed italic'>
+              <p className='text-gray-700 text-base mb-6 leading-relaxed'>
                 "{testimonial.text[locale === 'ar' ? 'ar' : 'en']}"
               </p>
 
               <div className='border-t pt-4'>
                 <p className='font-bold text-gray-900 mb-1'>
-                  {testimonial.company[locale === 'ar' ? 'ar' : 'en']}
+                  {testimonial.author[locale === 'ar' ? 'ar' : 'en']}
                 </p>
                 <p className='text-gray-600 text-sm'>
-                  {testimonial.author[locale === 'ar' ? 'ar' : 'en']}
+                  {testimonial.position[locale === 'ar' ? 'ar' : 'en']}
                 </p>
               </div>
             </div>

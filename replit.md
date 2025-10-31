@@ -2,6 +2,46 @@
 
 This is a multi-page AI voice agent SaaS application built with React, TypeScript, and Vite. The application provides AI-powered phone call automation services for businesses, allowing them to handle customer support, appointment booking, lead qualification, and sales calls through intelligent voice agents. The platform features a modern web interface with multi-language support (8 languages including RTL for Arabic), comprehensive pricing plans, industry-specific solutions, and a white-label offering for partners.
 
+# Recent Changes
+
+## Homepage Redesign (October 31, 2025)
+
+The homepage has been completely redesigned with a sales-focused approach emphasizing AI voice calls for sales and bookings. The new content structure includes:
+
+### New Homepage Sections:
+1. **Hero Section** - Updated with sales-focused headline: "مكالمات ذكاء اصطناعي تزيد مبيعاتك… بدون موظفين وبتكلفة أقل"
+2. **What Our System Offers** (🎧 ماذا يقدم نظامنا؟) - 5 key features: instant calling, appointment booking, reminders, customer reactivation, and analytics
+3. **Why Voice AI Matters** (💡 لماذا الذكاء الصوتي مهم اليوم؟) - Customer behavior insights
+4. **Results Section** (🚀 النتيجة) - Showcases more bookings, customers, and revenue
+5. **Target Audience** (👥 لمن هذا النظام؟) - Lists 6 business types: medical clinics, salons, gyms, real estate, home services, schools
+6. **Trust & Security** (🛡️ الثقة والأمان) - Highlights data protection and privacy
+7. **Smart Dashboard** (📈 لوحة تحكم ذكية) - Analytics and reporting features
+8. **Natural Voice** (🎤 صوت طبيعي 100%) - Emphasizes conversational AI quality
+9. **Final CTA** (🔥 ابدأ الآن) - Strong call-to-action with gradient background
+
+### New Components Created:
+- `client/src/components/WhyVoiceAI.tsx` - Why voice AI matters section
+- `client/src/components/ResultsSection.tsx` - Results showcase with icons
+- `client/src/components/TargetAudience.tsx` - Target business types
+- `client/src/components/TrustSecurity.tsx` - Security and trust features
+- `client/src/components/SmartDashboard.tsx` - Dashboard capabilities
+- `client/src/components/NaturalVoice.tsx` - Natural voice AI features
+- `client/src/components/FinalCTA.tsx` - Final call-to-action section
+
+### Updated Components:
+- `client/src/components/Hero.tsx` - New sales-focused headline and CTA buttons
+- `client/src/components/CoreFeatures.tsx` - Updated to 5 system features instead of general features
+- `client/src/pages/Home.tsx` - Restructured to use all new sections
+
+All components maintain the established design patterns with RTL support, responsive layouts, gradient backgrounds, Lucide React icons, and hover animations.
+
+## Services Page Update (October 31, 2025)
+
+Renamed "القطاعات" (Sectors) to "خدماتنا" (Our Services) across:
+- Navigation menu
+- Industries/Services page
+- All translation files
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.

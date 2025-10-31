@@ -1,55 +1,50 @@
-import { lazy, Suspense } from 'react'
 import Hero from '@/components/Hero'
-import WhatIsSondos from '@/components/WhatIsSondos'
 import CoreFeatures from '@/components/CoreFeatures'
-import NewUseCases from '@/components/NewUseCases'
-import WhySondos from '@/components/WhySondos'
-import CTASection from '@/components/CTASection'
-import AboutTrust from '@/components/AboutTrust'
+import WhyVoiceAI from '@/components/WhyVoiceAI'
+import ResultsSection from '@/components/ResultsSection'
+import TargetAudience from '@/components/TargetAudience'
+import TrustSecurity from '@/components/TrustSecurity'
+import SmartDashboard from '@/components/SmartDashboard'
+import NaturalVoice from '@/components/NaturalVoice'
+import FinalCTA from '@/components/FinalCTA'
 import NewTestimonials from '@/components/NewTestimonials'
-import BlogTeaser from '@/components/BlogTeaser'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import SEOHead from '@/components/SEOHead'
 
-import LoadingSkeleton from '@/components/LoadingSkeleton'
-import { useLanguage } from '@/hooks/useLanguage'
-import { messages } from '@/lib/messages'
-
 export default function Home() {
-  const { locale } = useLanguage()
-  const t = messages[locale as keyof typeof messages] || messages.en
-
-
   return (
     <>
       <SEOHead page="home" />
       
-      {/* Hero Section */}
+      {/* Hero Section - مكالمات ذكاء اصطناعي تزيد مبيعاتك */}
       <Hero />
 
-      {/* What is Sondos */}
-      <WhatIsSondos />
-
-      {/* Core Features */}
+      {/* What Our System Offers - ماذا يقدم نظامنا؟ */}
       <CoreFeatures />
 
-      {/* Use Cases / Sectors */}
-      <NewUseCases />
+      {/* Why Voice AI Matters - لماذا الذكاء الصوتي مهم اليوم؟ */}
+      <WhyVoiceAI />
 
-      {/* Why Sondos */}
-      <WhySondos />
+      {/* Results - النتيجة */}
+      <ResultsSection />
 
-      {/* CTA Section */}
-      <CTASection />
+      {/* Target Audience - لمن هذا النظام؟ */}
+      <TargetAudience />
 
-      {/* About / Trust */}
-      <AboutTrust />
+      {/* Trust & Security - الثقة والأمان */}
+      <TrustSecurity />
+
+      {/* Smart Dashboard - لوحة تحكم ذكية */}
+      <SmartDashboard />
+
+      {/* Natural Voice - صوت طبيعي 100% */}
+      <NaturalVoice />
 
       {/* Testimonials */}
       <NewTestimonials />
 
-      {/* Blog Teaser */}
-      <BlogTeaser />
+      {/* Final CTA - ابدأ الآن */}
+      <FinalCTA />
 
       {/* WhatsApp Floating Button */}
       <WhatsAppButton />

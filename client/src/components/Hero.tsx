@@ -96,20 +96,15 @@ export default function Hero() {
               aria-level={1}
             >
               <span className='text-gradient-primary block mb-4'>
-                {locale === 'ar' ? 'حوّل مكالماتك إلى تجربة ذكية وآلية بالكامل' : 'Transform your calls into a fully intelligent and automated experience'}
+                {locale === 'ar' ? 'مكالمات ذكاء اصطناعي تزيد مبيعاتك… بدون موظفين وبتكلفة أقل' : 'AI Calls That Increase Your Sales… Without Employees and at Lower Cost'}
               </span>
             </h1>
-
-            {/* Subtitle */}
-            <h2 className='text-responsive-2xl sm:text-responsive-3xl font-semibold text-gray-700 mb-4'>
-              {locale === 'ar' ? 'سندس – مساعدك الذكي للمكالمات الهاتفية' : 'Sondos – Your intelligent phone assistant'}
-            </h2>
 
             {/* Description */}
             <p className='text-responsive-lg sm:text-responsive-xl text-gray-600 max-w-3xl mx-auto leading-relaxed'>
               {locale === 'ar'
-                ? 'استقبل مكالمات عملائك، وأجب عليهم آليًا بصوتٍ طبيعي، على مدار الساعة.'
-                : 'Receive your customers\' calls and answer them automatically with a natural voice, around the clock.'}
+                ? 'نظام اتصال ذكي يتصل بعملائك، يتحدث بصوت طبيعي، يفهم نية العميل، ويحوّلهم لحجوزات ومبيعات — تلقائيًا.'
+                : 'An intelligent calling system that calls your customers, speaks naturally, understands customer intent, and converts them to bookings and sales — automatically.'}
             </p>
 
 
@@ -146,10 +141,10 @@ export default function Hero() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                aria-label={locale === 'ar' ? 'جرّب الآن' : 'Try it now'}
+                aria-label={locale === 'ar' ? 'جرّب مجانًا' : 'Try it for free'}
               >
                 <Play className='h-5 w-5' aria-hidden="true" />
-                {locale === 'ar' ? 'جرّبه الآن' : 'Try it Now'}
+                {locale === 'ar' ? 'جرّبه مجانًا' : 'Try it for Free'}
               </Button>
               
               <Button
@@ -161,9 +156,9 @@ export default function Hero() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                aria-label={locale === 'ar' ? 'احجز عرضًا توضيحيًا' : 'Book a demo'}
+                aria-label={locale === 'ar' ? 'شاهد تجربة صوت الذكاء' : 'Watch AI Voice Demo'}
               >
-                {locale === 'ar' ? 'احجز عرضًا توضيحيًا' : 'Book a Demo'}
+                {locale === 'ar' ? 'شاهد تجربة صوت الذكاء' : 'Watch AI Voice Demo'}
               </Button>
             </div>
 

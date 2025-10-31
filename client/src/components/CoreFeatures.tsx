@@ -1,69 +1,69 @@
 import Container from './Container'
 import Section from './Section'
 import { useLanguage } from '@/hooks/useLanguage'
-import { Zap, Globe2, Workflow, BarChart3, TrendingDown } from 'lucide-react'
+import { Phone, Calendar, Bell, RefreshCw, BarChart3 } from 'lucide-react'
 
 export default function CoreFeatures() {
   const { locale } = useLanguage()
 
   const features = [
     {
-      icon: Zap,
+      icon: Phone,
       title: {
-        ar: 'رد تلقائي فوري على المكالمات',
-        en: 'Instant Automatic Call Response'
+        ar: 'يتصل بعملائك فورًا',
+        en: 'Calls Your Customers Instantly'
       },
       description: {
-        ar: 'بدون انتظار أو طوابير',
-        en: 'No waiting or queues'
+        ar: 'اتصال تلقائي بقاعدة عملائك دون تأخير',
+        en: 'Automatic connection with your customer base without delay'
       },
       color: 'blue'
     },
     {
-      icon: Globe2,
+      icon: Calendar,
       title: {
-        ar: 'فهم كل اللغات واللهجات',
-        en: 'Understand All Languages and Dialects'
+        ar: 'يحجز المواعيد ويؤكدها',
+        en: 'Books and Confirms Appointments'
       },
       description: {
-        ar: 'حديثٌ سلس ومريح',
-        en: 'Smooth and comfortable conversation'
+        ar: 'جدولة تلقائية وتأكيد فوري للحجوزات',
+        en: 'Automatic scheduling and instant booking confirmation'
       },
       color: 'purple'
     },
     {
-      icon: Workflow,
+      icon: Bell,
       title: {
-        ar: 'تكامل سهل مع أنظمة شركتك',
-        en: 'Easy Integration with Your Systems'
+        ar: 'يذكّر بالمواعيد وينفّذ المتابعات',
+        en: 'Reminds and Follows Up'
       },
       description: {
-        ar: 'إدارة العملاء، واتساب، البريد الإلكتروني…',
-        en: 'CRM, WhatsApp, Email, and more...'
+        ar: 'تذكير تلقائي ومتابعة مستمرة مع العملاء',
+        en: 'Automatic reminders and continuous customer follow-up'
       },
       color: 'green'
     },
     {
-      icon: BarChart3,
+      icon: RefreshCw,
       title: {
-        ar: 'لوحة تحكم وتحليلات قوية',
-        en: 'Powerful Dashboard and Analytics'
+        ar: 'يعيد تفعيل العملاء غير المتجاوبين',
+        en: 'Re-engages Inactive Customers'
       },
       description: {
-        ar: 'تتبّع الأداء، مؤشرات الجودة، وتقارير مفصلة',
-        en: 'Track performance, quality metrics, and detailed reports'
+        ar: 'استعادة العملاء القدامى وتحويلهم لمبيعات جديدة',
+        en: 'Recover old customers and convert them to new sales'
       },
       color: 'orange'
     },
     {
-      icon: TrendingDown,
+      icon: BarChart3,
       title: {
-        ar: 'تقليل تكاليف التشغيل',
-        en: 'Reduce Operating Costs'
+        ar: 'يقيس النتائج ويعطيك تقارير دقيقة',
+        en: 'Measures Results with Accurate Reports'
       },
       description: {
-        ar: 'تحسين تجربة العملاء',
-        en: 'Improve customer experience'
+        ar: 'تحليلات شاملة وتقارير مفصلة لكل مكالمة',
+        en: 'Comprehensive analytics and detailed reports for every call'
       },
       color: 'red'
     }
@@ -81,16 +81,16 @@ export default function CoreFeatures() {
   }
 
   return (
-    <Section className='bg-white'>
+    <Section className='bg-gradient-to-b from-gray-50 to-white'>
       <Container>
         <div className='text-center mb-12'>
           <h2 className='text-responsive-3xl sm:text-responsive-4xl font-bold mb-4 text-gray-900'>
-            {locale === 'ar' ? 'المزايا الأساسية' : 'Core Features'}
+            {locale === 'ar' ? '🎧 ماذا يقدم نظامنا؟' : '🎧 What Does Our System Offer?'}
           </h2>
-          <p className='text-responsive-lg text-gray-600 max-w-2xl mx-auto'>
+          <p className='text-responsive-lg text-gray-600 max-w-2xl mx-auto mb-8'>
             {locale === 'ar'
-              ? 'اكتشف مزايا منصة سندس التي تجعلها الخيار الأمثل لإدارة مكالماتك'
-              : 'Discover the features that make Sondos the optimal choice for managing your calls'}
+              ? 'كل هذا بدون موظفين… وبدون إدارة… وبتكلفة أقل من موظف واحد.'
+              : 'All this without employees… without management… and at a cost less than one employee.'}
           </p>
         </div>
 

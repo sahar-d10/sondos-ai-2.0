@@ -12,7 +12,6 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import SEOHead from '@/components/SEOHead'
 
 // Lazy load components below the fold for better performance
-const StatsSection = lazy(() => import('@/components/StatsSection'))
 const Faq = lazy(() => import('@/components/Faq'))
 
 import LoadingSkeleton from '@/components/LoadingSkeleton'
@@ -30,11 +29,6 @@ export default function Home() {
       
       {/* Hero Section */}
       <Hero />
-
-      {/* Social Proof (Stats) */}
-      <Suspense fallback={<LoadingSkeleton type='section' />}>
-        <StatsSection />
-      </Suspense>
 
       {/* What is Sondos */}
       <WhatIsSondos />

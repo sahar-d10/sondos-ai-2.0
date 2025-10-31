@@ -4,16 +4,16 @@
 export const seoContent = {
   home: {
     title: {
-      en: 'Sondos AI - Intelligent Voice Agents for Business',
-      ar: 'سندس AI - وكلاء صوت ذكيون للأعمال'
+      en: 'Sondos AI - Transform Your Calls into Intelligent Automated Experience',
+      ar: 'سندس AI - حوّل مكالماتك إلى تجربة ذكية وآلية بالكامل'
     },
     description: {
-      en: 'Transform your business with AI-powered voice agents. Automate customer calls, improve efficiency, and boost customer satisfaction.',
-      ar: 'حول عملك مع وكلاء الصوت المدعومين بالذكاء الاصطناعي. أتمتة مكالمات العملاء وتحسين الكفاءة وتعزيز رضا العملاء.'
+      en: 'Sondos - Your intelligent phone assistant. Receive customer calls and respond automatically with natural voice, 24/7. Supporting 40+ languages with advanced AI technology.',
+      ar: 'سندس – مساعدك الذكي للمكالمات الهاتفية. استقبل مكالمات عملائك، وأجب عليهم آليًا بصوتٍ طبيعي، على مدار الساعة. دعم 40+ لغة بتقنية ذكاء اصطناعي متطورة.'
     },
     keywords: {
-      en: 'AI voice agents, automated calling, business automation, customer service, voice AI',
-      ar: 'وكلاء صوت ذكيون، اتصال آلي، أتمتة الأعمال، خدمة العملاء، ذكاء اصطناعي صوتي'
+      en: 'AI voice assistant, automated phone calls, intelligent call management, customer service automation, 40 languages support, voice AI, business phone automation',
+      ar: 'مساعد صوتي ذكي، مكالمات هاتفية آلية، إدارة المكالمات الذكية، أتمتة خدمة العملاء، دعم 40 لغة، ذكاء اصطناعي صوتي، أتمتة الهاتف التجاري'
     }
   },
   about: {

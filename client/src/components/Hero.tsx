@@ -96,20 +96,20 @@ export default function Hero() {
               aria-level={1}
             >
               <span className='text-gradient-primary block mb-4'>
-                {locale === 'ar' ? 'ولا مكالمة تروح عليك' : 'Never miss a call'}
-              </span>
-              <span className='text-gradient-accent block'>
-                {locale === 'ar'
-                  ? 'وكلاؤنا بالذكاء الاصطناعي دايمًا يردّون'
-                  : 'AI voice agents that always answer'}
+                {locale === 'ar' ? 'حوّل مكالماتك إلى تجربة ذكية وآلية بالكامل' : 'Transform your calls into a fully intelligent and automated experience'}
               </span>
             </h1>
 
             {/* Subtitle */}
+            <h2 className='text-responsive-2xl sm:text-responsive-3xl font-semibold text-gray-700 mb-4'>
+              {locale === 'ar' ? 'سندس – مساعدك الذكي للمكالمات الهاتفية' : 'Sondos – Your intelligent phone assistant'}
+            </h2>
+
+            {/* Description */}
             <p className='text-responsive-lg sm:text-responsive-xl text-gray-600 max-w-3xl mx-auto leading-relaxed'>
               {locale === 'ar'
-                ? 'سندس AI يحول مكالماتك إلى تجربة ذكية ومتطورة. وكلاؤنا بالذكاء الاصطناعي يجيبون على كل مكالمة، 24/7، باحترافية عالية وطبيعية'
-                : 'Sondos AI transforms your calls into an intelligent, advanced experience. Our AI agents answer every call, 24/7, with high professionalism and natural conversation'}
+                ? 'استقبل مكالمات عملائك، وأجب عليهم آليًا بصوتٍ طبيعي، على مدار الساعة.'
+                : 'Receive your customers\' calls and answer them automatically with a natural voice, around the clock.'}
             </p>
 
 
@@ -146,21 +146,24 @@ export default function Hero() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                aria-label={locale === 'ar' ? 'تسجيل الدخول إلى تطبيق سندس AI' : 'Sign in to Sondos AI app'}
+                aria-label={locale === 'ar' ? 'جرّب الآن' : 'Try it now'}
               >
                 <Play className='h-5 w-5' aria-hidden="true" />
-                {locale === 'ar' ? 'جرب مجاناً' : 'Try Free Demo'}
+                {locale === 'ar' ? 'جرّبه الآن' : 'Try it Now'}
               </Button>
               
               <Button
-                href="/how-it-works"
                 variant="secondary"
                 size="lg"
                 className='btn-responsive touch-target'
-                onClick={() => trackEvent('cta_clicked', 'engagement', 'learn_more')}
-                aria-label={locale === 'ar' ? 'تعرف على كيفية عمل سندس AI' : 'Learn how Sondos AI works'}
+                onClick={() => {
+                  trackEvent('cta_clicked', 'engagement', 'book_demo')
+                  setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
+                  setShowWidget(true)
+                }}
+                aria-label={locale === 'ar' ? 'احجز عرضًا توضيحيًا' : 'Book a demo'}
               >
-                {locale === 'ar' ? 'كيف يعمل؟' : 'How it works?'}
+                {locale === 'ar' ? 'احجز عرضًا توضيحيًا' : 'Book a Demo'}
               </Button>
             </div>
 

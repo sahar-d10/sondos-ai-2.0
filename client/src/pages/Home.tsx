@@ -1,22 +1,20 @@
 import { lazy, Suspense } from 'react'
 import Hero from '@/components/Hero'
-import ProblemsSection from '@/components/ProblemsSection'
-import SolutionSection from '@/components/SolutionSection'
-import HowItWorksSection from '@/components/HowItWorksSection'
+import WhatIsSondos from '@/components/WhatIsSondos'
+import CoreFeatures from '@/components/CoreFeatures'
+import NewUseCases from '@/components/NewUseCases'
+import WhySondos from '@/components/WhySondos'
+import CTASection from '@/components/CTASection'
+import AboutTrust from '@/components/AboutTrust'
+import NewTestimonials from '@/components/NewTestimonials'
+import BlogTeaser from '@/components/BlogTeaser'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import SEOHead from '@/components/SEOHead'
-import { trackEvent } from '@/lib/analytics-helpers'
 
 // Lazy load components below the fold for better performance
 const StatsSection = lazy(() => import('@/components/StatsSection'))
-const TestimonialsSection = lazy(() => import('@/components/TestimonialsSection'))
-const FeatureRow = lazy(() => import('@/components/FeatureRow'))
-const UseCases = lazy(() => import('@/components/UseCases'))
-const EnhancedPricingSection = lazy(() => import('@/components/EnhancedPricingSection'))
-const Integrations = lazy(() => import('@/components/Integrations'))
 const Faq = lazy(() => import('@/components/Faq'))
 
-import Container from '@/components/Container'
-import Section from '@/components/Section'
 import LoadingSkeleton from '@/components/LoadingSkeleton'
 import { useLanguage } from '@/hooks/useLanguage'
 import { messages } from '@/lib/messages'
@@ -29,7 +27,8 @@ export default function Home() {
   return (
     <>
       <SEOHead page="home" />
-      {/* Hero */}
+      
+      {/* Hero Section */}
       <Hero />
 
       {/* Social Proof (Stats) */}
@@ -37,39 +36,37 @@ export default function Home() {
         <StatsSection />
       </Suspense>
 
-      {/* Problems → Solution */}
-      <ProblemsSection />
-      <SolutionSection />
+      {/* What is Sondos */}
+      <WhatIsSondos />
 
-      {/* Features Grid */}
-      <FeatureRow />
+      {/* Core Features */}
+      <CoreFeatures />
 
-      {/* How it works */}
-      <HowItWorksSection />
+      {/* Use Cases / Sectors */}
+      <NewUseCases />
 
+      {/* Why Sondos */}
+      <WhySondos />
 
-      {/* Use cases */}
-      <UseCases />
+      {/* CTA Section */}
+      <CTASection />
 
-      {/* Integrations */}
-      <Suspense fallback={<LoadingSkeleton type='section' />}>
-        <Integrations />
-      </Suspense>
+      {/* About / Trust */}
+      <AboutTrust />
 
       {/* Testimonials */}
-      <Suspense fallback={<LoadingSkeleton type='testimonial' />}>
-        <TestimonialsSection />
-      </Suspense>
+      <NewTestimonials />
 
-      {/* Pricing */}
-      <Suspense fallback={<LoadingSkeleton type='pricing' />}>
-        <EnhancedPricingSection />
-      </Suspense>
+      {/* Blog Teaser */}
+      <BlogTeaser />
 
       {/* FAQ */}
       <Suspense fallback={<LoadingSkeleton type='section' />}>
         <Faq />
       </Suspense>
+
+      {/* WhatsApp Floating Button */}
+      <WhatsAppButton />
     </>
   )
 }

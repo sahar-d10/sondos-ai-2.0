@@ -63,28 +63,6 @@ The About Us page has been completely redesigned with sales-focused messaging th
 
 All sections maintain consistent design with gradient backgrounds, icon integration, RTL support, and modern card layouts using Lucide React icons.
 
-## Pricing Page Redesign (October 31, 2025)
-
-The Pricing page has been completely redesigned with simplified, sales-focused Arabic content. The new structure includes:
-
-### New Pricing Page Structure:
-1. **Hero Section** - "صفحة الأسعار" with headline: "خطط تناسب كل مرحلة — وهدفها واحد: تنمية مبيعاتك 🚀" and subtitle "جرّب مجانًا — بدون بطاقة بنكية"
-2. **Three Pricing Plans**:
-   - **خطة البداية** (⭐ Starter Plan) - 300 monthly calls, 120 SAR/month, "ابدأ التجربة مجانًا" button
-   - **خطة النمو** (🔥 Growth Plan - Most Popular) - 1,000 monthly calls, 390 SAR/month, "ابدأ الآن" button
-   - **خطة المؤسسات** (🏢 Enterprise Plan) - Unlimited calls, custom pricing, "احجز استشارة" button
-3. **All Plans Include** (✅ كل الخطط تشمل) - 4 features: Arabic voice AI, advanced reports, technical support, free updates
-4. **Final CTA Section** - Strong call-to-action "جاهز للبدء؟ 🚀" with free trial emphasis
-
-### Content Highlights:
-- Simplified from complex 4-plan structure to 3 focused plans
-- Clear pricing: 120 SAR, 390 SAR, and custom pricing
-- Emphasis on call volume (300, 1,000, unlimited)
-- Arabic-first messaging with RTL support
-- Removed complex comparison tables and stats for cleaner, sales-focused approach
-
-The page maintains the established design patterns with gradient backgrounds, card layouts, Lucide React icons, and full mobile responsiveness. Enterprise plan button links to WhatsApp for consultation.
-
 # User Preferences
 
 Preferred communication style: Simple, everyday language.

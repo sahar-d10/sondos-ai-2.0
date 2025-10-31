@@ -42,6 +42,27 @@ Renamed "القطاعات" (Sectors) to "خدماتنا" (Our Services) across:
 - Industries/Services page
 - All translation files
 
+## About Us Page Redesign (October 31, 2025)
+
+The About Us page has been completely redesigned with sales-focused messaging that emphasizes AI voice agents as 24/7 employees. The new content structure includes:
+
+### New About Us Structure:
+1. **Hero Section** - "من نحن — Sondos AI" with powerful value proposition: "نجعل كل شركة عندها موظف مبيعات يعمل 24/7 — بدون راتب"
+2. **Beliefs Section** (نؤمن أن:) - 4 core beliefs about customer communication and AI automation
+3. **FAQ Section** (❓ الأسئلة الشائعة) - 5 common questions with detailed answers
+4. **Features Section** (⚙️ المزايا) - 8 key platform features in grid layout
+5. **Use Cases Section** (🏆 الاستخدامات) - 7 business types that benefit from the platform
+6. **CTA Section** - Strong call-to-action "خل الذكاء يصير موظفك الأفضل 🔥" with benefits showcase
+
+### Content Highlights:
+- Sales-focused messaging: "يتصل — يقنع — يحجز — يتابع… تلقائيًا"
+- Technical + business expertise positioning
+- Emphasis on 24/7 availability without salaries
+- Natural voice AI that understands dialects
+- Direct benefits: increase bookings, recover customers, save time
+
+All sections maintain consistent design with gradient backgrounds, icon integration, RTL support, and modern card layouts using Lucide React icons.
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.

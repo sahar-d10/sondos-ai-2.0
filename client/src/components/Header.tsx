@@ -39,8 +39,8 @@ export default function Header() {
     { 
       type: 'link', 
       href: '/industries', 
-      label: locale === 'ar' ? 'القطاعات' : 'Industries',
-      ariaLabel: locale === 'ar' ? 'القطاعات' : 'Industries'
+      label: locale === 'ar' ? 'خدماتنا' : 'Our Services',
+      ariaLabel: locale === 'ar' ? 'خدماتنا' : 'Our Services'
     },
     { 
       type: 'link', 

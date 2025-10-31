@@ -62,11 +62,11 @@ export default function NewUseCases() {
       <Container>
         <div className='text-center mb-12'>
           <h2 className='text-responsive-3xl sm:text-responsive-4xl font-bold mb-4 text-gray-900'>
-            {locale === 'ar' ? 'حالات الاستخدام / القطاعات' : 'Use Cases / Sectors'}
+            {locale === 'ar' ? 'حالات الاستخدام' : 'Use Cases'}
           </h2>
           <p className='text-responsive-lg text-gray-600 max-w-2xl mx-auto'>
             {locale === 'ar'
-              ? 'منصة سندس تخدم مختلف القطاعات بحلول ذكية ومتخصصة'
+              ? 'منصة سندس تخدم مختلف المجالات بحلول ذكية ومتخصصة'
               : 'Sondos platform serves various sectors with intelligent and specialized solutions'}
           </p>
         </div>

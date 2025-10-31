@@ -785,7 +785,7 @@ export const messages = {
      */
     nav: {
       solution: 'الحلول',
-      industries: 'القطاعات',
+      industries: 'خدماتنا',
       pricing: 'الأسعار',
       whiteLabel: 'العلامة البيضاء',
       resources: 'الموارد',

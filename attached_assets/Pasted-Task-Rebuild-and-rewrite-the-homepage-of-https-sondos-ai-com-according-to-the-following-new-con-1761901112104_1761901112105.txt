@@ -1,0 +1,126 @@
+Task:
+Rebuild and rewrite the homepage of https://sondos-ai.com/
+ according to the following new content and structure.
+Maintain modern SaaS AI design, Arabic RTL layout, responsive UI, and polished professional styling.
+
+Use Tailwind CSS (or similar framework already used) and keep the site performance, SEO, and animations.
+Include CTA buttons, icons, hero section, testimonials, features grid, and contact section.
+
+New Homepage Content to implement:
+🟣 Hero Section
+
+Title:
+حوّل مكالماتك إلى تجربة ذكية وآلية بالكامل
+
+Subtitle:
+سندس – مساعدك الذكي للمكالمات الهاتفية
+
+Description:
+استقبل مكالمات عملائك، وأجب عليهم آليًا بصوتٍ طبيعي، على مدار الساعة.
+
+Buttons:
+[جرّبه الآن] [احجز عرضًا توضيحيًا]
+
+🟣 What is Sondos AI
+
+Title: ما هي منصة سندس؟
+Description:
+منصة سندس هي نظام ذكاء اصطناعي متطور متخصص في إدارة المكالمات الصوتية بشكل ذكي وسلس.
+تتحدث 40 لغة، وتتعامل مع العملاء أفضل من فريق كامل وبشكل أسرع، وأتقن، وبأقل تكاليف.
+انطلق بمشروعك بثقة، ودع "سندس" تتولى القيادة.
+
+🟣 Core Features
+
+Title: المزايا الأساسية
+
+رد تلقائي فوري على المكالمات — بدون انتظار أو طوابير.
+
+فهم كل اللغات واللهجات — حديثٌ سلس ومريح.
+
+تكامل سهل مع أنظمة شركتك (إدارة العملاء، واتساب، البريد الإلكتروني…).
+
+لوحة تحكم وتحليلات قوية — تتبّع الأداء، مؤشرات الجودة، وتقارير مفصلة.
+
+تقليل تكاليف التشغيل وتحسين تجربة العملاء.
+
+🟣 Use Cases
+
+Title: حالات الاستخدام / القطاعات
+
+العيادات والمستشفيات: تذكير المواعيد تلقائيًا وتقليل زمن الانتظار.
+
+شركات التأمين والبنوك: الرد على الاستفسارات العامة على مدار الساعة.
+
+التجارة الإلكترونية: إدارة مكالمات العملاء وتأكيد الطلبات.
+
+مراكز الاتصال: أتمتة المكالمات الروتينية ليركّز فريقك على المهام المعقدة.
+
+🟣 Why Sondos
+
+Title: لماذا تختار منصة سندس؟
+
+فريق عالمي بخبرة استثنائية
+
+تقنيات تدعم 40+ لغة
+
+أعلى درجات الأمان والامتثال
+
+دعم فني 24/7
+
+انطلاق سريع وسهل
+
+🟣 CTA Section
+
+Title: لا تتأخر
+جرّب النسخة التجريبية المجانية الآن
+
+Button: [تواصل معنا الآن]
+
+🟣 About / Trust
+
+Title: من نحن
+نحن في منصة سندس فريق من المهندسين والمطورين والمستشارين المتخصصين في الذكاء الاصطناعي ومعالجة اللغات.
+نؤمن أن النجاح يقاس بتحقيق نتائج حقيقية لأعمالك.
+
+🟣 Testimonials
+
+✅ فندق الواحة الدولية
+✅ مكتب إدارة الخدمات الحكومية
+
+(نصوص العملاء كما في الرسالة)
+
+🟣 Blog Teaser
+
+تابع أحدث مقالاتنا:
+
+كيف تقلل تكاليف خدمة العملاء باستخدام المساعد الصوتي؟
+
+أفضل ممارسات الذكاء الاصطناعي في الاتصالات.
+
+مستقبل الأتمتة في تجربة العملاء.
+
+Important Requirements
+
+RTL Arabic layout
+
+Add soft animations
+
+Clean icons + modern sections like SaaS landing pages
+
+Add sticky top navbar with CTAs
+
+Add WhatsApp floating button
+
+SEO meta tags + OG tags
+
+Fast loading, mobile-friendly
+
+Output expected
+
+Updated homepage code
+
+HTML + CSS + JS (same structure you already use)
+
+Replace old content with new sections
+
+Push changes to project

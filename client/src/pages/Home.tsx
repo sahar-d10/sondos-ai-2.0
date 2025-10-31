@@ -11,9 +11,6 @@ import BlogTeaser from '@/components/BlogTeaser'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import SEOHead from '@/components/SEOHead'
 
-// Lazy load components below the fold for better performance
-const Faq = lazy(() => import('@/components/Faq'))
-
 import LoadingSkeleton from '@/components/LoadingSkeleton'
 import { useLanguage } from '@/hooks/useLanguage'
 import { messages } from '@/lib/messages'
@@ -53,11 +50,6 @@ export default function Home() {
 
       {/* Blog Teaser */}
       <BlogTeaser />
-
-      {/* FAQ */}
-      <Suspense fallback={<LoadingSkeleton type='section' />}>
-        <Faq />
-      </Suspense>
 
       {/* WhatsApp Floating Button */}
       <WhatsAppButton />

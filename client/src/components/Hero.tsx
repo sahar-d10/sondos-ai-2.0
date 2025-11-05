@@ -132,34 +132,6 @@ export default function Hero() {
                 {locale === 'ar' ? 'شاهد تجربة صوت الذكاء' : 'Watch AI Voice Demo'}
               </Button>
             </div>
-
-            {/* Stats */}
-            <div className='grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 pt-8 max-w-2xl mx-auto'>
-              <div className='text-center'>
-                <div className='text-responsive-2xl sm:text-responsive-3xl font-bold text-primary'>
-                  99.9%
-                </div>
-                <div className='text-responsive-sm text-gray-600'>
-                  {locale === 'ar' ? 'معدل الاستجابة' : 'Response Rate'}
-                </div>
-              </div>
-              <div className='text-center'>
-                <div className='text-responsive-2xl sm:text-responsive-3xl font-bold text-primary'>
-                  24/7
-                </div>
-                <div className='text-responsive-sm text-gray-600'>
-                  {locale === 'ar' ? 'خدمة متواصلة' : 'Always Available'}
-                </div>
-              </div>
-              <div className='text-center sm:col-span-1 col-span-2'>
-                <div className='text-responsive-2xl sm:text-responsive-3xl font-bold text-primary'>
-                  50K+
-                </div>
-                <div className='text-responsive-sm text-gray-600'>
-                  {locale === 'ar' ? 'مكالمة يومياً' : 'Calls Daily'}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 

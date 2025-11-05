@@ -32,8 +32,7 @@ export default function VideoSection() {
                 transition-shadow duration-300
               "
               style={{
-                maxHeight: '600px',
-                objectFit: 'cover'
+                objectFit: 'contain'
               }}
             />
           </div>

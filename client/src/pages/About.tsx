@@ -2,116 +2,130 @@ import Container from '@/components/Container'
 import Section from '@/components/Section'
 import { useLanguage } from '@/hooks/useLanguage'
 import SEOHead from '@/components/SEOHead'
+import { useInView } from 'react-intersection-observer'
 import { 
   Sparkles,
-  TrendingUp,
-  Mic,
-  BarChart3,
-  CheckCircle2,
-  MessageCircle,
-  Users,
-  Lightbulb,
-  Zap,
-  Clock,
-  Target,
-  Brain,
   Phone,
-  Calendar,
-  Heart,
-  Scissors,
-  Dumbbell,
-  Home,
-  Briefcase,
-  GraduationCap,
+  DollarSign,
+  Clock,
+  Globe,
+  BarChart3,
+  Link2,
+  PhoneCall,
   Building2,
-  HelpCircle
+  Stethoscope,
+  UtensilsCrossed,
+  ShoppingBag,
+  Settings,
+  MessageSquare,
+  CheckCircle2,
+  PlayCircle
 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useState } from 'react'
 
 export default function About() {
   const { locale } = useLanguage()
   const isArabic = locale === 'ar'
+  const [showWidget, setShowWidget] = useState(false)
+  const [widgetUrl, setWidgetUrl] = useState('')
 
-  const beliefs = [
+  const { ref: heroRef, inView: heroInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
+
+  const { ref: featuresRef, inView: featuresInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
+
+  const { ref: benefitsRef, inView: benefitsInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
+
+  const { ref: useCasesRef, inView: useCasesInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
+
+  const { ref: stepsRef, inView: stepsInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
+
+  const benefits = [
+    {
+      icon: Clock,
+      title: { ar: 'رد فوري على المكالمات 24/7', en: 'Instant response to calls 24/7' }
+    },
+    {
+      icon: DollarSign,
+      title: { ar: 'تقليل التكلفة التشغيلية حتى 70%', en: 'Reduce operating costs by up to 70%' }
+    },
     {
       icon: Sparkles,
-      text: { ar: 'المستقبل للتواصل الذكي', en: 'The future belongs to intelligent communication' }
+      title: { ar: 'تحسين سرعة الرد وتجربة العميل', en: 'Improve response speed and customer experience' }
     },
     {
-      icon: Phone,
-      text: { ar: 'المكالمات أهم قناة بيع', en: 'Calls are the most important sales channel' }
-    },
-    {
-      icon: MessageCircle,
-      text: { ar: 'السوق العربي يحتاج حلول بلغته ولهجته', en: 'The Arabic market needs solutions in its language and dialect' }
-    }
-  ]
-
-  const faqs = [
-    {
-      question: { ar: 'هل الذكاء الصوتي فعلاً يفهم ويتكلم طبيعي؟', en: 'Does voice AI really understand and speak naturally?' },
-      answer: { ar: 'نعم. الذكاء يفهم سياق الكلام ويرد بصوت طبيعي عربي.', en: 'Yes. The AI understands context and responds with natural Arabic voice.' }
-    },
-    {
-      question: { ar: 'هل يقدر يحجز مواعيد؟', en: 'Can it book appointments?' },
-      answer: { ar: 'أكيد — يربط مع نظام مواعيدك ويأكد الحجز.', en: 'Of course — it connects with your appointment system and confirms bookings.' }
-    },
-    {
-      question: { ar: 'هل يحتاج تدريب؟', en: 'Does it need training?' },
-      answer: { ar: 'ولا دقيقة تدريب — جاهز للاستخدام.', en: 'Not even a minute of training — ready to use.' }
-    },
-    {
-      question: { ar: 'هل يشتغل مع الواتساب أو SMS؟', en: 'Does it work with WhatsApp or SMS?' },
-      answer: { ar: 'نعم، تذكيرات ومتابعات متعددة القنوات.', en: 'Yes, multi-channel reminders and follow-ups.' }
-    },
-    {
-      question: { ar: 'كيف أبدأ؟', en: 'How do I start?' },
-      answer: { ar: 'سجّل، جرّب الخدمة مجانًا، وحدد سيناريو المكالمات… والباقي علينا.', en: 'Sign up, try the service for free, define your call scenario… and leave the rest to us.' }
-    }
-  ]
-
-  const features = [
-    {
-      icon: Mic,
-      title: { ar: 'صوت طبيعي يفهم اللهجة', en: 'Natural voice that understands dialects' }
+      icon: Globe,
+      title: { ar: 'دعم للهجات العربية الخليجية', en: 'Support for Gulf Arabic dialects' }
     },
     {
       icon: BarChart3,
-      title: { ar: 'تتبع وتحليل للنتائج', en: 'Tracking and analytics' }
+      title: { ar: 'تقارير وتحليل محادثات دقيقة', en: 'Accurate conversation reports and analysis' }
     },
     {
-      icon: Target,
-      title: { ar: 'تخصيص سيناريو المكالمات', en: 'Customize call scenarios' }
-    },
-    {
-      icon: Zap,
-      title: { ar: 'تجاوب فوري مع العملاء', en: 'Instant customer response' }
-    },
-    {
-      icon: Calendar,
-      title: { ar: 'إدارة مواعيد وحجوزات', en: 'Appointment and booking management' }
-    },
-    {
-      icon: Brain,
-      title: { ar: 'ذكاء يكشف نية العميل', en: 'AI detects customer intent' }
-    },
-    {
-      icon: Phone,
-      title: { ar: 'حملات اتصال تلقائية', en: 'Automated calling campaigns' }
-    },
-    {
-      icon: Clock,
-      title: { ar: 'عمل على مدار 24/7', en: '24/7 operation' }
+      icon: Link2,
+      title: { ar: 'تكامل سهل مع أنظمة الـCRM ومراكز الاتصال', en: 'Easy integration with CRM and call center systems' }
     }
   ]
 
   const useCases = [
-    { icon: Heart, name: { ar: 'العيادات', en: 'Clinics' } },
-    { icon: Home, name: { ar: 'العقارات', en: 'Real Estate' } },
-    { icon: Scissors, name: { ar: 'الصالونات', en: 'Salons' } },
-    { icon: GraduationCap, name: { ar: 'مراكز التدريب', en: 'Training Centers' } },
-    { icon: Briefcase, name: { ar: 'الصيانة والخدمات', en: 'Maintenance & Services' } },
-    { icon: Dumbbell, name: { ar: 'النوادي الرياضية', en: 'Fitness Clubs' } },
-    { icon: Building2, name: { ar: 'شركات التسويق', en: 'Marketing Companies' } }
+    { 
+      icon: PhoneCall, 
+      name: { ar: 'مراكز اتصال وخدمة عملاء', en: 'Call centers and customer service' } 
+    },
+    { 
+      icon: Building2, 
+      name: { ar: 'البنوك والتأمين', en: 'Banks and insurance' } 
+    },
+    { 
+      icon: UtensilsCrossed, 
+      name: { ar: 'المطاعم والتوصيل', en: 'Restaurants and delivery' } 
+    },
+    { 
+      icon: Stethoscope, 
+      name: { ar: 'العيادات والمستشفيات', en: 'Clinics and hospitals' } 
+    },
+    { 
+      icon: ShoppingBag, 
+      name: { ar: 'شركات التجزئة والخدمات', en: 'Retail and service companies' } 
+    }
+  ]
+
+  const steps = [
+    {
+      number: '1',
+      icon: Settings,
+      title: { ar: 'تفعيل النظام وربطه برقمك', en: 'Activate the system and link it to your number' }
+    },
+    {
+      number: '2',
+      icon: MessageSquare,
+      title: { ar: 'تدريب الذكاء الاصطناعي على خدماتك', en: 'Train AI on your services' }
+    },
+    {
+      number: '3',
+      icon: Phone,
+      title: { ar: 'استقبال المكالمات والرد ذاتياً', en: 'Receive calls and respond automatically' }
+    },
+    {
+      number: '4',
+      icon: BarChart3,
+      title: { ar: 'تقارير فورية وتحليل أداء', en: 'Instant reports and performance analysis' }
+    }
   ]
 
   return (
@@ -119,239 +133,269 @@ export default function About() {
       <SEOHead page="about" />
       <div className='min-h-screen bg-gradient-to-b from-gray-50 to-white'>
         {/* Hero Section */}
-        <Section className='py-16 lg:py-20'>
+        <Section className='py-20 lg:py-28 bg-gradient-to-br from-[#eef2ff] via-white to-[#f3ecff] relative overflow-hidden'>
+          <div className='absolute inset-0 opacity-40'>
+            <div className='absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-full blur-3xl'></div>
+            <div className='absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#6e59cf] to-[#ff443b] rounded-full blur-3xl'></div>
+          </div>
           <Container>
-            <div className='mx-auto max-w-4xl text-center'>
-              <h1 className='mb-6 text-4xl font-bold text-gray-900 md:text-5xl lg:text-6xl'>
-                {isArabic ? 'من نحن — Sondos AI' : 'About Us — Sondos AI'}
+            <div 
+              ref={heroRef}
+              className={`
+                relative z-10 mx-auto max-w-5xl text-center
+                transition-all duration-1000 ease-out
+                ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+              `}
+            >
+              <h1 className='mb-6 text-4xl font-bold text-gray-900 md:text-5xl lg:text-6xl leading-tight'>
+                {isArabic ? 'مستقبل خدمة العملاء يبدأ هنا' : 'The Future of Customer Service Starts Here'}
               </h1>
-              <div className='space-y-6 text-lg leading-relaxed text-gray-700 md:text-xl'>
-                <p>
-                  {isArabic
-                    ? 'نعيد تعريف طريقة الشركات في التواصل مع العملاء.'
-                    : 'We redefine how companies communicate with customers.'}
-                </p>
-                <p>
-                  {isArabic
-                    ? 'نحن منصة ذكاء صوتي عربي تساعدك تتواصل مع عملائك، تحجز مواعيد، وتغلق مبيعات — بدون موظفين وبدون إدارة يدويّة.'
-                    : 'We are an Arabic voice AI platform that helps you communicate with customers, book appointments, and close sales — without employees and without manual management.'}
-                </p>
-                <p className='font-semibold text-gray-900'>
-                  {isArabic
-                    ? 'بفريق تقني وخبرة في الذكاء الاصطناعي والأعمال، هدفنا بسيط:'
-                    : 'With a technical team and expertise in AI and business, our goal is simple:'}
-                </p>
-                <p className='text-2xl font-bold text-primary'>
-                  {isArabic
-                    ? 'نجعل كل شركة عندها موظف مبيعات يعمل 24/7 — بدون راتب.'
-                    : 'Make every company have a sales employee working 24/7 — without salary.'}
-                </p>
-              </div>
-            </div>
-          </Container>
-        </Section>
-
-        {/* Beliefs Section */}
-        <Section className='py-16 bg-white'>
-          <Container>
-            <div className='mb-12 text-center'>
-              <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
-                {isArabic ? 'نؤمن أن:' : 'We Believe That:'}
-              </h2>
-            </div>
-            <div className='mx-auto max-w-3xl space-y-4'>
-              {beliefs.map((belief, index) => (
-                <div
-                  key={index}
-                  className='flex items-center gap-4 rounded-2xl bg-gradient-to-r from-blue-50 to-purple-50 p-6 shadow-sm border border-blue-100 hover:border-blue-300 transition-all'
-                >
-                  <div className='flex-shrink-0 w-14 h-14 bg-gradient-to-br from-primary to-purple-600 rounded-xl flex items-center justify-center'>
-                    <belief.icon className='h-7 w-7 text-white' />
-                  </div>
-                  <p className='text-xl font-semibold text-gray-900'>
-                    {belief.text[isArabic ? 'ar' : 'en']}
-                  </p>
-                </div>
-              ))}
-              <div className='mt-8 text-center p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl border border-green-200'>
-                <p className='text-2xl font-bold text-primary'>
-                  {isArabic ? 'وهذا بالضبط ما نوفّره ✅' : 'And this is exactly what we provide ✅'}
-                </p>
-              </div>
-            </div>
-          </Container>
-        </Section>
-
-        {/* FAQ Section */}
-        <Section className='py-16 bg-gradient-to-b from-white to-gray-50'>
-          <Container>
-            <div className='mb-12 text-center'>
-              <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
-                {isArabic ? '❓ الأسئلة الشائعة' : '❓ Frequently Asked Questions'}
-              </h2>
-            </div>
-            <div className='mx-auto max-w-4xl space-y-6'>
-              {faqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className='rounded-2xl bg-white p-6 shadow-md border border-gray-200 hover:shadow-lg transition-shadow'
-                >
-                  <div className='flex items-start gap-4 mb-4'>
-                    <HelpCircle className='h-6 w-6 text-primary flex-shrink-0 mt-1' />
-                    <h3 className='text-xl font-bold text-gray-900'>
-                      {faq.question[isArabic ? 'ar' : 'en']}
-                    </h3>
-                  </div>
-                  <p className='text-lg text-gray-700 leading-relaxed pl-10'>
-                    {faq.answer[isArabic ? 'ar' : 'en']}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
-        {/* Features Section */}
-        <Section className='py-16 bg-white'>
-          <Container>
-            <div className='mb-12 text-center'>
-              <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
-                {isArabic ? '⚙️ المزايا' : '⚙️ Features'}
-              </h2>
-              <p className='text-xl text-gray-600'>
-                {isArabic
-                  ? 'كل ما تحتاجه لتنمية عملك بدون موظفين إضافيين:'
-                  : 'Everything you need to grow your business without additional employees:'}
+              <p className='mb-8 text-xl md:text-2xl font-semibold text-gray-700 leading-relaxed'>
+                {isArabic 
+                  ? 'حوّل مكالمات عملائك إلى تجربة ذكية وسريعة بدعم الذكاء الاصطناعي'
+                  : 'Transform your customer calls into a smart and fast experience with AI support'}
               </p>
-            </div>
-            <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4'>
-              {features.map((feature, index) => (
-                <div
-                  key={index}
-                  className='group text-center p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-100 hover:border-blue-300 hover:shadow-lg transition-all'
+              <div className='mb-12 mx-auto max-w-4xl'>
+                <p className='text-lg md:text-xl text-gray-600 leading-relaxed'>
+                  {isArabic
+                    ? 'Sondos-AI هي منصة ذكاء اصطناعي صوتية تُدير مكالمات العملاء بدلًا من الموظفين، ترد على الأسئلة، تجمع البيانات، وتحوّل كل تفاعل إلى فرصة نجاح—بدقة وجودة محادثة بشرية.'
+                    : 'Sondos-AI is a voice AI platform that manages customer calls instead of employees, answers questions, collects data, and turns every interaction into a success opportunity—with the accuracy and quality of human conversation.'}
+                </p>
+              </div>
+              
+              <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
+                <Button
+                  size="lg"
+                  className='group relative bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] hover:from-[#6e59cf] hover:to-[#3d2daa] text-white font-bold px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 text-lg overflow-hidden'
+                  onClick={() => {
+                    setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
+                    setShowWidget(true)
+                  }}
                 >
-                  <div className='w-16 h-16 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform'>
-                    <feature.icon className='h-8 w-8 text-white' />
+                  <div className='flex items-center gap-2 relative z-10'>
+                    <Sparkles className='h-5 w-5 group-hover:scale-110 transition-transform' />
+                    <span>{isArabic ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}</span>
                   </div>
-                  <p className='text-base font-semibold text-gray-900'>
-                    {feature.title[isArabic ? 'ar' : 'en']}
-                  </p>
-                </div>
-              ))}
+                  <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+                </Button>
+                
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-bold px-8 py-6 rounded-xl shadow-md hover:shadow-lg text-lg'
+                  onClick={() => {
+                    setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
+                    setShowWidget(true)
+                  }}
+                >
+                  <PlayCircle className='h-5 w-5 ml-2' />
+                  {isArabic ? 'احجز عرض تجريبي' : 'Book a Demo'}
+                </Button>
+              </div>
+            </div>
+          </Container>
+        </Section>
+
+        {/* What We Offer Section */}
+        <Section className='py-16 bg-white'>
+          <Container>
+            <div 
+              ref={featuresRef}
+              className={`
+                text-center max-w-4xl mx-auto
+                transition-all duration-1000 ease-out
+                ${featuresInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+              `}
+            >
+              <h2 className='mb-6 text-3xl font-bold text-gray-900 md:text-4xl'>
+                🎯 {isArabic ? 'ماذا نقدم؟' : 'What Do We Offer?'}
+              </h2>
+              <div className='p-8 bg-gradient-to-br from-[#eef2ff] to-[#f3ecff] rounded-2xl border-2 border-[#3d2daa]/20 shadow-lg'>
+                <p className='text-xl md:text-2xl font-semibold text-gray-900 leading-relaxed'>
+                  {isArabic
+                    ? 'ذكاء اصطناعي يتحدث ويفهم بلهجات عربية لإدارة المكالمات، الدعم الفني، والمبيعات على مدار الساعة'
+                    : 'AI that speaks and understands in Arabic dialects to manage calls, technical support, and sales 24/7'}
+                </p>
+              </div>
+            </div>
+          </Container>
+        </Section>
+
+        {/* Why Choose Us Section */}
+        <Section className='py-16 bg-gradient-to-b from-gray-50 to-white'>
+          <Container>
+            <div 
+              ref={benefitsRef}
+              className={`
+                transition-all duration-1000 ease-out
+                ${benefitsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+              `}
+            >
+              <div className='mb-12 text-center'>
+                <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
+                  ⭐ {isArabic ? 'لماذا تختار Sondos-AI؟' : 'Why Choose Sondos-AI?'}
+                </h2>
+              </div>
+              <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto'>
+                {benefits.map((benefit, index) => (
+                  <div
+                    key={index}
+                    className='group p-6 rounded-2xl bg-white border-2 border-gray-200 hover:border-[#3d2daa] shadow-md hover:shadow-xl transition-all duration-300'
+                    style={{ transitionDelay: `${index * 100}ms` }}
+                  >
+                    <div className='flex items-start gap-4'>
+                      <div className='flex-shrink-0 w-14 h-14 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform'>
+                        <benefit.icon className='h-7 w-7 text-white' />
+                      </div>
+                      <div className='flex-1'>
+                        <p className='text-base font-semibold text-gray-900 leading-relaxed'>
+                          {benefit.title[isArabic ? 'ar' : 'en']}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </Container>
         </Section>
 
         {/* Use Cases Section */}
+        <Section className='py-16 bg-white'>
+          <Container>
+            <div 
+              ref={useCasesRef}
+              className={`
+                transition-all duration-1000 ease-out
+                ${useCasesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+              `}
+            >
+              <div className='mb-12 text-center'>
+                <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
+                  💡 {isArabic ? 'حالات الاستخدام' : 'Use Cases'}
+                </h2>
+              </div>
+              <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto'>
+                {useCases.map((useCase, index) => (
+                  <div
+                    key={index}
+                    className='flex items-center gap-4 p-6 rounded-2xl bg-gradient-to-br from-[#eef2ff] to-white border-2 border-[#3d2daa]/20 hover:border-[#3d2daa] shadow-md hover:shadow-lg transition-all duration-300'
+                    style={{ transitionDelay: `${index * 100}ms` }}
+                  >
+                    <div className='flex-shrink-0 w-14 h-14 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-xl flex items-center justify-center'>
+                      <useCase.icon className='h-7 w-7 text-white' />
+                    </div>
+                    <p className='text-base font-semibold text-gray-900'>
+                      {useCase.name[isArabic ? 'ar' : 'en']}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+
+        {/* How It Works Section */}
         <Section className='py-16 bg-gradient-to-b from-gray-50 to-white'>
           <Container>
-            <div className='mb-12 text-center'>
-              <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
-                {isArabic ? '🏆 الاستخدامات' : '🏆 Use Cases'}
-              </h2>
-              <p className='text-xl text-gray-600 mb-4'>
-                {isArabic ? 'يستخدم في:' : 'Used in:'}
-              </p>
-            </div>
-            <div className='grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mb-12'>
-              {useCases.map((useCase, index) => (
-                <div
-                  key={index}
-                  className='flex items-center gap-3 p-4 rounded-xl bg-white shadow-sm border border-gray-200 hover:shadow-md transition-all'
-                >
-                  <div className='flex-shrink-0 w-12 h-12 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center'>
-                    <useCase.icon className='h-6 w-6 text-white' />
+            <div 
+              ref={stepsRef}
+              className={`
+                transition-all duration-1000 ease-out
+                ${stepsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+              `}
+            >
+              <div className='mb-12 text-center'>
+                <h2 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl'>
+                  🧠 {isArabic ? 'كيف يعمل النظام؟' : 'How Does the System Work?'}
+                </h2>
+              </div>
+              <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto'>
+                {steps.map((step, index) => (
+                  <div
+                    key={index}
+                    className='relative p-6 rounded-2xl bg-white border-2 border-gray-200 hover:border-[#3d2daa] shadow-md hover:shadow-xl transition-all duration-300 group'
+                    style={{ transitionDelay: `${index * 100}ms` }}
+                  >
+                    <div className='absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-full flex items-center justify-center shadow-lg'>
+                      <span className='text-2xl font-bold text-white'>{step.number}</span>
+                    </div>
+                    <div className='flex flex-col items-center text-center pt-4'>
+                      <div className='w-16 h-16 bg-gradient-to-br from-[#eef2ff] to-[#f3ecff] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform'>
+                        <step.icon className='h-8 w-8 text-[#3d2daa]' />
+                      </div>
+                      <p className='text-base font-semibold text-gray-900 leading-relaxed'>
+                        {step.title[isArabic ? 'ar' : 'en']}
+                      </p>
+                    </div>
                   </div>
-                  <span className='text-sm font-semibold text-gray-900'>
-                    {useCase.name[isArabic ? 'ar' : 'en']}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div className='text-center p-6 bg-gradient-to-r from-blue-100 to-purple-100 rounded-2xl border-2 border-blue-200'>
-              <p className='text-xl font-bold text-gray-900'>
-                {isArabic
-                  ? 'أي مشروع يعتمد على التواصل = يناسبه نظامنا'
-                  : 'Any project that depends on communication = our system suits it'}
-              </p>
+                ))}
+              </div>
             </div>
           </Container>
         </Section>
 
         {/* CTA Section */}
-        <Section className='py-20 bg-gradient-to-br from-primary via-purple-600 to-blue-700 text-white relative overflow-hidden'>
+        <Section className='py-20 bg-gradient-to-br from-[#3d2daa] via-[#6e59cf] to-[#3d2daa] text-white relative overflow-hidden'>
           <div className='absolute inset-0 opacity-10'>
             <div className='absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl'></div>
             <div className='absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl'></div>
           </div>
           <Container>
             <div className='relative z-10 text-center max-w-4xl mx-auto space-y-8'>
-              <div className='space-y-4'>
-                <h2 className='text-4xl font-bold md:text-5xl mb-4'>
-                  {isArabic ? 'خل الذكاء يصير موظفك الأفضل 🔥' : 'Make AI Your Best Employee 🔥'}
-                </h2>
-                <p className='text-2xl font-semibold text-white/90'>
-                  {isArabic 
-                    ? 'يتصل — يقنع — يحجز — يتابع… تلقائيًا'
-                    : 'Calls — Persuades — Books — Follows up… Automatically'}
-                </p>
-              </div>
-
-              <div className='grid grid-cols-2 md:grid-cols-4 gap-4 py-8'>
-                <div className='p-4 bg-white/10 backdrop-blur-sm rounded-xl'>
-                  <CheckCircle2 className='h-8 w-8 mx-auto mb-2 text-white' />
-                  <p className='font-semibold'>{isArabic ? 'صوت طبيعي' : 'Natural Voice'}</p>
+              <h2 className='text-4xl font-bold md:text-5xl mb-6'>
+                {isArabic ? 'ابدأ الآن وحوّل مكالماتك إلى نجاحات! 🚀' : 'Start Now and Turn Your Calls Into Success! 🚀'}
+              </h2>
+              
+              <div className='grid md:grid-cols-3 gap-6 mb-8'>
+                <div className='p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20'>
+                  <CheckCircle2 className='h-10 w-10 mx-auto mb-3 text-white' />
+                  <p className='font-semibold text-lg'>{isArabic ? 'جودة بشرية' : 'Human Quality'}</p>
                 </div>
-                <div className='p-4 bg-white/10 backdrop-blur-sm rounded-xl'>
-                  <CheckCircle2 className='h-8 w-8 mx-auto mb-2 text-white' />
-                  <p className='font-semibold'>{isArabic ? 'يفهم اللهجة' : 'Understands Dialect'}</p>
+                <div className='p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20'>
+                  <CheckCircle2 className='h-10 w-10 mx-auto mb-3 text-white' />
+                  <p className='font-semibold text-lg'>{isArabic ? 'توفير 70% تكلفة' : '70% Cost Savings'}</p>
                 </div>
-                <div className='p-4 bg-white/10 backdrop-blur-sm rounded-xl'>
-                  <CheckCircle2 className='h-8 w-8 mx-auto mb-2 text-white' />
-                  <p className='font-semibold'>{isArabic ? 'يحجز مواعيد' : 'Books Appointments'}</p>
-                </div>
-                <div className='p-4 bg-white/10 backdrop-blur-sm rounded-xl'>
-                  <CheckCircle2 className='h-8 w-8 mx-auto mb-2 text-white' />
-                  <p className='font-semibold'>{isArabic ? 'يزيد مبيعاتك' : 'Increases Sales'}</p>
+                <div className='p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20'>
+                  <CheckCircle2 className='h-10 w-10 mx-auto mb-3 text-white' />
+                  <p className='font-semibold text-lg'>{isArabic ? 'عمل 24/7' : '24/7 Operation'}</p>
                 </div>
               </div>
 
-              <div className='space-y-4'>
-                <p className='text-2xl font-bold mb-6'>
-                  {isArabic ? 'جرّبه الآن مجانًا 👇' : 'Try it Now for Free 👇'}
-                </p>
-                <a
-                  href='/'
-                  className='inline-flex items-center justify-center gap-3 rounded-xl bg-white px-10 py-5 text-xl font-bold text-primary transition-all hover:scale-105 hover:shadow-2xl'
-                >
-                  <Sparkles className='h-6 w-6' />
-                  {isArabic ? 'ابدأ تجربتك' : 'Start Your Trial'}
-                </a>
-              </div>
-
-              <div className='pt-8 space-y-3'>
-                <p className='text-xl font-semibold text-white/90 mb-4'>
-                  {isArabic ? 'خلال أول أسبوع:' : 'Within the first week:'}
-                </p>
-                <div className='grid md:grid-cols-3 gap-4 text-left'>
-                  <div className='flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl'>
-                    <CheckCircle2 className='h-6 w-6 flex-shrink-0 text-green-300' />
-                    <span className='font-medium'>{isArabic ? 'زيادة الحجوزات' : 'Increased Bookings'}</span>
-                  </div>
-                  <div className='flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl'>
-                    <CheckCircle2 className='h-6 w-6 flex-shrink-0 text-green-300' />
-                    <span className='font-medium'>{isArabic ? 'استعادة عملاء خامدين' : 'Recover Inactive Customers'}</span>
-                  </div>
-                  <div className='flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl'>
-                    <CheckCircle2 className='h-6 w-6 flex-shrink-0 text-green-300' />
-                    <span className='font-medium'>{isArabic ? 'توفير وقت موظفيك' : 'Save Your Staff Time'}</span>
-                  </div>
-                </div>
-              </div>
+              <Button
+                size="lg"
+                className='bg-white text-[#3d2daa] hover:bg-gray-100 font-bold px-10 py-6 rounded-xl shadow-2xl hover:scale-105 transition-all text-xl'
+                onClick={() => {
+                  setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
+                  setShowWidget(true)
+                }}
+              >
+                <Sparkles className='h-6 w-6 ml-2' />
+                {isArabic ? 'ابدأ تجربتك المجانية الآن' : 'Start Your Free Trial Now'}
+              </Button>
             </div>
           </Container>
         </Section>
       </div>
+
+      {showWidget && (
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm' onClick={() => setShowWidget(false)}>
+          <div className='relative w-full max-w-2xl h-[80vh] bg-white rounded-2xl shadow-2xl' onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => setShowWidget(false)}
+              className='absolute -top-4 -right-4 w-10 h-10 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg z-10 transition-colors'
+              aria-label='Close'
+            >
+              ✕
+            </button>
+            <iframe
+              src={widgetUrl}
+              className='w-full h-full rounded-2xl'
+              title='Sondos AI Demo'
+            />
+          </div>
+        </div>
+      )}
     </>
   )
 }

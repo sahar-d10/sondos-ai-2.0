@@ -23,9 +23,9 @@ export default function CoreFeatures() {
         ar: 'اتصال تلقائي بقاعدة عملائك دون تأخير',
         en: 'Automatic connection with your customer base without delay'
       },
-      gradient: 'from-brand-green to-emerald-500',
-      bgLight: 'bg-brand-green-light',
-      iconColor: 'text-brand-green'
+      gradient: 'from-[#3d2daa] to-[#6e59cf]',
+      bgLight: 'bg-blue-50',
+      iconColor: 'text-[#3d2daa]'
     },
     {
       icon: Calendar,
@@ -37,9 +37,9 @@ export default function CoreFeatures() {
         ar: 'جدولة تلقائية وتأكيد فوري للحجوزات',
         en: 'Automatic scheduling and instant booking confirmation'
       },
-      gradient: 'from-brand-purple to-indigo-600',
-      bgLight: 'bg-brand-purple-light',
-      iconColor: 'text-brand-purple'
+      gradient: 'from-[#6e59cf] to-purple-600',
+      bgLight: 'bg-purple-50',
+      iconColor: 'text-[#6e59cf]'
     },
     {
       icon: Bell,
@@ -51,9 +51,9 @@ export default function CoreFeatures() {
         ar: 'تذكير تلقائي ومتابعة مستمرة مع العملاء',
         en: 'Automatic reminders and continuous customer follow-up'
       },
-      gradient: 'from-brand-teal to-cyan-600',
-      bgLight: 'bg-brand-teal-light',
-      iconColor: 'text-brand-teal'
+      gradient: 'from-green-500 to-teal-600',
+      bgLight: 'bg-green-50',
+      iconColor: 'text-green-600'
     },
     {
       icon: RefreshCw,
@@ -65,9 +65,9 @@ export default function CoreFeatures() {
         ar: 'استعادة العملاء القدامى وتحويلهم لمبيعات جديدة',
         en: 'Recover old customers and convert them to new sales'
       },
-      gradient: 'from-brand-coral to-rose-500',
-      bgLight: 'bg-brand-coral-light',
-      iconColor: 'text-brand-coral'
+      gradient: 'from-[#ff443b] to-orange-500',
+      bgLight: 'bg-red-50',
+      iconColor: 'text-[#ff443b]'
     },
     {
       icon: BarChart3,
@@ -89,8 +89,8 @@ export default function CoreFeatures() {
     <Section className='relative overflow-hidden bg-gradient-to-b from-white via-gray-50/50 to-white'>
       {/* Decorative background elements */}
       <div className='absolute inset-0 overflow-hidden pointer-events-none' aria-hidden="true">
-        <div className='absolute top-20 left-10 w-72 h-72 bg-brand-green-light/30 rounded-full blur-3xl' />
-        <div className='absolute bottom-20 right-10 w-96 h-96 bg-brand-purple-light/30 rounded-full blur-3xl' />
+        <div className='absolute top-20 left-10 w-72 h-72 bg-blue-100/30 rounded-full blur-3xl' />
+        <div className='absolute bottom-20 right-10 w-96 h-96 bg-purple-100/30 rounded-full blur-3xl' />
       </div>
 
       <Container>
@@ -100,7 +100,7 @@ export default function CoreFeatures() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-brand-green-light to-brand-purple-light border border-brand-green/20 mb-6'>
+          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-50 to-purple-50 border border-[#3d2daa]/20 mb-6'>
             <span className='text-2xl'>🎧</span>
             <span className='text-sm font-medium text-gray-700'>
               {locale === 'ar' ? 'مزايا النظام' : 'System Features'}
@@ -137,7 +137,7 @@ export default function CoreFeatures() {
                   <Icon className={`h-8 w-8 ${feature.iconColor} relative z-10`} />
                 </div>
 
-                <h3 className='text-xl font-bold mb-4 text-gray-900 group-hover:text-brand-green transition-colors duration-300'>
+                <h3 className='text-xl font-bold mb-4 text-gray-900 group-hover:text-[#3d2daa] transition-colors duration-300'>
                   {feature.title[locale === 'ar' ? 'ar' : 'en']}
                 </h3>
 

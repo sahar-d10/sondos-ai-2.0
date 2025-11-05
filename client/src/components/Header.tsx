@@ -142,8 +142,8 @@ export default function Header() {
       : 'relative inline-flex items-center px-3 py-2 text-sm font-medium transition-colors rounded-md'
     
     const activeClasses = location === item.href 
-      ? 'text-brand-green bg-brand-green-light' 
-      : 'text-gray-700 hover:text-brand-green hover:bg-gray-50'
+      ? 'text-[#3d2daa] bg-blue-50' 
+      : 'text-gray-700 hover:text-[#3d2daa] hover:bg-gray-50'
 
     if (item.type === 'dropdown') {
       return (
@@ -160,7 +160,7 @@ export default function Header() {
                 <Link
                   key={subItem.href}
                   href={subItem.href!}
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-green-light hover:text-brand-green transition-colors rounded-lg mx-2"
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#3d2daa] transition-colors rounded-lg mx-2"
                 >
                   {subItem.label}
                 </Link>
@@ -180,7 +180,7 @@ export default function Header() {
               setWidgetUrl(item.href!)
               setShowWidget(true)
             }}
-            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-green to-emerald-600 hover:shadow-lg hover:shadow-brand-green/30 hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             {item.label}
           </button>
@@ -193,7 +193,7 @@ export default function Header() {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-green to-emerald-600 hover:shadow-lg hover:shadow-brand-green/30 hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             {item.label}
           </a>

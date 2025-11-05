@@ -168,18 +168,18 @@
   --popover: #ffffff;
   --popover-foreground: #2c3e50;
 
-  /* Brand tokens - Modern Zendesk-inspired palette */
-  --brand-primary: #03A86B; /* Vibrant Green (Zendesk-inspired) */
-  --brand-primary-light: #E8F7F2; /* Soft Green Background */
-  --brand-secondary: #5B6AFF; /* Modern Purple-Blue */
-  --brand-secondary-light: #EEF0FF; /* Soft Purple Background */
-  --brand-accent: #FF6F61; /* Warm Coral */
-  --brand-accent-light: #FFE9E7; /* Soft Coral Background */
+  /* Brand tokens - Original Sondos colors */
+  --brand-primary: #3d2daa; /* Sondos Blue */
+  --brand-primary-light: #eef2ff; /* Soft Blue Background */
+  --brand-secondary: #6e59cf; /* Support Purple */
+  --brand-secondary-light: #f3ecff; /* Soft Purple Background */
+  --brand-accent: #ff443b; /* Accent Red */
+  --brand-accent-light: #ffe9e7; /* Soft Red Background */
   --brand-teal: #17A2B8; /* Professional Teal */
   --brand-teal-light: #E0F4F7; /* Soft Teal Background */
-  --brand-purple: #7C3AED; /* Vibrant Purple */
+  --brand-purple: #6e59cf; /* Vibrant Purple */
   --brand-purple-light: #F3ECFF; /* Soft Purple Background */
-  --brand-danger: #EF4444; /* Modern Red */
+  --brand-danger: #ff443b; /* Modern Red */
   --brand-warning: #F59E0B; /* Amber */
   --brand-success: #10B981; /* Emerald */
   
@@ -249,20 +249,20 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.1);
-  --shadow-colored: 0 10px 40px -10px rgb(3 168 107 / 0.2);
+  --shadow-colored: 0 10px 40px -10px rgb(61 45 170 / 0.2);
 
   /* Gradients - Modern, vibrant */
-  --gradient-primary: linear-gradient(135deg, #03A86B 0%, #059669 100%);
-  --gradient-secondary: linear-gradient(135deg, #5B6AFF 0%, #4F46E5 100%);
-  --gradient-accent: linear-gradient(135deg, #FF6F61 0%, #EC4B3C 100%);
-  --gradient-purple: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  --gradient-primary: linear-gradient(135deg, #3d2daa 0%, #ff443b 100%);
+  --gradient-secondary: linear-gradient(135deg, #6e59cf 0%, #5848b8 100%);
+  --gradient-accent: linear-gradient(135deg, #ff443b 0%, #e63b33 100%);
+  --gradient-purple: linear-gradient(135deg, #6e59cf 0%, #5848b8 100%);
   --gradient-teal: linear-gradient(135deg, #17A2B8 0%, #0891A6 100%);
   --gradient-soft: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
-  --gradient-hero: linear-gradient(135deg, #E8F7F2 0%, #EEF0FF 50%, #FFE9E7 100%);
-  --gradient-mesh: radial-gradient(at 40% 20%, #E8F7F2 0px, transparent 50%),
-                    radial-gradient(at 80% 0%, #EEF0FF 0px, transparent 50%),
-                    radial-gradient(at 0% 50%, #FFE9E7 0px, transparent 50%),
-                    radial-gradient(at 80% 50%, #F3ECFF 0px, transparent 50%),
+  --gradient-hero: linear-gradient(135deg, #eef2ff 0%, #f3ecff 50%, #ffe9e7 100%);
+  --gradient-mesh: radial-gradient(at 40% 20%, #eef2ff 0px, transparent 50%),
+                    radial-gradient(at 80% 0%, #f3ecff 0px, transparent 50%),
+                    radial-gradient(at 0% 50%, #ffe9e7 0px, transparent 50%),
+                    radial-gradient(at 80% 50%, #f3ecff 0px, transparent 50%),
                     radial-gradient(at 0% 100%, #E0F4F7 0px, transparent 50%);
 
   /* Animations */
@@ -1445,32 +1445,32 @@
   }
 
   .btn-primary-modern {
-    @apply btn-modern bg-gradient-to-r from-[#03A86B] to-[#059669] text-white hover:shadow-lg hover:-translate-y-0.5;
+    @apply btn-modern bg-gradient-to-r from-[#3d2daa] to-[#ff443b] text-white hover:shadow-lg hover:-translate-y-0.5;
   }
 
   .btn-secondary-modern {
-    @apply btn-modern bg-gradient-to-r from-[#5B6AFF] to-[#4F46E5] text-white hover:shadow-lg hover:-translate-y-0.5;
+    @apply btn-modern bg-gradient-to-r from-[#6e59cf] to-purple-600 text-white hover:shadow-lg hover:-translate-y-0.5;
   }
 
   .btn-outline-modern {
-    @apply btn-modern border-2 border-[#03A86B] text-[#03A86B] hover:bg-[#E8F7F2];
+    @apply btn-modern border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-blue-50;
   }
 
   /* Modern gradients */
   .gradient-primary-to-r {
-    background: linear-gradient(90deg, #03A86B 0%, #059669 100%);
+    background: linear-gradient(90deg, #3d2daa 0%, #ff443b 100%);
   }
 
   .gradient-secondary-to-r {
-    background: linear-gradient(90deg, #5B6AFF 0%, #4F46E5 100%);
+    background: linear-gradient(90deg, #6e59cf 0%, #5848b8 100%);
   }
 
   .gradient-mesh-bg {
     background: 
-      radial-gradient(at 40% 20%, #E8F7F2 0px, transparent 50%),
-      radial-gradient(at 80% 0%, #EEF0FF 0px, transparent 50%),
-      radial-gradient(at 0% 50%, #FFE9E7 0px, transparent 50%),
-      radial-gradient(at 80% 50%, #F3ECFF 0px, transparent 50%),
+      radial-gradient(at 40% 20%, #eef2ff 0px, transparent 50%),
+      radial-gradient(at 80% 0%, #f3ecff 0px, transparent 50%),
+      radial-gradient(at 0% 50%, #ffe9e7 0px, transparent 50%),
+      radial-gradient(at 80% 50%, #f3ecff 0px, transparent 50%),
       radial-gradient(at 0% 100%, #E0F4F7 0px, transparent 50%);
   }
 
@@ -1485,14 +1485,14 @@
 
   /* Modern shadows with colors */
   .shadow-primary {
-    box-shadow: 0 10px 40px -10px rgb(3 168 107 / 0.3);
+    box-shadow: 0 10px 40px -10px rgb(61 45 170 / 0.3);
   }
 
   .shadow-secondary {
-    box-shadow: 0 10px 40px -10px rgb(91 106 255 / 0.3);
+    box-shadow: 0 10px 40px -10px rgb(110 89 207 / 0.3);
   }
 
   .shadow-accent {
-    box-shadow: 0 10px 40px -10px rgb(255 111 97 / 0.3);
+    box-shadow: 0 10px 40px -10px rgb(255 68 59 / 0.3);
   }
 }

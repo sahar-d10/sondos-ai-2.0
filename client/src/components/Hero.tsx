@@ -85,11 +85,11 @@ export default function Hero() {
             }`}
           >
             {/* Badge - New */}
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#E8F7F2] to-[#EEF0FF] border border-[#03A86B]/20 mb-4 transition-all duration-700 delay-100 ${
+            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#eef2ff] to-[#f3ecff] border border-[#3d2daa]/20 mb-4 transition-all duration-700 delay-100 ${
               heroInView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
             }`}>
-              <Sparkles className='h-4 w-4 text-[#03A86B]' />
-              <span className='text-sm font-medium bg-gradient-to-r from-[#03A86B] to-[#5B6AFF] bg-clip-text text-transparent'>
+              <Sparkles className='h-4 w-4 text-[#3d2daa]' />
+              <span className='text-sm font-medium bg-gradient-to-r from-[#3d2daa] to-[#ff443b] bg-clip-text text-transparent'>
                 {locale === 'ar' ? 'تقنية الذكاء الاصطناعي الجديدة' : 'Powered by AI Technology'}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default function Hero() {
                 lineHeight: '1.2',
               }}
             >
-              <span className='block mb-3 bg-gradient-to-r from-[#03A86B] via-[#5B6AFF] to-[#7C3AED] bg-clip-text text-transparent'>
+              <span className='block mb-3 bg-gradient-to-r from-[#3d2daa] via-[#6e59cf] to-[#ff443b] bg-clip-text text-transparent'>
                 {locale === 'ar' ? 'مكالمات ذكاء اصطناعي' : 'AI-Powered Voice Calls'}
               </span>
               <span className='block text-[#2C3E50]'>
@@ -133,7 +133,7 @@ export default function Hero() {
                   }`}
                   style={{ transitionDelay: `${200 + index * 100}ms` }}
                 >
-                  <benefit.icon className='h-5 w-5 text-[#03A86B]' />
+                  <benefit.icon className='h-5 w-5 text-[#3d2daa]' />
                   <span className='text-sm font-medium text-[#1E293B]'>{benefit.text}</span>
                 </div>
               ))}
@@ -170,7 +170,7 @@ export default function Hero() {
               <Button
                 variant="primary"
                 size="lg"
-                className='group relative overflow-hidden bg-gradient-to-r from-[#03A86B] to-[#059669] hover:shadow-lg hover:shadow-[#03A86B]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
+                className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
                 onClick={() => {
                   trackDemoRequest()
                   trackEvent('cta_clicked', 'engagement', 'app_signup')
@@ -183,13 +183,13 @@ export default function Hero() {
                   <Play className='h-5 w-5 group-hover:scale-110 transition-transform' aria-hidden="true" />
                   <span>{locale === 'ar' ? 'جرّبه مجانًا' : 'Try it for Free'}</span>
                 </div>
-                <div className='absolute inset-0 bg-gradient-to-r from-[#059669] to-[#03A86B] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+                <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
               </Button>
               
               <Button
                 variant="secondary"
                 size="lg"
-                className='bg-white border-2 border-[#03A86B] text-[#03A86B] hover:bg-[#E8F7F2] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
+                className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
                 onClick={() => {
                   trackEvent('cta_clicked', 'engagement', 'book_demo')
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')

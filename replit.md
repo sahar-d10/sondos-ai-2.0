@@ -4,7 +4,8 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language.
+- Brand Colors: Blue #3d2daa (primary), Purple #6e59cf (secondary), Red #ff443b (accent)
 
 # System Architecture
 
@@ -14,8 +15,9 @@ Preferred communication style: Simple, everyday language.
 - **Styling**: TailwindCSS with a custom design system using CSS variables, complemented by Shadcn/ui components (Radix UI primitives) for accessible and customizable UI.
 - **State Management**: TanStack Query for server state and API caching; React hooks for local component state; custom `useLanguage` hook for global language state.
 - **Internationalization**: Multi-language support for 8 locales (English, Arabic, Spanish, French, German, Turkish, Chinese, Portuguese), custom i18n implementation with locale detection, and specific RTL support for Arabic.
-- **Design System**: Modern, Zendesk-inspired aesthetic with a clean design, light colors with gradients, smooth animations, and premium visual appeal. This includes a new color palette, modern gradients, enhanced scroll-triggered animations (`react-intersection-observer`), subtle shadows, and glassmorphism effects.
-- **Component Design**: Modular, reusable UI components with a focus on consistency, responsiveness, and accessibility (ARIA labels, semantic HTML). Key components like Hero, CoreFeatures, and Header have been redesigned with modern aesthetics, gradient backgrounds, and advanced hover effects.
+- **Design System**: Modern aesthetic with a clean design using Sondos brand colors (blue #3d2daa, purple #6e59cf, red #ff443b), light backgrounds with gradients, smooth animations, and premium visual appeal. This includes modern gradients, enhanced scroll-triggered animations (`react-intersection-observer`), subtle shadows, and glassmorphism effects.
+- **Component Design**: Modular, reusable UI components with a focus on consistency, responsiveness, and accessibility (ARIA labels, semantic HTML). Key components like Hero, CoreFeatures, Header, and VideoSection have been redesigned with modern aesthetics, gradient backgrounds, and advanced hover effects.
+- **Video Section**: Responsive video preview section (`VideoSection.tsx`) positioned between CoreFeatures and WhyVoiceAI sections, featuring autoplay muted loop, smooth fade-in animation on scroll, rounded corners, and soft shadows.
 
 ## Backend Architecture
 - **Server**: Express.js with TypeScript for API endpoints.

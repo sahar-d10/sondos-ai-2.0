@@ -24,7 +24,7 @@ export default function CoreFeatures() {
         en: 'Automatic connection with your customer base without delay'
       },
       gradient: 'from-[#3d2daa] to-[#6e59cf]',
-      bgLight: 'bg-blue-50',
+      bgLight: 'bg-[#eef2ff]',
       iconColor: 'text-[#3d2daa]'
     },
     {
@@ -37,8 +37,8 @@ export default function CoreFeatures() {
         ar: 'جدولة تلقائية وتأكيد فوري للحجوزات',
         en: 'Automatic scheduling and instant booking confirmation'
       },
-      gradient: 'from-[#6e59cf] to-purple-600',
-      bgLight: 'bg-purple-50',
+      gradient: 'from-[#6e59cf] to-[#3d2daa]',
+      bgLight: 'bg-[#f3ecff]',
       iconColor: 'text-[#6e59cf]'
     },
     {
@@ -51,9 +51,9 @@ export default function CoreFeatures() {
         ar: 'تذكير تلقائي ومتابعة مستمرة مع العملاء',
         en: 'Automatic reminders and continuous customer follow-up'
       },
-      gradient: 'from-green-500 to-teal-600',
-      bgLight: 'bg-green-50',
-      iconColor: 'text-green-600'
+      gradient: 'from-[#ff443b] to-[#6e59cf]',
+      bgLight: 'bg-[#ffe9e7]',
+      iconColor: 'text-[#ff443b]'
     },
     {
       icon: RefreshCw,
@@ -65,8 +65,8 @@ export default function CoreFeatures() {
         ar: 'استعادة العملاء القدامى وتحويلهم لمبيعات جديدة',
         en: 'Recover old customers and convert them to new sales'
       },
-      gradient: 'from-[#ff443b] to-orange-500',
-      bgLight: 'bg-red-50',
+      gradient: 'from-[#ff443b] to-[#3d2daa]',
+      bgLight: 'bg-[#ffe9e7]',
       iconColor: 'text-[#ff443b]'
     },
     {
@@ -79,9 +79,9 @@ export default function CoreFeatures() {
         ar: 'تحليلات شاملة وتقارير مفصلة لكل مكالمة',
         en: 'Comprehensive analytics and detailed reports for every call'
       },
-      gradient: 'from-purple-600 to-violet-600',
-      bgLight: 'bg-purple-50',
-      iconColor: 'text-purple-600'
+      gradient: 'from-[#6e59cf] to-[#ff443b]',
+      bgLight: 'bg-[#f3ecff]',
+      iconColor: 'text-[#6e59cf]'
     }
   ]
 
@@ -100,7 +100,7 @@ export default function CoreFeatures() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-50 to-purple-50 border border-[#3d2daa]/20 mb-6'>
+          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#eef2ff] to-[#f3ecff] border border-[#3d2daa]/20 mb-6'>
             <span className='text-2xl'>🎧</span>
             <span className='text-sm font-medium text-gray-700'>
               {locale === 'ar' ? 'مزايا النظام' : 'System Features'}

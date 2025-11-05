@@ -60,8 +60,6 @@ export default {
         'brand-purple-light': '#f3ecff',
         'brand-red': '#ff443b',
         'brand-red-light': '#ffe9e7',
-        'brand-teal': '#17A2B8',
-        'brand-teal-light': '#E0F4F7',
         chart: {
           '1': 'var(--chart-1)',
           '2': 'var(--chart-2)',

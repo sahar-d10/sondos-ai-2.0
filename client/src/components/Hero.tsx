@@ -43,11 +43,11 @@ export default function Hero() {
           className='absolute inset-0 opacity-60'
           style={{
             background: `
-              radial-gradient(at 40% 20%, #E8F7F2 0px, transparent 50%),
-              radial-gradient(at 80% 0%, #EEF0FF 0px, transparent 50%),
-              radial-gradient(at 0% 50%, #FFE9E7 0px, transparent 50%),
-              radial-gradient(at 80% 50%, #F3ECFF 0px, transparent 50%),
-              radial-gradient(at 0% 100%, #E0F4F7 0px, transparent 50%)
+              radial-gradient(at 40% 20%, #eef2ff 0px, transparent 50%),
+              radial-gradient(at 80% 0%, #f3ecff 0px, transparent 50%),
+              radial-gradient(at 0% 50%, #ffe9e7 0px, transparent 50%),
+              radial-gradient(at 80% 50%, #f3ecff 0px, transparent 50%),
+              radial-gradient(at 0% 100%, #eef2ff 0px, transparent 50%)
             `,
           }}
         />
@@ -56,20 +56,20 @@ export default function Hero() {
         <div
           className='absolute -left-20 top-10 h-96 w-96 rounded-full blur-3xl animate-pulse'
           style={{
-            background: 'radial-gradient(circle, rgba(3,168,107,0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(61,45,170,0.15) 0%, transparent 70%)',
           }}
         />
         <div
           className='absolute -right-32 top-1/3 h-80 w-80 rounded-full blur-3xl animate-pulse'
           style={{
-            background: 'radial-gradient(circle, rgba(91,106,255,0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(110,89,207,0.12) 0%, transparent 70%)',
             animationDelay: '1s',
           }}
         />
         <div
           className='absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full blur-3xl animate-pulse'
           style={{
-            background: 'radial-gradient(circle, rgba(255,111,97,0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255,68,59,0.12) 0%, transparent 70%)',
             animationDelay: '2s',
           }}
         />

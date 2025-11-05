@@ -24,11 +24,13 @@ export default {
         primary: {
           DEFAULT: 'var(--primary)',
           foreground: 'var(--primary-foreground)',
+          light: 'var(--primary-light)',
           red: 'var(--primary-red)',
         },
         secondary: {
           DEFAULT: 'var(--secondary)',
           foreground: 'var(--secondary-foreground)',
+          light: 'var(--secondary-light)',
           purple: 'var(--secondary-purple)',
         },
         muted: {
@@ -38,16 +40,28 @@ export default {
         accent: {
           DEFAULT: 'var(--accent)',
           foreground: 'var(--accent-foreground)',
+          light: 'var(--accent-light)',
         },
         destructive: {
           DEFAULT: 'var(--destructive)',
           foreground: 'var(--destructive-foreground)',
         },
-        border: 'var(--border)',
+        border: {
+          DEFAULT: 'var(--border)',
+          light: 'var(--border-light)',
+        },
         input: 'var(--input)',
         ring: 'var(--ring)',
         'light-bg': 'var(--light-bg)',
         'custom-gray': 'var(--gray)',
+        'brand-green': '#03A86B',
+        'brand-green-light': '#E8F7F2',
+        'brand-purple': '#5B6AFF',
+        'brand-purple-light': '#EEF0FF',
+        'brand-coral': '#FF6F61',
+        'brand-coral-light': '#FFE9E7',
+        'brand-teal': '#17A2B8',
+        'brand-teal-light': '#E0F4F7',
         chart: {
           '1': 'var(--chart-1)',
           '2': 'var(--chart-2)',

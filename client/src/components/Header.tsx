@@ -142,8 +142,8 @@ export default function Header() {
       : 'relative inline-flex items-center px-3 py-2 text-sm font-medium transition-colors rounded-md'
     
     const activeClasses = location === item.href 
-      ? 'text-blue-600 bg-blue-50' 
-      : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+      ? 'text-brand-green bg-brand-green-light' 
+      : 'text-gray-700 hover:text-brand-green hover:bg-gray-50'
 
     if (item.type === 'dropdown') {
       return (
@@ -154,13 +154,13 @@ export default function Header() {
             {item.label}
             <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
           </button>
-          <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-200">
+          <div className="absolute left-0 mt-2 w-48 bg-white/95 backdrop-blur-md rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border border-gray-100">
             <div className="py-2">
               {item.dropdownItems?.map((subItem) => (
                 <Link
                   key={subItem.href}
                   href={subItem.href!}
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-green-light hover:text-brand-green transition-colors rounded-lg mx-2"
                 >
                   {subItem.label}
                 </Link>
@@ -180,7 +180,7 @@ export default function Header() {
               setWidgetUrl(item.href!)
               setShowWidget(true)
             }}
-            className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-green to-emerald-600 hover:shadow-lg hover:shadow-brand-green/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             {item.label}
           </button>
@@ -193,7 +193,7 @@ export default function Header() {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-green to-emerald-600 hover:shadow-lg hover:shadow-brand-green/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             {item.label}
           </a>
@@ -238,7 +238,7 @@ export default function Header() {
   // Loading state
   if (isLoading) {
     return (
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-sm">
         <Container>
           <div className="py-4">
             <div className="flex items-center justify-between">
@@ -263,7 +263,7 @@ export default function Header() {
     <>
       <header
         className={`relative z-40 transition-all duration-300 ${
-          isScrolled ? 'fixed left-0 right-0 top-0 shadow-sm backdrop-blur-md bg-white/95' : ''
+          isScrolled ? 'fixed left-0 right-0 top-0 shadow-lg shadow-gray-200/50 backdrop-blur-xl bg-white/80 border-b border-gray-100' : ''
         }`}
       >
         <Container>

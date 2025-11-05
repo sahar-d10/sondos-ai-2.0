@@ -17,7 +17,8 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 - **Internationalization**: Multi-language support for 8 locales (English, Arabic, Spanish, French, German, Turkish, Chinese, Portuguese), custom i18n implementation with locale detection, and specific RTL support for Arabic.
 - **Design System**: Modern aesthetic with a clean design using Sondos brand colors (blue #3d2daa, purple #6e59cf, red #ff443b), light backgrounds with gradients, smooth animations, and premium visual appeal. This includes modern gradients, enhanced scroll-triggered animations (`react-intersection-observer`), subtle shadows, and glassmorphism effects.
 - **Component Design**: Modular, reusable UI components with a focus on consistency, responsiveness, and accessibility (ARIA labels, semantic HTML). Key components like Hero, CoreFeatures, Header, and VideoSection have been redesigned with modern aesthetics, gradient backgrounds, and advanced hover effects.
-- **Video Section**: Responsive video preview section (`VideoSection.tsx`) positioned between CoreFeatures and WhyVoiceAI sections, featuring autoplay muted loop, smooth fade-in animation on scroll, rounded corners, and soft shadows.
+- **Video Section**: Responsive video preview section (`VideoSection.tsx`) positioned between CoreFeatures and WhyVoiceAI sections, featuring autoplay muted loop (with object-fit: contain to show full content), smooth fade-in animation on scroll, rounded corners, and soft shadows.
+- **Partner Logos Section**: Trust section below hero with text "تعتمد علينا الأنظمة المتقدمة" (Trusted by advanced systems) displaying real integration partner logos (Google Drive, Dropbox, HubSpot, Intercom, Asana, Airtable, Slack, Salesforce, Zendesk, Stripe) in a clean horizontal responsive layout with grayscale effect and fade-in animation (`LogoMarquee.tsx`).
 
 ## Backend Architecture
 - **Server**: Express.js with TypeScript for API endpoints.

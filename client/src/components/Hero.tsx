@@ -203,11 +203,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Logo Marquee */}
+        {/* Partner Logos */}
         <div className='mt-20 sm:mt-24 lg:mt-28 relative z-10'>
-          <div className='text-center mb-8'>
+          <div className='text-center mb-12'>
             <p className='text-sm sm:text-base text-[#94A3B8] font-medium'>
-              {locale === 'ar' ? 'يثق بنا آلاف الشركات' : 'Trusted by thousands of companies'}
+              {locale === 'ar' ? 'تعتمد علينا الأنظمة المتقدمة' : 'Trusted by advanced systems'}
             </p>
           </div>
           <LogoMarquee />

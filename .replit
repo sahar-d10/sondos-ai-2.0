@@ -43,7 +43,7 @@ localPort = 32959
 externalPort = 3001
 
 [[ports]]
-localPort = 42211
+localPort = 34263
 externalPort = 3003
 
 [nix]

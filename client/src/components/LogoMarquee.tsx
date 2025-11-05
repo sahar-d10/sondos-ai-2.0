@@ -1,69 +1,52 @@
-import Container from './Container'
+import { useInView } from 'react-intersection-observer'
 
+type PartnerLogo = { name: string; iconSlug: string }
 
-type Brand = { name: string; slug?: string }
-
-// أمثلة لشركات صغيرة ومتوسطة محلية وعالمية (أسماء عامة بدون علامات تجارية معروفة)
-const brands: Brand[] = [
-  // KSA / GCC
-  { name: 'Riyadh Dental Clinic' },
-  { name: 'Jeddah Auto Care' },
-  { name: 'Al Noor Bakery' },
-  { name: 'Al Khobar Laundry' },
-  { name: 'Hail Farm Fresh' },
-  { name: 'Madinah Bookstore' },
-  { name: 'Dammam Fitness Studio' },
-  { name: 'Taif Flower Shop' },
-  { name: 'Mecca Home Repairs' },
-  // Global SMBs
-  { name: 'Bright Path Tutoring' },
-  { name: 'GreenLeaf Landscaping' },
-  { name: 'Oceanview Cafe' },
-  { name: 'Craft & Clay Studio' },
-  { name: 'SwiftFix IT Services' },
-  { name: 'Summit Accounting' },
-  { name: 'CityRide Shuttle' },
-  { name: 'FreshBite Catering' },
-  { name: 'BlueWave Spa' },
-  { name: 'Golden Key Realty' },
+// شعارات الشركاء المتكاملة من صفحة التكاملات
+const partnerLogos: PartnerLogo[] = [
+  { name: 'Google Drive', iconSlug: 'googledrive' },
+  { name: 'Dropbox', iconSlug: 'dropbox' },
+  { name: 'HubSpot', iconSlug: 'hubspot' },
+  { name: 'Intercom', iconSlug: 'intercom' },
+  { name: 'Asana', iconSlug: 'asana' },
+  { name: 'Airtable', iconSlug: 'airtable' },
+  { name: 'Slack', iconSlug: 'slack' },
+  { name: 'Salesforce', iconSlug: 'salesforce' },
+  { name: 'Zendesk', iconSlug: 'zendesk' },
+  { name: 'Stripe', iconSlug: 'stripe' },
 ]
 
 export default function LogoMarquee() {
-
+  const { ref, inView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  })
 
   return (
-    <div className='mt-16 border-t pt-8' style={{ borderColor: '#EEF2F7' }}>
-      <Container>
-        <div className='space-y-6 text-center'>
-          <div className='marquee-wrapper'>
-            <div className='marquee-track'>
-              {[...brands, ...brands].map((brand, i) => (
-                <div key={i} className='marquee-item'>
-                  {brand.slug ? (
-                    <img
-                      src={`https://cdn.simpleicons.org/${brand.slug}/9CA3AF`}
-                      alt={brand.name}
-                      className='h-7 w-auto opacity-90'
-                      onError={e => {
-                        const target = e.currentTarget as HTMLImageElement
-                        target.style.display = 'none'
-                        const sibling = target.nextElementSibling as HTMLElement | null
-                        if (sibling) sibling.style.display = 'block'
-                      }}
-                    />
-                  ) : null}
-                  <span
-                    style={{ display: brand.slug ? ('none' as const) : 'block', color: '#9CA3AF' }}
-                    className='font-semibold'
-                  >
-                    {brand.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+    <div 
+      ref={ref}
+      className={`
+        flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16 px-4
+        transition-all duration-1000 ease-out
+        ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+      `}
+    >
+      {partnerLogos.map((partner, index) => (
+        <div
+          key={partner.iconSlug}
+          className='flex items-center justify-center transition-all duration-300 hover:scale-110'
+          style={{
+            transitionDelay: `${index * 50}ms`
+          }}
+        >
+          <img
+            src={`https://cdn.simpleicons.org/${partner.iconSlug}/9CA3AF`}
+            alt={partner.name}
+            className='h-8 md:h-10 w-auto opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0'
+            title={partner.name}
+          />
         </div>
-      </Container>
+      ))}
     </div>
   )
 }

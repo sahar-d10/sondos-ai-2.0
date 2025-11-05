@@ -1,6 +1,7 @@
 import Hero from '@/components/Hero'
 import CoreFeatures from '@/components/CoreFeatures'
 import VideoSection from '@/components/VideoSection'
+import PartnerLogos from '@/components/PartnerLogos'
 import WhyVoiceAI from '@/components/WhyVoiceAI'
 import ResultsSection from '@/components/ResultsSection'
 import TargetAudience from '@/components/TargetAudience'
@@ -25,6 +26,9 @@ export default function Home() {
 
       {/* Video Preview Section */}
       <VideoSection />
+
+      {/* Partner Logos - تعتمد علينا الأنظمة المتقدمة */}
+      <PartnerLogos />
 
       {/* Why Voice AI Matters - لماذا الذكاء الصوتي مهم اليوم؟ */}
       <WhyVoiceAI />

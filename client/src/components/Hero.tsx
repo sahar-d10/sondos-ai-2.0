@@ -58,35 +58,6 @@ export default function Hero() {
 
       <Container>
         <div className='text-center'>
-          {/* Trust badges */}
-          <div 
-            className='hero-badges animate-fade-in-up flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-responsive-sm text-gray-600 mb-8'
-            role="list"
-            aria-label={locale === 'ar' ? 'شارات الثقة' : 'Trust badges'}
-          >
-            <div className='hero-badge flex items-center gap-1' role="listitem">
-              <CheckCircle 
-                className='h-4 w-4 text-green-500' 
-                aria-hidden="true"
-              />
-              <span>{t.home.badges.customers}</span>
-            </div>
-            <div className='hero-badge flex items-center gap-1' role="listitem">
-              <TrendingUp 
-                className='h-4 w-4 text-blue-500' 
-                aria-hidden="true"
-              />
-              <span>{t.home.badges.uptime}</span>
-            </div>
-            <div className='hero-badge flex items-center gap-1' role="listitem">
-              <Users 
-                className='h-4 w-4 text-purple-500' 
-                aria-hidden="true"
-              />
-              <span>{t.home.badges.support}</span>
-            </div>
-          </div>
-
           {/* Main headline */}
           <div className='hero-content space-y-4 sm:space-y-6 max-w-4xl mx-auto'>
             <h1

@@ -44,11 +44,6 @@ export const messages = {
         title: 'See the Magic in Action',
         subtitle: 'Experience real conversations and discover how our AI transforms customer interactions',
       },
-      badges: {
-        customers: '1000+ Satisfied Businesses',
-        uptime: '99.9% Reliability',
-        support: '24/7 Expert Support',
-      },
       kpis: {
         pickupRate: 'Perfect Call Handling',
         fasterResponse: 'Lightning Fast',
@@ -815,11 +810,6 @@ export const messages = {
       liveDemos: {
         title: 'اختبر القوة عن قرب',
         subtitle: 'اختبر محادثات حقيقية واكتشف كيف يحوّل الذكاء الاصطناعي تفاعلات العملاء',
-      },
-      badges: {
-        customers: '+1000 شركة راضية',
-        uptime: '99.9% موثوقية',
-        support: 'دعم خبراء 24/7',
       },
       kpis: {
         pickupRate: 'معالجة مثالية للمكالمات',

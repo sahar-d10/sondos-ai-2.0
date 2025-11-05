@@ -1,67 +1,6 @@
 # Overview
 
-This is a multi-page AI voice agent SaaS application built with React, TypeScript, and Vite. The application provides AI-powered phone call automation services for businesses, allowing them to handle customer support, appointment booking, lead qualification, and sales calls through intelligent voice agents. The platform features a modern web interface with multi-language support (8 languages including RTL for Arabic), comprehensive pricing plans, industry-specific solutions, and a white-label offering for partners.
-
-# Recent Changes
-
-## Homepage Redesign (October 31, 2025)
-
-The homepage has been completely redesigned with a sales-focused approach emphasizing AI voice calls for sales and bookings. The new content structure includes:
-
-### New Homepage Sections:
-1. **Hero Section** - Updated with sales-focused headline: "مكالمات ذكاء اصطناعي تزيد مبيعاتك… بدون موظفين وبتكلفة أقل"
-2. **What Our System Offers** (🎧 ماذا يقدم نظامنا؟) - 5 key features: instant calling, appointment booking, reminders, customer reactivation, and analytics
-3. **Why Voice AI Matters** (💡 لماذا الذكاء الصوتي مهم اليوم؟) - Customer behavior insights
-4. **Results Section** (🚀 النتيجة) - Showcases more bookings, customers, and revenue
-5. **Target Audience** (👥 لمن هذا النظام؟) - Lists 6 business types: medical clinics, salons, gyms, real estate, home services, schools
-6. **Trust & Security** (🛡️ الثقة والأمان) - Highlights data protection and privacy
-7. **Smart Dashboard** (📈 لوحة تحكم ذكية) - Analytics and reporting features
-8. **Natural Voice** (🎤 صوت طبيعي 100%) - Emphasizes conversational AI quality
-9. **Final CTA** (🔥 ابدأ الآن) - Strong call-to-action with gradient background
-
-### New Components Created:
-- `client/src/components/WhyVoiceAI.tsx` - Why voice AI matters section
-- `client/src/components/ResultsSection.tsx` - Results showcase with icons
-- `client/src/components/TargetAudience.tsx` - Target business types
-- `client/src/components/TrustSecurity.tsx` - Security and trust features
-- `client/src/components/SmartDashboard.tsx` - Dashboard capabilities
-- `client/src/components/NaturalVoice.tsx` - Natural voice AI features
-- `client/src/components/FinalCTA.tsx` - Final call-to-action section
-
-### Updated Components:
-- `client/src/components/Hero.tsx` - New sales-focused headline and CTA buttons
-- `client/src/components/CoreFeatures.tsx` - Updated to 5 system features instead of general features
-- `client/src/pages/Home.tsx` - Restructured to use all new sections
-
-All components maintain the established design patterns with RTL support, responsive layouts, gradient backgrounds, Lucide React icons, and hover animations.
-
-## Services Page Update (October 31, 2025)
-
-Renamed "القطاعات" (Sectors) to "خدماتنا" (Our Services) across:
-- Navigation menu
-- Industries/Services page
-- All translation files
-
-## About Us Page Redesign (October 31, 2025)
-
-The About Us page has been completely redesigned with sales-focused messaging that emphasizes AI voice agents as 24/7 employees. The new content structure includes:
-
-### New About Us Structure:
-1. **Hero Section** - "من نحن — Sondos AI" with powerful value proposition: "نجعل كل شركة عندها موظف مبيعات يعمل 24/7 — بدون راتب"
-2. **Beliefs Section** (نؤمن أن:) - 4 core beliefs about customer communication and AI automation
-3. **FAQ Section** (❓ الأسئلة الشائعة) - 5 common questions with detailed answers
-4. **Features Section** (⚙️ المزايا) - 8 key platform features in grid layout
-5. **Use Cases Section** (🏆 الاستخدامات) - 7 business types that benefit from the platform
-6. **CTA Section** - Strong call-to-action "خل الذكاء يصير موظفك الأفضل 🔥" with benefits showcase
-
-### Content Highlights:
-- Sales-focused messaging: "يتصل — يقنع — يحجز — يتابع… تلقائيًا"
-- Technical + business expertise positioning
-- Emphasis on 24/7 availability without salaries
-- Natural voice AI that understands dialects
-- Direct benefits: increase bookings, recover customers, save time
-
-All sections maintain consistent design with gradient backgrounds, icon integration, RTL support, and modern card layouts using Lucide React icons.
+This project is a multi-page AI voice agent SaaS application built with React, TypeScript, and Vite. It provides AI-powered phone call automation for businesses, handling customer support, appointment booking, lead qualification, and sales calls. The platform features a modern web interface with multi-language support (8 languages including RTL for Arabic), comprehensive pricing plans, industry-specific solutions, and a white-label offering. The core business vision is to empower companies with 24/7 AI sales and support agents, significantly increasing sales and customer engagement while reducing operational costs.
 
 # User Preferences
 
@@ -70,123 +9,56 @@ Preferred communication style: Simple, everyday language.
 # System Architecture
 
 ## Frontend Architecture
-
-- **React 18** with TypeScript for type safety and modern component development
-- **Vite** as the build tool for fast development and optimized production builds
-- **Wouter** for client-side routing instead of React Router for lightweight navigation
-- **TailwindCSS** with custom design system using CSS variables for theming
-- **Shadcn/ui** components with Radix UI primitives for accessible, customizable UI components
-- **TanStack Query** (React Query) for server state management and API caching
-
-## Styling and Design System
-
-- Custom color palette with primary red (#ff453e) and secondary purple themes
-- CSS variables for consistent theming across light/dark modes
-- Responsive design with mobile-first approach using Tailwind's grid and flexbox utilities
-- Custom shadows, gradients, and blur effects for modern visual appeal
-- SVG-based icons and illustrations instead of external images for performance
-
-## Internationalization (i18n)
-
-- Multi-language support for 8 locales: English, Arabic, Spanish, French, German, Turkish, Chinese, Portuguese
-- Custom i18n implementation with locale detection and storage in localStorage
-- RTL (Right-to-Left) support specifically for Arabic language
-- Dynamic font loading with Google Fonts for different language families
-
-## Component Architecture
-
-- Modular component structure with separation of concerns
-- Reusable UI components (Button, Badge, Container, Section) for consistency
-- Feature-specific components (Hero, DemoCallForm, PricingTable, etc.)
-- Custom hooks for language management and mobile detection
-- Layout component for consistent header/footer structure
-
-## State Management
-
-- React hooks (useState, useEffect) for local component state
-- Custom useLanguage hook for global language state with localStorage persistence
-- TanStack Query for server state and API response caching
-- Toast notifications using custom toast hook and Radix UI primitives
+- **Frameworks**: React 18 with TypeScript, Vite for fast development and optimized builds.
+- **Routing**: Wouter for lightweight client-side navigation.
+- **Styling**: TailwindCSS with a custom design system using CSS variables, complemented by Shadcn/ui components (Radix UI primitives) for accessible and customizable UI.
+- **State Management**: TanStack Query for server state and API caching; React hooks for local component state; custom `useLanguage` hook for global language state.
+- **Internationalization**: Multi-language support for 8 locales (English, Arabic, Spanish, French, German, Turkish, Chinese, Portuguese), custom i18n implementation with locale detection, and specific RTL support for Arabic.
+- **Design System**: Modern, Zendesk-inspired aesthetic with a clean design, light colors with gradients, smooth animations, and premium visual appeal. This includes a new color palette, modern gradients, enhanced scroll-triggered animations (`react-intersection-observer`), subtle shadows, and glassmorphism effects.
+- **Component Design**: Modular, reusable UI components with a focus on consistency, responsiveness, and accessibility (ARIA labels, semantic HTML). Key components like Hero, CoreFeatures, and Header have been redesigned with modern aesthetics, gradient backgrounds, and advanced hover effects.
 
 ## Backend Architecture
-
-- **Express.js** server with TypeScript for API endpoints
-- **Drizzle ORM** with PostgreSQL dialect for database operations
-- **Neon Database** serverless PostgreSQL for cloud database hosting
-- Modular route handling with separation of concerns
-- In-memory storage implementation for development (MemStorage class)
-
-## Database Design
-
-- User management with username/password authentication schema
-- PostgreSQL with UUID primary keys for scalability
-- Drizzle schema definitions with Zod validation for type safety
-- Migration system using Drizzle Kit for database version control
-
-## Development Workflow
-
-- Hot module replacement (HMR) with Vite for fast development
-- TypeScript strict mode for enhanced type checking
-- ESM (ES Modules) throughout the application for modern JavaScript
-- Path aliases for clean imports (@/, @shared/, @assets/)
+- **Server**: Express.js with TypeScript for API endpoints.
+- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations, hosted on Neon Database (serverless PostgreSQL).
+- **Authentication**: User management with username/password authentication schema.
+- **Data Management**: Drizzle ORM with Zod validation for schema definitions and Drizzle Kit for migration system.
+- **Development**: In-memory storage for development via `MemStorage` class.
 
 ## Performance Optimizations
-
-- Code splitting with dynamic imports for better initial load times
-- Lazy loading of non-critical components
-- Optimized font loading with preconnect hints
-- SVG sprites and inline SVGs for minimal HTTP requests
-- CSS-in-JS avoided in favor of utility-first CSS for better performance
+- Code splitting and lazy loading for faster initial load times.
+- Optimized font loading and SVG usage for minimal HTTP requests.
+- Utility-first CSS (Tailwind) for better performance.
+- Animations are lightweight and primarily CSS-based, triggered by `react-intersection-observer`.
 
 # External Dependencies
 
-## Core Framework Dependencies
+## Core Technologies
+- **React 18**: Frontend UI library.
+- **Vite**: Build tool and development server.
+- **TypeScript**: Superset of JavaScript for type safety.
+- **Express.js**: Backend web application framework.
 
-- **React 18** - Frontend framework for component-based UI development
-- **Vite** - Build tool and development server for fast builds and HMR
-- **TypeScript** - Static type checking for enhanced developer experience
-- **Express.js** - Node.js web framework for API server
+## UI & Styling
+- **TailwindCSS**: Utility-first CSS framework.
+- **Radix UI**: Accessible UI primitives.
+- **Lucide React**: Icon library.
+- **Shadcn/ui**: Component library built on Radix UI and Tailwind CSS.
+- **class-variance-authority**, **clsx**: Utilities for styling.
 
-## UI and Styling
+## Data & Backend
+- **Drizzle ORM**: TypeScript ORM for PostgreSQL.
+- **Neon Database Serverless**: Cloud PostgreSQL service.
+- **Drizzle Zod**: Integration for schema validation.
+- **TanStack Query**: Data fetching and server state management.
+- **React Hook Form**: Form management.
+- **@hookform/resolvers**: Validation resolvers for forms.
 
-- **TailwindCSS** - Utility-first CSS framework for rapid UI development
-- **Radix UI** - Unstyled, accessible UI primitives (@radix-ui/react-\*)
-- **Lucide React** - Modern icon library with consistent SVG icons
-- **class-variance-authority** - Utility for creating variant-based component APIs
-- **clsx** - Utility for constructing className strings conditionally
-
-## Database and ORM
-
-- **Drizzle ORM** - TypeScript ORM for PostgreSQL with excellent type safety
-- **Neon Database Serverless** - Cloud-native PostgreSQL database (@neondatabase/serverless)
-- **Drizzle Zod** - Schema validation integration between Drizzle and Zod
-- **connect-pg-simple** - PostgreSQL session store for Express sessions
-
-## State Management and API
-
-- **TanStack React Query** - Server state management and data fetching
-- **React Hook Form** - Performant forms with minimal re-renders
-- **@hookform/resolvers** - Validation resolvers for React Hook Form
-
-## Development Tools
-
-- **Wouter** - Minimalist routing library for React applications
-- **date-fns** - Modern date utility library for JavaScript
-- **nanoid** - Tiny, secure URL-friendly unique string ID generator
-
-## Fonts and Typography
-
-- **Google Fonts** - Inter for Latin scripts, Cairo/Tajawal for Arabic text
-- Custom font loading optimization with preconnect and display=swap
-
-## Build and Deployment
-
-- **esbuild** - Fast JavaScript bundler for production server builds
-- **PostCSS** - CSS processing with autoprefixer for vendor prefixes
-- **tsx** - TypeScript execution for development server
-
-## Quality and Performance
-
-- **Zod** - Runtime type validation for API responses and forms
-- **@jridgewell/trace-mapping** - Source map utilities for debugging
-- Service worker ready for offline functionality (PWA capabilities)
+## Utilities & Development
+- **Wouter**: Lightweight routing library.
+- **date-fns**: Date utility library.
+- **nanoid**: Unique ID generator.
+- **Google Fonts**: For typography.
+- **esbuild**: JavaScript bundler for production.
+- **PostCSS**: CSS post-processor.
+- **tsx**: TypeScript execution for development.
+- **Zod**: Runtime type validation.

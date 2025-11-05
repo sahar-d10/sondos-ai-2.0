@@ -21,14 +21,14 @@ export default function Home() {
       {/* Hero Section - مكالمات ذكاء اصطناعي تزيد مبيعاتك */}
       <Hero />
 
+      {/* Video Preview Section */}
+      <VideoSection />
+
       {/* Partner Logos - تعتمد علينا الأنظمة المتقدمة */}
       <PartnerLogos />
 
       {/* What Our System Offers - ماذا يقدم نظامنا؟ */}
       <CoreFeatures />
-
-      {/* Video Preview Section */}
-      <VideoSection />
 
       {/* Why Voice AI Matters - لماذا الذكاء الصوتي مهم اليوم؟ */}
       <WhyVoiceAI />

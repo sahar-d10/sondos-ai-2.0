@@ -354,7 +354,7 @@ export default function Pricing() {
                 {t.pricingPage.stillHaveQuestions}
               </h3>
               <p className='mb-8 text-lg text-gray-600'>{t.pricingPage.expertTeamHelp}</p>
-              <div className='flex flex-col gap-4 sm:flex-row sm:gap-6'>
+              <div className='flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6'>
                 <Button
                   href="https://app.sondos-ai.com/"
                   external={true}

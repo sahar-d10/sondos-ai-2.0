@@ -1,0 +1,70 @@
+I need you to apply the following improvements and fixes to my website.  
+Make sure all changes follow Sondos AI brand identity (purple–blue gradient),  
+maintain clean spacing, consistent UI components, and fix all broken links.
+
+Here are all the required tasks grouped by page:
+
+────────────────────────
+✅ PAGE: How it Works  
+────────────────────────
+1. Reduce the space between icons and text so they look visually balanced.
+2. Adjust backgrounds and buttons to match Sondos AI colors (purple, blue, cyan).
+3. Improve visibility of the “99.9%” number by increasing size and clarity.
+
+────────────────────────
+✅ FOOTER  
+────────────────────────
+4. Add social media links: Facebook, Instagram, X (Twitter), Snapchat.
+5. Update WhatsApp number to: **+966 53 933 2954**.
+6. Fix footer links so they open immediately without scrolling.
+
+────────────────────────
+✅ PAGE: Integrations  
+────────────────────────
+7. Add missing partner logos and unify all logos for consistent appearance.
+
+────────────────────────
+✅ PAGE: Testimonials / Stats  
+────────────────────────
+8. Unify all colors to match Sondos AI gradient (purple–blue only).  
+   Remove unrelated colors.
+
+────────────────────────
+✅ PAGE: Pricing / Subscription  
+────────────────────────
+9. Fix button padding, margin, and border-radius so buttons are symmetrical.
+
+────────────────────────
+✅ PAGE: About  
+────────────────────────
+10. Change the button color to the official Sondos AI gradient.
+11. Fix the broken API link causing “400 error” when clicking "ابدأ الآن".
+12. Center the text in Arabic properly instead of left-aligned English styling.
+13. Replace all occurrences of “Sondos” → **“Sondos AI”** throughout all pages.
+14. Fix the broken “Get Started” link (also giving error 400).
+
+────────────────────────
+✅ PAGE: Languages  
+────────────────────────
+15. Unify texts so they match the selected language (no mixing Arabic + English).
+16. Fix the language switcher:  
+    - When choosing Arabic, the full page should appear in Arabic  
+      (currently loads in English).
+      
+────────────────────────
+✅ GLOBAL FIX  
+────────────────────────
+17. Replace the text “appointment added by autocalls” with:  
+    **“appointment added by sondos_ai”** everywhere (Image 18 reference).
+
+────────────────────────
+✅ GENERAL BRANDING GUIDELINES  
+────────────────────────
+• Use only Sondos AI gradient colors: **Purple → Blue → Cyan.**  
+• Ensure spacing, margins, and icon/text alignment follow consistent rules.  
+• All buttons should have consistent radius, shadow, hover state, and color.  
+• Fix any broken or unresponsive links.  
+• Ensure RTL support works correctly on Arabic pages.
+
+Make all these modifications directly in the project code.
+If you need pages or components structure, ask me and I will provide the files.

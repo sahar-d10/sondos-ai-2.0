@@ -58,12 +58,12 @@ export default function HowItWorks() {
                 className='relative p-6 rounded-2xl bg-white border-2 border-gray-200 hover:border-[#3d2daa] shadow-md hover:shadow-xl transition-all duration-300 group'
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className='absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-full flex items-center justify-center shadow-lg'>
-                  <span className='text-2xl font-bold text-white'>{step.number}</span>
+                <div className='absolute -top-4 -right-4 w-14 h-14 bg-gradient-to-br from-[#3d2daa] via-[#6e59cf] to-[#3d2daa] rounded-full flex items-center justify-center shadow-lg'>
+                  <span className='text-3xl font-bold text-white'>{step.number}</span>
                 </div>
-                <div className='flex flex-col items-center text-center pt-4'>
-                  <div className='w-16 h-16 bg-gradient-to-br from-[#eef2ff] to-[#f3ecff] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform'>
-                    <step.icon className='h-8 w-8 text-[#3d2daa]' />
+                <div className='flex flex-col items-center text-center pt-2'>
+                  <div className='w-14 h-14 bg-gradient-to-br from-[#eef2ff] to-[#f3ecff] rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform'>
+                    <step.icon className='h-7 w-7 text-[#3d2daa]' />
                   </div>
                   <p className='text-base font-semibold text-gray-900 leading-relaxed'>
                     {step.title[locale === 'ar' ? 'ar' : 'en']}

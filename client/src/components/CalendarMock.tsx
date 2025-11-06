@@ -38,7 +38,7 @@ export default function CalendarMock() {
           <Phone className='h-4 w-4 text-green-600' />
         </div>
         <div>
-          <p className='text-sm font-medium text-green-800'>Appointment added by Autocalls</p>
+          <p className='text-sm font-medium text-green-800'>Appointment added by Sondos AI</p>
           <p className='text-sm text-green-600'>9:30 am to 10:30 am</p>
         </div>
       </div>

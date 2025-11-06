@@ -17,7 +17,13 @@ import {
   Settings,
   MessageSquare,
   Mic,
-  Heart
+  Heart,
+  UserPlus,
+  FileText,
+  Link,
+  TestTube,
+  PhoneCall,
+  TrendingUp
 } from 'lucide-react'
 import Button from '@/components/Button'
 
@@ -39,102 +45,152 @@ interface Step {
 
 const steps: Step[] = [
   {
-    icon: <Phone className="h-8 w-8" />,
+    icon: <UserPlus className="h-8 w-8" />,
     title: {
-      en: '1. Call Reception',
-      ar: '1. استقبال المكالمة'
+      en: '1. Company Registration and Account Creation',
+      ar: '1. تسجيل الشركة وإنشاء الحساب'
     },
     description: {
-      en: 'Instant response to calls 24/7',
-      ar: 'الرد على المكالمات بشكل فوري وعلى مدار الساعة'
+      en: 'Register your company and create account',
+      ar: 'تسجيل الشركة وإنشاء الحساب'
     },
     details: {
       en: [
-        'Instant response to calls 24/7',
-        'Appropriate greeting in multiple languages',
-        'Automatic call identification and routing',
-        'Direct provision of basic information'
+        'Quick registration process',
+        'Secure account setup',
+        'Company information verification',
+        'Access to dashboard'
       ],
       ar: [
-        'الرد على المكالمات بشكل فوري وعلى مدار الساعة',
-        'تقديم تحية مناسبة بعدة لغات',
-        'التعرف على هدف المكالمة وتوجيهها تلقائيًا',
-        'توفير معلومات أساسية مباشرة'
+        'عملية تسجيل سريعة',
+        'إعداد حساب آمن',
+        'التحقق من معلومات الشركة',
+        'الوصول إلى لوحة التحكم'
       ]
     }
   },
   {
-    icon: <Brain className="h-8 w-8" />,
+    icon: <FileText className="h-8 w-8" />,
     title: {
-      en: '2. Understanding Request',
-      ar: '2. فهم الطلب'
+      en: '2. Define Services, Products, and Answers',
+      ar: '2. تعريف الخدمة والمنتجات والأجوبة'
     },
     description: {
-      en: 'AI uses language processing to understand call content clearly',
-      ar: 'يستخدم النظام تقنيات معالجة اللغة لفهم محتوى المكالمة ونية المتصل بوضوح'
+      en: 'Configure your business information',
+      ar: 'تعريف الخدمة والمنتجات والأجوبة'
     },
     details: {
       en: [
-        'Natural language processing technology',
-        'Understanding caller intent clearly',
-        'Context awareness',
-        'Emotion detection'
+        'Add your services and products',
+        'Define common questions and answers',
+        'Customize AI responses',
+        'Set up conversation flows'
       ],
       ar: [
-        'تقنيات معالجة اللغة الطبيعية',
-        'فهم نية المتصل بوضوح',
-        'الوعي بالسياق',
-        'اكتشاف المشاعر'
+        'إضافة خدماتك ومنتجاتك',
+        'تحديد الأسئلة الشائعة والأجوبة',
+        'تخصيص ردود الذكاء الاصطناعي',
+        'إعداد سيناريوهات المحادثة'
       ]
     }
   },
   {
-    icon: <Zap className="h-8 w-8" />,
+    icon: <Link className="h-8 w-8" />,
     title: {
-      en: '3. Task Execution',
-      ar: '3. تنفيذ المهام'
+      en: '3. Connect Phone Number or PBX',
+      ar: '3. ربط رقم الهاتف أو السنترال'
     },
     description: {
-      en: 'Smart agent takes required action',
-      ar: 'يقوم الوكيل الذكي باتخاذ الإجراء المطلوب'
+      en: 'Link your business phone system',
+      ar: 'ربط رقم الهاتف أو السنترال'
     },
     details: {
       en: [
-        'Providing required information',
-        'Executing customer request',
-        'Following up on specific status',
-        'Integration with business systems'
+        'Connect your phone number',
+        'Integrate with existing PBX',
+        'Configure call routing',
+        'Set up forwarding rules'
       ],
       ar: [
-        'تقديم معلومات مطلوبة',
-        'تنفيذ طلب العميل',
-        'متابعة حالة معيّنة',
-        'التكامل مع أنظمة الأعمال'
+        'ربط رقم هاتفك',
+        'التكامل مع السنترال الحالي',
+        'تكوين توجيه المكالمات',
+        'إعداد قواعد التحويل'
       ]
     }
   },
   {
-    icon: <CheckCircle className="h-8 w-8" />,
+    icon: <TestTube className="h-8 w-8" />,
     title: {
-      en: '4. Result Delivery',
-      ar: '4. تقديم النتيجة'
+      en: '4. Test Voice AI',
+      ar: '4. اختبار الذكاء الصوتي'
     },
     description: {
-      en: 'Customer receives answer or solution directly',
-      ar: 'يحصل العميل على الإجابة أو الحل مباشرة دون الحاجة للانتظار'
+      en: 'Test and validate AI performance',
+      ar: 'اختبار الذكاء الصوتي'
     },
     details: {
       en: [
-        'Direct answer without waiting',
-        'Instant confirmation',
-        'Follow-up if needed',
-        'Complete resolution'
+        'Make test calls',
+        'Validate AI responses',
+        'Fine-tune settings',
+        'Ensure quality standards'
       ],
       ar: [
-        'الإجابة المباشرة دون انتظار',
-        'تأكيد فوري',
-        'متابعة إذا لزم الأمر',
-        'حل كامل'
+        'إجراء مكالمات تجريبية',
+        'التحقق من ردود الذكاء الاصطناعي',
+        'ضبط الإعدادات',
+        'التأكد من معايير الجودة'
+      ]
+    }
+  },
+  {
+    icon: <PhoneCall className="h-8 w-8" />,
+    title: {
+      en: '5. Launch Calls and Receive Customers',
+      ar: '5. تشغيل المكالمات واستقبال العملاء'
+    },
+    description: {
+      en: 'Go live and start serving customers',
+      ar: 'تشغيل المكالمات واستقبال العملاء'
+    },
+    details: {
+      en: [
+        'Activate AI voice agent',
+        'Start receiving customer calls',
+        '24/7 automated service',
+        'Real-time call handling'
+      ],
+      ar: [
+        'تفعيل الوكيل الصوتي الذكي',
+        'البدء في استقبال مكالمات العملاء',
+        'خدمة تلقائية على مدار الساعة',
+        'معالجة المكالمات فورياً'
+      ]
+    }
+  },
+  {
+    icon: <TrendingUp className="h-8 w-8" />,
+    title: {
+      en: '6. Monitor Reports and Continuous Improvement',
+      ar: '6. مراقبة التقارير والتطوير المستمر'
+    },
+    description: {
+      en: 'Track performance and optimize',
+      ar: 'مراقبة التقارير والتطوير المستمر'
+    },
+    details: {
+      en: [
+        'Access detailed analytics',
+        'Monitor call performance',
+        'Identify improvement areas',
+        'Continuous optimization'
+      ],
+      ar: [
+        'الوصول إلى تحليلات مفصلة',
+        'مراقبة أداء المكالمات',
+        'تحديد مجالات التحسين',
+        'التطوير المستمر'
       ]
     }
   }
@@ -325,44 +381,52 @@ export default function HowItWorks() {
             {t.howItWorks}
           </h2>
           
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {steps.map((step, index) => (
-                <div 
-                  key={index}
-                  className={`text-center p-6 rounded-2xl transition-all duration-300 cursor-pointer border-2 ${
-                    activeStep === index 
-                      ? 'bg-gradient-to-br from-[#eef2ff] to-white border-[#3d2daa] shadow-xl scale-105' 
-                      : 'bg-white border-gray-200 hover:border-[#6e59cf] hover:shadow-lg'
-                  }`}
-                  onClick={() => setActiveStep(index)}
-                >
-                  <div className="bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] text-white w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    {step.icon}
-                  </div>
-                  
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">
-                    {step.title[locale as keyof typeof step.title]}
-                  </h3>
-                  
-                  <p className="text-sm text-gray-600 mb-4">
-                    {step.description[locale as keyof typeof step.description]}
-                  </p>
-                  
-                  {activeStep === index && (
-                    <div className="mt-4 text-left">
-                      <ul className="space-y-2">
-                        {step.details[locale as keyof typeof step.details].map((detail, detailIndex) => (
-                          <li key={detailIndex} className="flex items-start gap-2 text-sm text-gray-700">
-                            <CheckCircle className="h-4 w-4 text-[#6e59cf] mt-0.5 flex-shrink-0" />
-                            <span>{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
+          <div className="max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {steps.map((step, index) => {
+                const gradients = [
+                  'from-[#3d2daa] to-[#6e59cf]',
+                  'from-[#6e59cf] to-[#ff443b]',
+                  'from-[#ff443b] to-[#3d2daa]',
+                  'from-[#3d2daa] to-[#6e59cf]',
+                  'from-[#6e59cf] to-[#ff443b]',
+                  'from-[#ff443b] to-[#3d2daa]'
+                ]
+                
+                return (
+                  <div 
+                    key={index}
+                    className="group relative overflow-hidden rounded-2xl bg-white border-2 border-gray-200 hover:border-[#6e59cf] transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+                  >
+                    <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${gradients[index]}`}></div>
+                    
+                    <div className="p-6">
+                      <div className={`bg-gradient-to-br ${gradients[index]} text-white w-20 h-20 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform`}>
+                        {step.icon}
+                      </div>
+                      
+                      <h3 className="text-xl font-bold text-gray-900 mb-3 min-h-[3.5rem]">
+                        {step.title[locale as keyof typeof step.title]}
+                      </h3>
+                      
+                      <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+                        {step.description[locale as keyof typeof step.description]}
+                      </p>
+                      
+                      <div className="mt-4 pt-4 border-t border-gray-100">
+                        <ul className="space-y-2">
+                          {step.details[locale as keyof typeof step.details].map((detail, detailIndex) => (
+                            <li key={detailIndex} className="flex items-start gap-2 text-sm text-gray-700">
+                              <CheckCircle className="h-4 w-4 text-[#6e59cf] mt-0.5 flex-shrink-0" />
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
-                  )}
-                </div>
-              ))}
+                  </div>
+                )
+              })}
             </div>
           </div>
         </Container>

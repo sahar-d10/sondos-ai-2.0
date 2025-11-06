@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { CheckCircle, Calculator } from 'lucide-react'
+import { useLanguage } from '@/hooks/useLanguage'
+import { messages } from '@/lib/messages'
 
 export default function CostCalculator() {
+  const { locale } = useLanguage()
+  const t = messages[locale as keyof typeof messages] || messages.en
   const [callsPerMonth, setCallsPerMonth] = useState(3200)
   const [avgCallLength, setAvgCallLength] = useState(3)
   const [hourlyWage, setHourlyWage] = useState(25)
@@ -16,11 +20,12 @@ export default function CostCalculator() {
   const aiCost = Math.round(totalMinutes * aiCostPerMinute)
   const savings = humanCost - aiCost
 
+  const currency = locale === 'ar' ? 'ريال' : '$'
   const benefits = [
-    'Instant 24/7 availability',
-    'Scale to hundreds of parallel calls',
-    'No onboarding or training costs',
-    'Pay only for active calls duration',
+    t.pricingPage.costCalculator.benefits.availability,
+    t.pricingPage.costCalculator.benefits.scale,
+    t.pricingPage.costCalculator.benefits.noTraining,
+    t.pricingPage.costCalculator.benefits.payPerUse,
   ]
 
   return (
@@ -28,14 +33,13 @@ export default function CostCalculator() {
       <div className='mx-auto max-w-7xl px-4'>
         <div className='mb-16 text-center'>
           <h2 className='mb-6 text-4xl font-bold text-gray-900 md:text-5xl'>
-            Calculate your savings with{' '}
+            {t.pricingPage.costCalculator.title}{' '}
             <span className='bg-gradient-to-r from-green-500 to-blue-600 bg-clip-text text-transparent'>
-              AI voice assistants
+              {t.pricingPage.costCalculator.titleHighlight}
             </span>
           </h2>
           <p className='mx-auto max-w-4xl text-xl leading-relaxed text-gray-600'>
-            Discover how much you can save by automating calls with AI compared to hiring human
-            assistants. Adjust the sliders to match your needs and see real-time results.
+            {t.pricingPage.costCalculator.subtitle}
           </p>
         </div>
 
@@ -43,7 +47,7 @@ export default function CostCalculator() {
           {/* Benefits Section */}
           <div className='space-y-8'>
             {benefits.map((benefit, index) => (
-              <div key={index} className='flex items-center space-x-4'>
+              <div key={index} className={`flex items-center ${locale === 'ar' ? 'space-x-reverse' : ''} space-x-4`}>
                 <div className='flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-green-500'>
                   <CheckCircle className='h-5 w-5 text-white' />
                 </div>
@@ -58,14 +62,14 @@ export default function CostCalculator() {
               <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-green-400 to-blue-500'>
                 <Calculator className='h-8 w-8 text-white' />
               </div>
-              <h3 className='mb-2 text-3xl font-bold text-white'>Cost calculator</h3>
+              <h3 className='mb-2 text-3xl font-bold text-white'>{t.pricingPage.costCalculator.calculatorTitle}</h3>
             </div>
 
             <div className='space-y-8'>
               {/* Calls per month */}
               <div>
                 <div className='mb-3 flex items-center justify-between'>
-                  <label className='text-lg font-medium text-white'>Calls per month</label>
+                  <label className='text-lg font-medium text-white'>{t.pricingPage.costCalculator.callsPerMonth}</label>
                   <span className='text-2xl font-bold text-green-400'>
                     {callsPerMonth.toLocaleString()}
                   </span>
@@ -85,7 +89,7 @@ export default function CostCalculator() {
               <div>
                 <div className='mb-3 flex items-center justify-between'>
                   <label className='text-lg font-medium text-white'>
-                    Average call length (min)
+                    {t.pricingPage.costCalculator.avgCallLength}
                   </label>
                   <span className='text-2xl font-bold text-green-400'>{avgCallLength}</span>
                 </div>
@@ -104,7 +108,7 @@ export default function CostCalculator() {
               <div>
                 <div className='mb-3 flex items-center justify-between'>
                   <label className='text-lg font-medium text-white'>
-                    Human agent hourly wage ($)
+                    {t.pricingPage.costCalculator.hourlyWage}
                   </label>
                   <span className='text-2xl font-bold text-green-400'>{hourlyWage}</span>
                 </div>
@@ -122,25 +126,27 @@ export default function CostCalculator() {
               {/* Results */}
               <div className='mt-8 grid grid-cols-2 gap-4'>
                 <div className='rounded-2xl bg-slate-700 p-6 text-center'>
-                  <div className='mb-2 text-sm text-slate-400'>Estimated AI cost</div>
+                  <div className='mb-2 text-sm text-slate-400'>{t.pricingPage.costCalculator.estimatedAiCost}</div>
                   <div className='text-3xl font-bold text-green-400'>
-                    ${aiCost.toLocaleString()}
+                    {locale === 'ar' ? `${aiCost.toLocaleString()} ${currency}` : `${currency}${aiCost.toLocaleString()}`}
                   </div>
                 </div>
                 <div className='rounded-2xl bg-slate-700 p-6 text-center'>
-                  <div className='mb-2 text-sm text-slate-400'>Estimated human cost</div>
+                  <div className='mb-2 text-sm text-slate-400'>{t.pricingPage.costCalculator.estimatedHumanCost}</div>
                   <div className='text-3xl font-bold text-red-400'>
-                    ${humanCost.toLocaleString()}
+                    {locale === 'ar' ? `${humanCost.toLocaleString()} ${currency}` : `${currency}${humanCost.toLocaleString()}`}
                   </div>
                 </div>
               </div>
 
               {/* Monthly savings highlight */}
               <div className='rounded-2xl bg-gradient-to-r from-green-500 to-blue-500 p-6 text-center'>
-                <div className='mb-2 text-lg text-white'>Monthly savings</div>
-                <div className='text-4xl font-bold text-white'>${savings.toLocaleString()}</div>
+                <div className='mb-2 text-lg text-white'>{t.pricingPage.costCalculator.monthlySavings}</div>
+                <div className='text-4xl font-bold text-white'>
+                  {locale === 'ar' ? `${savings.toLocaleString()} ${currency}` : `${currency}${savings.toLocaleString()}`}
+                </div>
                 <div className='mt-2 text-sm text-green-100'>
-                  {Math.round((savings / humanCost) * 100)}% cost reduction
+                  {Math.round((savings / humanCost) * 100)}% {t.pricingPage.costCalculator.costReduction}
                 </div>
               </div>
             </div>

@@ -65,15 +65,15 @@ export default function NewTestimonials() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className='relative bg-white p-8 rounded-2xl shadow-sm border border-gray-200 hover:shadow-lg transition-shadow'
+              className='relative bg-white p-8 rounded-2xl shadow-sm border border-gray-200 hover:shadow-xl transition-all duration-300 hover:border-[#3d2daa]'
             >
-              <div className='absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-full flex items-center justify-center'>
+              <div className='absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-full flex items-center justify-center shadow-lg'>
                 <Quote className='h-6 w-6 text-white' />
               </div>
 
               <div className='flex gap-1 mb-4'>
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className='h-5 w-5 fill-yellow-400 text-yellow-400' />
+                  <Star key={i} className='h-5 w-5 fill-[#6e59cf] text-[#6e59cf]' />
                 ))}
               </div>
 

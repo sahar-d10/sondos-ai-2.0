@@ -507,7 +507,7 @@ export default function Pricing() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                className='bg-gradient-to-r from-blue-600 to-purple-600 px-10 py-4 text-lg font-semibold text-white shadow-xl hover:from-blue-700 hover:to-purple-700'
+                className='bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] px-10 py-4 text-lg font-semibold text-white shadow-xl hover:from-[#6e59cf] hover:to-[#3d2daa] rounded-xl'
               >
                 <Star className='mr-2 h-5 w-5' />
                 {t.pricingPage.startFreeTrial}

@@ -276,7 +276,7 @@ export default function About() {
 
               <Button
                 size="lg"
-                className='bg-white text-[#3d2daa] hover:bg-gray-100 font-bold px-10 py-6 rounded-xl shadow-2xl hover:scale-105 transition-all text-xl'
+                className='bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] text-white hover:from-[#6e59cf] hover:to-[#3d2daa] font-bold px-10 py-6 rounded-xl shadow-2xl hover:scale-105 transition-all text-xl'
                 onClick={() => {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)

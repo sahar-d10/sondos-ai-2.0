@@ -2,12 +2,9 @@ import Hero from '@/components/Hero'
 import CoreFeatures from '@/components/CoreFeatures'
 import VideoSection from '@/components/VideoSection'
 import PartnerLogos from '@/components/PartnerLogos'
-import WhyVoiceAI from '@/components/WhyVoiceAI'
-import ResultsSection from '@/components/ResultsSection'
-import TargetAudience from '@/components/TargetAudience'
-import TrustSecurity from '@/components/TrustSecurity'
-import SmartDashboard from '@/components/SmartDashboard'
-import NaturalVoice from '@/components/NaturalVoice'
+import WhyChooseSondos from '@/components/WhyChooseSondos'
+import UseCases from '@/components/UseCases'
+import HowItWorks from '@/components/HowItWorks'
 import FinalCTA from '@/components/FinalCTA'
 import NewTestimonials from '@/components/NewTestimonials'
 import WhatsAppButton from '@/components/WhatsAppButton'
@@ -18,7 +15,7 @@ export default function Home() {
     <>
       <SEOHead page="home" />
       
-      {/* Hero Section - مكالمات ذكاء اصطناعي تزيد مبيعاتك */}
+      {/* Hero Section - مستقبل خدمة العملاء يبدأ هنا */}
       <Hero />
 
       {/* Video Preview Section */}
@@ -27,26 +24,17 @@ export default function Home() {
       {/* Partner Logos - تعتمد علينا الأنظمة المتقدمة */}
       <PartnerLogos />
 
-      {/* What Our System Offers - ماذا يقدم نظامنا؟ */}
+      {/* What We Offer - ماذا نقدم؟ */}
       <CoreFeatures />
 
-      {/* Why Voice AI Matters - لماذا الذكاء الصوتي مهم اليوم؟ */}
-      <WhyVoiceAI />
+      {/* Why Choose Sondos-AI - لماذا تختار Sondos-AI؟ */}
+      <WhyChooseSondos />
 
-      {/* Results - النتيجة */}
-      <ResultsSection />
+      {/* Use Cases - حالات الاستخدام */}
+      <UseCases />
 
-      {/* Target Audience - لمن هذا النظام؟ */}
-      <TargetAudience />
-
-      {/* Trust & Security - الثقة والأمان */}
-      <TrustSecurity />
-
-      {/* Smart Dashboard - لوحة تحكم ذكية */}
-      <SmartDashboard />
-
-      {/* Natural Voice - صوت طبيعي 100% */}
-      <NaturalVoice />
+      {/* How It Works - كيف يعمل النظام؟ */}
+      <HowItWorks />
 
       {/* Testimonials */}
       <NewTestimonials />

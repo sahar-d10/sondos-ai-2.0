@@ -105,18 +105,18 @@ export default function Hero() {
               }}
             >
               <span className='block mb-3 bg-gradient-to-r from-[#3d2daa] via-[#6e59cf] to-[#ff443b] bg-clip-text text-transparent'>
-                {locale === 'ar' ? 'مكالمات ذكاء اصطناعي' : 'AI-Powered Voice Calls'}
+                {locale === 'ar' ? 'مستقبل خدمة العملاء يبدأ هنا' : 'The Future of Customer Service Starts Here'}
               </span>
               <span className='block text-[#2C3E50]'>
-                {locale === 'ar' ? 'تزيد مبيعاتك… بدون موظفين' : 'That Boost Your Sales'}
+                {locale === 'ar' ? 'حوّل مكالمات عملائك إلى تجربة ذكية وسريعة' : 'Transform Your Customer Calls Into Smart and Fast Experience'}
               </span>
             </h1>
 
             {/* Description */}
-            <p className='text-lg sm:text-xl lg:text-2xl text-[#475569] max-w-3xl mx-auto leading-relaxed font-normal'>
+            <p className='text-lg sm:text-xl lg:text-2xl text-[#475569] max-w-4xl mx-auto leading-relaxed font-normal'>
               {locale === 'ar'
-                ? 'نظام اتصال ذكي يتصل بعملائك، يتحدث بصوت طبيعي، يفهم نية العميل، ويحوّلهم لحجوزات ومبيعات — تلقائيًا.'
-                : 'An intelligent calling system that calls your customers, speaks naturally, understands customer intent, and converts them to bookings and sales — automatically.'}
+                ? 'Sondos-AI هي منصة ذكاء اصطناعي صوتية تُدير مكالمات العملاء بدلًا من الموظفين، ترد على الأسئلة، تجمع البيانات، وتحوّل كل تفاعل إلى فرصة نجاح—بدقة وجودة محادثة بشرية.'
+                : 'Sondos-AI is a voice AI platform that manages customer calls instead of employees, answers questions, collects data, and turns every interaction into a success opportunity—with the accuracy and quality of human conversation.'}
             </p>
 
             {/* Key Benefits - Quick highlights */}
@@ -177,11 +177,11 @@ export default function Hero() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                aria-label={locale === 'ar' ? 'جرّب مجانًا' : 'Try it for free'}
+                aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
               >
                 <div className='flex items-center gap-2 relative z-10'>
-                  <Play className='h-5 w-5 group-hover:scale-110 transition-transform' aria-hidden="true" />
-                  <span>{locale === 'ar' ? 'جرّبه مجانًا' : 'Try it for Free'}</span>
+                  <Sparkles className='h-5 w-5 group-hover:scale-110 transition-transform' aria-hidden="true" />
+                  <span>{locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}</span>
                 </div>
                 <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
               </Button>
@@ -195,9 +195,10 @@ export default function Hero() {
                   setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
                   setShowWidget(true)
                 }}
-                aria-label={locale === 'ar' ? 'شاهد تجربة صوت الذكاء' : 'Watch AI Voice Demo'}
+                aria-label={locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
               >
-                {locale === 'ar' ? 'شاهد تجربة صوت الذكاء' : 'Watch AI Voice Demo'}
+                <Play className='h-5 w-5 ml-2' />
+                {locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
               </Button>
             </div>
           </div>

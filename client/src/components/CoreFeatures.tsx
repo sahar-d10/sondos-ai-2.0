@@ -108,13 +108,13 @@ export default function CoreFeatures() {
           </div>
 
           <h2 className='text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-gray-900 leading-tight'>
-            {locale === 'ar' ? 'ماذا يقدم نظامنا؟' : 'What Does Our System Offer?'}
+            🎯 {locale === 'ar' ? 'ماذا نقدم؟' : 'What Do We Offer?'}
           </h2>
 
-          <p className='text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed'>
+          <p className='text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-semibold'>
             {locale === 'ar'
-              ? 'كل هذا بدون موظفين… وبدون إدارة… وبتكلفة أقل من موظف واحد.'
-              : 'All this without employees… without management… and at a cost less than one employee.'}
+              ? 'ذكاء اصطناعي يتحدث ويفهم بلهجات عربية لإدارة المكالمات، الدعم الفني، والمبيعات على مدار الساعة'
+              : 'AI that speaks and understands Arabic dialects to manage calls, technical support, and sales 24/7'}
           </p>
         </div>
 

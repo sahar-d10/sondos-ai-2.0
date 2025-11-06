@@ -210,16 +210,22 @@ export default function Pricing() {
                   ))}
                 </div>
                 <p className='mb-6 italic text-gray-700'>
-                  "Sondos AI increased our call efficiency by 150%. Our customers love the instant
-                  responses and we've saved significantly on staffing costs."
+                  {locale === 'ar' 
+                    ? '"سندس AI زادت كفاءة مكالماتنا بنسبة 150%. عملاؤنا يحبون الردود الفورية ووفرنا بشكل كبير في تكاليف الموظفين."'
+                    : '"Sondos AI increased our call efficiency by 150%. Our customers love the instant responses and we\'ve saved significantly on staffing costs."'
+                  }
                 </p>
                 <div className='flex items-center'>
-                  <div className='mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500 font-bold text-white'>
-                    AK
+                  <div className={`${locale === 'ar' ? 'ml-4' : 'mr-4'} flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500 font-bold text-white`}>
+                    {locale === 'ar' ? 'أح' : 'AK'}
                   </div>
                   <div>
-                    <div className='font-semibold text-gray-900'>Ahmed Khan</div>
-                    <div className='text-sm text-gray-600'>CEO, TechCorp Saudi</div>
+                    <div className='font-semibold text-gray-900'>
+                      {locale === 'ar' ? 'أحمد خان' : 'Ahmed Khan'}
+                    </div>
+                    <div className='text-sm text-gray-600'>
+                      {locale === 'ar' ? 'الرئيس التنفيذي، تك كورب السعودية' : 'CEO, TechCorp Saudi'}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -231,16 +237,22 @@ export default function Pricing() {
                   ))}
                 </div>
                 <p className='mb-6 italic text-gray-700'>
-                  "The ROI is impressive. We went from missing 40% of calls to answering 95%. Our
-                  sales have increased by 60% since implementing Sondos AI."
+                  {locale === 'ar'
+                    ? '"العائد على الاستثمار مذهل. انتقلنا من فقدان 40% من المكالمات إلى الرد على 95%. مبيعاتنا زادت بنسبة 60% منذ تطبيق سندس AI."'
+                    : '"The ROI is impressive. We went from missing 40% of calls to answering 95%. Our sales have increased by 60% since implementing Sondos AI."'
+                  }
                 </p>
                 <div className='flex items-center'>
-                  <div className='mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-teal-500 font-bold text-white'>
-                    SF
+                  <div className={`${locale === 'ar' ? 'ml-4' : 'mr-4'} flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-teal-500 font-bold text-white`}>
+                    {locale === 'ar' ? 'سف' : 'SF'}
                   </div>
                   <div>
-                    <div className='font-semibold text-gray-900'>Sarah Fahad</div>
-                    <div className='text-sm text-gray-600'>Director, Riyadh Retail</div>
+                    <div className='font-semibold text-gray-900'>
+                      {locale === 'ar' ? 'سارة فهد' : 'Sarah Fahad'}
+                    </div>
+                    <div className='text-sm text-gray-600'>
+                      {locale === 'ar' ? 'المديرة، الرياض للتجزئة' : 'Director, Riyadh Retail'}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -252,16 +264,22 @@ export default function Pricing() {
                   ))}
                 </div>
                 <p className='mb-6 italic text-gray-700'>
-                  "Implementation was smooth and the AI speaks natural Arabic. Our customers can't
-                  tell the difference from human agents."
+                  {locale === 'ar'
+                    ? '"التطبيق كان سلساً والذكاء الاصطناعي يتحدث العربية بشكل طبيعي. عملاؤنا لا يستطيعون التمييز بينه وبين الموظفين البشر."'
+                    : '"Implementation was smooth and the AI speaks natural Arabic. Our customers can\'t tell the difference from human agents."'
+                  }
                 </p>
                 <div className='flex items-center'>
-                  <div className='mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500 font-bold text-white'>
-                    MR
+                  <div className={`${locale === 'ar' ? 'ml-4' : 'mr-4'} flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500 font-bold text-white`}>
+                    {locale === 'ar' ? 'مر' : 'MR'}
                   </div>
                   <div>
-                    <div className='font-semibold text-gray-900'>Mohammed Rahman</div>
-                    <div className='text-sm text-gray-600'>Manager, Gulf Services</div>
+                    <div className='font-semibold text-gray-900'>
+                      {locale === 'ar' ? 'محمد رحمن' : 'Mohammed Rahman'}
+                    </div>
+                    <div className='text-sm text-gray-600'>
+                      {locale === 'ar' ? 'المدير، الخليج للخدمات' : 'Manager, Gulf Services'}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -270,13 +288,24 @@ export default function Pricing() {
             {/* Industry logos placeholder */}
             <div className='mt-16 border-t border-gray-200 pt-8'>
               <p className='mb-6 text-sm text-gray-500'>
-                Trusted by leading companies across industries
+                {locale === 'ar' 
+                  ? 'نثق به الشركات الرائدة في مختلف المجالات'
+                  : 'Trusted by leading companies across industries'
+                }
               </p>
-              <div className='flex items-center justify-center space-x-12 opacity-60'>
-                <div className='text-2xl font-bold text-gray-400'>TechCorp</div>
-                <div className='text-2xl font-bold text-gray-400'>RetailPro</div>
-                <div className='text-2xl font-bold text-gray-400'>ServiceMax</div>
-                <div className='text-2xl font-bold text-gray-400'>GulfTech</div>
+              <div className='flex items-center justify-center gap-8 opacity-60'>
+                <div className='text-2xl font-bold text-gray-400'>
+                  {locale === 'ar' ? 'تك كورب' : 'TechCorp'}
+                </div>
+                <div className='text-2xl font-bold text-gray-400'>
+                  {locale === 'ar' ? 'ريتيل برو' : 'RetailPro'}
+                </div>
+                <div className='text-2xl font-bold text-gray-400'>
+                  {locale === 'ar' ? 'سيرفس ماكس' : 'ServiceMax'}
+                </div>
+                <div className='text-2xl font-bold text-gray-400'>
+                  {locale === 'ar' ? 'جلف تك' : 'GulfTech'}
+                </div>
               </div>
             </div>
           </div>

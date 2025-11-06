@@ -284,30 +284,6 @@ export default function Pricing() {
                 </div>
               </div>
             </div>
-
-            {/* Industry logos placeholder */}
-            <div className='mt-16 border-t border-gray-200 pt-8'>
-              <p className='mb-6 text-sm text-gray-500'>
-                {locale === 'ar' 
-                  ? 'نثق به الشركات الرائدة في مختلف المجالات'
-                  : 'Trusted by leading companies across industries'
-                }
-              </p>
-              <div className='flex items-center justify-center gap-8 opacity-60'>
-                <div className='text-2xl font-bold text-gray-400'>
-                  {locale === 'ar' ? 'تك كورب' : 'TechCorp'}
-                </div>
-                <div className='text-2xl font-bold text-gray-400'>
-                  {locale === 'ar' ? 'ريتيل برو' : 'RetailPro'}
-                </div>
-                <div className='text-2xl font-bold text-gray-400'>
-                  {locale === 'ar' ? 'سيرفس ماكس' : 'ServiceMax'}
-                </div>
-                <div className='text-2xl font-bold text-gray-400'>
-                  {locale === 'ar' ? 'جلف تك' : 'GulfTech'}
-                </div>
-              </div>
-            </div>
           </div>
         </Container>
       </Section>

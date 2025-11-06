@@ -246,8 +246,8 @@ export default function HowItWorks() {
       ? 'اكتشف كيف يحوّل الذكاء الاصطناعي مكالماتك إلى نتائج مذهلة'
       : 'Discover how artificial intelligence transforms your calls into amazing results',
     heroTitle: isArabic 
-      ? 'وكلاء صوتيون يعملون بالذكاء الاصطناعي'
-      : 'AI-Powered Voice Agents',
+      ? 'نظام ذكي لاستقبال وفهم المكالمات'
+      : 'Smart System for Receiving and Understanding Calls',
     heroDescription: isArabic
       ? 'يقدم النظام تجربة تواصل سلسة مع العملاء من خلال وكلاء صوتيين يفهمون الطلبات ويتعاملون معها بطريقة طبيعية وبسيطة، طوال اليوم.'
       : 'The system provides a seamless communication experience with customers through voice agents that understand and handle requests in a natural and simple way, all day long.',

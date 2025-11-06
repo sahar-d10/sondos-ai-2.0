@@ -8,14 +8,16 @@ import {
   Brain, 
   Zap, 
   CheckCircle, 
-  ArrowRight, 
-  Play,
+  ArrowRight,
   Shield,
   Clock,
   Globe,
   Users,
   BarChart,
-  Settings
+  Settings,
+  MessageSquare,
+  Mic,
+  Heart
 } from 'lucide-react'
 import Button from '@/components/Button'
 
@@ -43,70 +45,70 @@ const steps: Step[] = [
       ar: '1. استقبال المكالمة'
     },
     description: {
-      en: 'AI voice agent answers every call 24/7',
-      ar: 'يجيب وكلاء الذكاء الاصطناعي الصوتي على كل مكالمة على مدار الساعة'
+      en: 'Instant response to calls 24/7',
+      ar: 'الرد على المكالمات بشكل فوري وعلى مدار الساعة'
     },
     details: {
       en: [
-        'Professional greeting in multiple languages',
+        'Instant response to calls 24/7',
+        'Appropriate greeting in multiple languages',
         'Automatic call identification and routing',
-        '24/7 availability without breaks',
-        'Instant response to customer inquiries'
+        'Direct provision of basic information'
       ],
       ar: [
-        'تحية احترافية بلغات متعددة',
-        'تحديد المكالمة والتوجيه التلقائي',
-        'توفر على مدار الساعة بدون انقطاع',
-        'استجابة فورية لاستفسارات العملاء'
+        'الرد على المكالمات بشكل فوري وعلى مدار الساعة',
+        'تقديم تحية مناسبة بعدة لغات',
+        'التعرف على هدف المكالمة وتوجيهها تلقائيًا',
+        'توفير معلومات أساسية مباشرة'
       ]
     }
   },
   {
     icon: <Brain className="h-8 w-8" />,
     title: {
-      en: '2. AI Understanding',
-      ar: '2. فهم الذكاء الاصطناعي'
+      en: '2. Understanding Request',
+      ar: '2. فهم الطلب'
     },
     description: {
-      en: 'Advanced NLP processes customer requests',
-      ar: 'معالجة اللغات الطبيعية المتقدمة لطلبات العملاء'
+      en: 'AI uses language processing to understand call content clearly',
+      ar: 'يستخدم النظام تقنيات معالجة اللغة لفهم محتوى المكالمة ونية المتصل بوضوح'
     },
     details: {
       en: [
-        'Natural language processing (NLP)',
-        'Context awareness and conversation flow',
-        'Multi-language support (Arabic, English, 20+)',
-        'Emotion detection and response adaptation'
+        'Natural language processing technology',
+        'Understanding caller intent clearly',
+        'Context awareness',
+        'Emotion detection'
       ],
       ar: [
-        'معالجة اللغات الطبيعية (NLP)',
-        'الوعي بالسياق وتدفق المحادثة',
-        'دعم متعدد اللغات (العربية، الإنجليزية، 20+)',
-        'اكتشاف المشاعر وتكيف الاستجابة'
+        'تقنيات معالجة اللغة الطبيعية',
+        'فهم نية المتصل بوضوح',
+        'الوعي بالسياق',
+        'اكتشاف المشاعر'
       ]
     }
   },
   {
     icon: <Zap className="h-8 w-8" />,
     title: {
-      en: '3. Intelligent Action',
-      ar: '3. الإجراء الذكي'
+      en: '3. Task Execution',
+      ar: '3. تنفيذ المهام'
     },
     description: {
-      en: 'AI performs tasks and provides solutions',
-      ar: 'يقوم الذكاء الاصطناعي بالمهام ويقدم الحلول'
+      en: 'Smart agent takes required action',
+      ar: 'يقوم الوكيل الذكي باتخاذ الإجراء المطلوب'
     },
     details: {
       en: [
-        'Appointment scheduling and management',
-        'Lead qualification and scoring',
-        'Customer information collection',
+        'Providing required information',
+        'Executing customer request',
+        'Following up on specific status',
         'Integration with business systems'
       ],
       ar: [
-        'جدولة وإدارة المواعيد',
-        'تأهيل وتقييم العملاء المحتملين',
-        'جمع معلومات العملاء',
+        'تقديم معلومات مطلوبة',
+        'تنفيذ طلب العميل',
+        'متابعة حالة معيّنة',
         'التكامل مع أنظمة الأعمال'
       ]
     }
@@ -115,24 +117,24 @@ const steps: Step[] = [
     icon: <CheckCircle className="h-8 w-8" />,
     title: {
       en: '4. Result Delivery',
-      ar: '4. تسليم النتيجة'
+      ar: '4. تقديم النتيجة'
     },
     description: {
-      en: 'Customer receives immediate solution',
-      ar: 'يحصل العميل على الحل الفوري'
+      en: 'Customer receives answer or solution directly',
+      ar: 'يحصل العميل على الإجابة أو الحل مباشرة دون الحاجة للانتظار'
     },
     details: {
       en: [
-        'Instant confirmation and details',
-        'Follow-up scheduling if needed',
-        'Integration with CRM systems',
-        'Performance analytics and reporting'
+        'Direct answer without waiting',
+        'Instant confirmation',
+        'Follow-up if needed',
+        'Complete resolution'
       ],
       ar: [
-        'تأكيد فوري وتفاصيل',
-        'جدولة المتابعة إذا لزم الأمر',
-        'التكامل مع أنظمة إدارة علاقات العملاء',
-        'تحليلات الأداء والتقارير'
+        'الإجابة المباشرة دون انتظار',
+        'تأكيد فوري',
+        'متابعة إذا لزم الأمر',
+        'حل كامل'
       ]
     }
   }
@@ -142,67 +144,91 @@ const features = [
   {
     icon: <Shield className="h-6 w-6" />,
     title: {
-      en: 'Enterprise Security',
-      ar: 'أمان المؤسسات'
+      en: 'High Security',
+      ar: 'أمان عالي'
     },
     description: {
-      en: 'Bank-level encryption and compliance with international security standards',
-      ar: 'تشفير بمستوى البنوك والامتثال لمعايير الأمان الدولية'
+      en: 'Encryption and appropriate protection standards for enterprise use',
+      ar: 'تشفير ومعايير حماية مناسبة للاستخدام المؤسسي'
     }
   },
   {
     icon: <Clock className="h-6 w-6" />,
     title: {
-      en: '24/7 Availability',
-      ar: 'التوفر على مدار الساعة'
+      en: 'Continuous Availability',
+      ar: 'توفر مستمر'
     },
     description: {
-      en: 'Never miss a call, even outside business hours',
-      ar: 'لا تفوت مكالمة أبداً، حتى خارج ساعات العمل'
+      en: 'Ability to receive calls anytime without interruption',
+      ar: 'القدرة على استقبال المكالمات في أي وقت دون توقف'
     }
   },
   {
     icon: <Globe className="h-6 w-6" />,
     title: {
       en: 'Multi-language Support',
-      ar: 'دعم متعدد اللغات'
+      ar: 'دعم لغات متعددة'
     },
     description: {
-      en: 'Native support for Arabic, English, and 20+ other languages',
-      ar: 'دعم أصلي للعربية والإنجليزية وأكثر من 20 لغة أخرى'
+      en: 'Supports Arabic, English, and several other languages',
+      ar: 'يدعم العربية والإنجليزية وعدد من اللغات الأخرى'
     }
   },
   {
     icon: <Users className="h-6 w-6" />,
     title: {
-      en: 'Scalable Solution',
-      ar: 'حل قابل للتوسع'
+      en: 'Scalability',
+      ar: 'قابلية توسع'
     },
     description: {
-      en: 'Handle from 10 to 10,000+ calls simultaneously',
-      ar: 'تتعامل مع 10 إلى 10,000+ مكالمة في وقت واحد'
+      en: 'Can handle large number of calls simultaneously',
+      ar: 'يمكنه التعامل مع عدد كبير من المكالمات في الوقت نفسه'
     }
   },
   {
     icon: <BarChart className="h-6 w-6" />,
     title: {
-      en: 'Advanced Analytics',
-      ar: 'تحليلات متقدمة'
+      en: 'Clear Analytics',
+      ar: 'تحليلات واضحة'
     },
     description: {
-      en: 'Real-time insights and performance metrics',
-      ar: 'رؤى فورية ومقاييس الأداء'
+      en: 'Data and metrics to help track performance and improve service',
+      ar: 'توفير بيانات وأرقام تساعد في متابعة الأداء وتحسين الخدمة'
     }
   },
   {
     icon: <Settings className="h-6 w-6" />,
     title: {
       en: 'Easy Integration',
-      ar: 'تكامل سهل'
+      ar: 'تكامل بسيط'
     },
     description: {
-      en: 'Seamless integration with existing business tools',
-      ar: 'تكامل سلس مع أدوات الأعمال الموجودة'
+      en: 'Easily compatible with existing business systems',
+      ar: 'يتوافق بسهولة مع أنظمة العمل الحالية'
+    }
+  }
+]
+
+const technologies = [
+  {
+    icon: <MessageSquare className="h-6 w-6" />,
+    title: {
+      en: 'Natural Language Processing',
+      ar: 'معالجة اللغة الطبيعية'
+    }
+  },
+  {
+    icon: <Mic className="h-6 w-6" />,
+    title: {
+      en: 'Speech Recognition',
+      ar: 'التعرف على الكلام'
+    }
+  },
+  {
+    icon: <Heart className="h-6 w-6" />,
+    title: {
+      en: 'Sentiment Analysis',
+      ar: 'تحليل المشاعر'
     }
   }
 ]
@@ -210,6 +236,8 @@ const features = [
 export default function HowItWorks() {
   const { locale } = useLanguage()
   const [activeStep, setActiveStep] = useState(0)
+  const [showWidget, setShowWidget] = useState(false)
+  const [widgetUrl, setWidgetUrl] = useState('')
   
   const isArabic = locale === 'ar'
   const t = {
@@ -218,17 +246,27 @@ export default function HowItWorks() {
       ? 'اكتشف كيف يحوّل الذكاء الاصطناعي مكالماتك إلى نتائج مذهلة'
       : 'Discover how artificial intelligence transforms your calls into amazing results',
     heroTitle: isArabic 
-      ? 'وكلاء الذكاء الاصطناعي الصوتي الذين يفهمون ويحلون ويحققون'
-      : 'AI Voice Agents That Understand, Solve, and Deliver',
+      ? 'وكلاء صوتيون يعملون بالذكاء الاصطناعي'
+      : 'AI-Powered Voice Agents',
     heroDescription: isArabic
-      ? 'من خلال تقنية الذكاء الاصطناعي المتقدمة، يتعامل وكلاؤنا الصوتيون مع كل مكالمة بذكاء وإنسانية، مما يضمن تجربة عملاء استثنائية على مدار الساعة.'
-      : 'Using advanced artificial intelligence, our voice agents handle every call with intelligence and humanity, ensuring exceptional customer experiences 24/7.',
-    howItWorks: isArabic ? 'كيف يعمل النظام' : 'How It Works',
+      ? 'يقدم النظام تجربة تواصل سلسة مع العملاء من خلال وكلاء صوتيين يفهمون الطلبات ويتعاملون معها بطريقة طبيعية وبسيطة، طوال اليوم.'
+      : 'The system provides a seamless communication experience with customers through voice agents that understand and handle requests in a natural and simple way, all day long.',
+    howItWorks: isArabic ? 'كيف يعمل النظام؟' : 'How Does the System Work?',
     features: isArabic ? 'المميزات الرئيسية' : 'Key Features',
+    technologies: isArabic ? 'تقنيات سندس AI' : 'Sondos AI Technologies',
+    techDescription: isArabic 
+      ? 'يعتمد النظام على تقنيات حديثة لضمان فهم دقيق وتفاعل مناسب مع العملاء:'
+      : 'The system relies on modern technologies to ensure accurate understanding and appropriate interaction with customers:',
+    performance: isArabic ? 'أداء موثوق' : 'Reliable Performance',
     getStarted: isArabic ? 'ابدأ الآن' : 'Get Started',
-    watchDemo: isArabic ? 'شاهد العرض التوضيحي' : 'Watch Demo',
+    trySystem: isArabic ? 'هل ترغب بتجربة النظام؟' : 'Want to Try the System?',
+    tryDescription: isArabic ? 'يمكن البدء بسهولة وبدون تعقيد.' : 'You can start easily without complications.',
     step: isArabic ? 'خطوة' : 'Step',
-    learnMore: isArabic ? 'اعرف المزيد' : 'Learn More'
+  }
+
+  const handleOpenWidget = () => {
+    setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
+    setShowWidget(true)
   }
 
   return (
@@ -244,20 +282,33 @@ export default function HowItWorks() {
       />
       
       {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-blue-50 via-white to-purple-50 pt-32">
+      <Section className="bg-gradient-to-br from-[#eef2ff] via-white to-[#f3ecff] pt-32 pb-20 relative overflow-hidden">
+        <div className='absolute inset-0 opacity-30'>
+          <div className='absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-full blur-3xl'></div>
+          <div className='absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#6e59cf] to-[#ff443b] rounded-full blur-3xl'></div>
+        </div>
         <Container>
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              {t.heroTitle}
+          <div className="relative z-10 text-center mb-16">
+            <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#eef2ff] to-[#f3ecff] border border-[#3d2daa]/20 mb-6'>
+              <Phone className='h-5 w-5 text-[#3d2daa]' />
+              <span className='text-sm font-medium text-gray-700'>
+                {isArabic ? 'وكلاء ذكاء اصطناعي صوتي' : 'AI Voice Agents'}
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+              <span className='block mb-3 bg-gradient-to-r from-[#3d2daa] via-[#6e59cf] to-[#ff443b] bg-clip-text text-transparent'>
+                {t.heroTitle}
+              </span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-8">
               {t.heroDescription}
             </p>
             
-            <div className="flex justify-center mt-8">
+            <div className="flex justify-center">
               <button 
-                className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-lg font-semibold"
-                onClick={() => window.open('https://app.sondos-ai.com/login', '_blank')}
+                className="bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] text-white px-8 py-4 rounded-xl hover:from-[#6e59cf] hover:to-[#3d2daa] transition-all shadow-xl hover:shadow-2xl hover:scale-105 flex items-center justify-center gap-2 text-lg font-semibold"
+                onClick={handleOpenWidget}
               >
                 {t.getStarted}
                 <ArrowRight className="h-5 w-5" />
@@ -268,9 +319,9 @@ export default function HowItWorks() {
       </Section>
 
       {/* How It Works Steps */}
-      <Section className="bg-white py-16">
+      <Section className="bg-white py-20">
         <Container>
-          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-16 text-center">
             {t.howItWorks}
           </h2>
           
@@ -279,22 +330,22 @@ export default function HowItWorks() {
               {steps.map((step, index) => (
                 <div 
                   key={index}
-                  className={`text-center p-6 rounded-xl transition-all duration-300 cursor-pointer ${
+                  className={`text-center p-6 rounded-2xl transition-all duration-300 cursor-pointer border-2 ${
                     activeStep === index 
-                      ? 'bg-blue-50 border-2 border-blue-200 shadow-lg' 
-                      : 'bg-gray-50 hover:bg-gray-100'
+                      ? 'bg-gradient-to-br from-[#eef2ff] to-white border-[#3d2daa] shadow-xl scale-105' 
+                      : 'bg-white border-gray-200 hover:border-[#6e59cf] hover:shadow-lg'
                   }`}
                   onClick={() => setActiveStep(index)}
                 >
-                  <div className="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] text-white w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     {step.icon}
                   </div>
                   
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">
                     {step.title[locale as keyof typeof step.title]}
                   </h3>
                   
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-sm text-gray-600 mb-4">
                     {step.description[locale as keyof typeof step.description]}
                   </p>
                   
@@ -303,7 +354,7 @@ export default function HowItWorks() {
                       <ul className="space-y-2">
                         {step.details[locale as keyof typeof step.details].map((detail, detailIndex) => (
                           <li key={detailIndex} className="flex items-start gap-2 text-sm text-gray-700">
-                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <CheckCircle className="h-4 w-4 text-[#6e59cf] mt-0.5 flex-shrink-0" />
                             <span>{detail}</span>
                           </li>
                         ))}
@@ -318,24 +369,24 @@ export default function HowItWorks() {
       </Section>
 
       {/* Key Features */}
-      <Section className="bg-gray-50 py-16">
+      <Section className="bg-gradient-to-br from-gray-50 to-white py-20">
         <Container>
-          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-16 text-center">
             {t.features}
           </h2>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {features.map((feature, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
-                <div className="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+              <div key={index} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-[#6e59cf] group">
+                <div className="bg-gradient-to-br from-[#eef2ff] to-[#f3ecff] text-[#3d2daa] w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   {feature.icon}
                 </div>
                 
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">
                   {feature.title[locale as keyof typeof feature.title]}
                 </h3>
                 
-                <p className="text-gray-600">
+                <p className="text-gray-600 text-sm leading-relaxed">
                   {feature.description[locale as keyof typeof feature.description]}
                 </p>
               </div>
@@ -344,55 +395,76 @@ export default function HowItWorks() {
         </Container>
       </Section>
 
-      {/* Technology Deep Dive */}
-      <Section className="bg-white py-16">
+      {/* Technologies Section */}
+      <Section className="bg-white py-20">
         <Container>
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold text-gray-900 mb-8">
-              {isArabic ? 'التقنية المتقدمة وراء سندس AI' : 'Advanced Technology Behind Sondos AI'}
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              {t.technologies}
             </h2>
             
-            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              {isArabic 
-                ? 'يستخدم سندس AI أحدث تقنيات الذكاء الاصطناعي والتعلم الآلي، بما في ذلك معالجة اللغات الطبيعية المتقدمة، والتعرف على الكلام، وتحليل المشاعر، لضمان تجربة عملاء استثنائية.'
-                : 'Sondos AI uses the latest artificial intelligence and machine learning technologies, including advanced natural language processing, speech recognition, and sentiment analysis, to ensure exceptional customer experiences.'
-              }
+            <p className="text-lg text-gray-600 mb-12 leading-relaxed">
+              {t.techDescription}
             </p>
             
-            <div className="grid md:grid-cols-3 gap-8 mt-12">
-              <div className="text-center">
-                <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              {technologies.map((tech, index) => (
+                <div key={index} className="text-center p-6 bg-gradient-to-br from-[#eef2ff] to-white rounded-2xl border-2 border-[#3d2daa]/20 hover:border-[#3d2daa] transition-all hover:shadow-lg">
+                  <div className="bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] text-white w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    {tech.icon}
+                  </div>
+                  <h3 className="text-base font-semibold text-gray-900">
+                    {tech.title[locale as keyof typeof tech.title]}
+                  </h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Performance Section */}
+      <Section className="bg-gradient-to-br from-[#eef2ff] via-white to-[#f3ecff] py-20">
+        <Container>
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">
+              {t.performance}
+            </h2>
+            
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center p-8 bg-white rounded-2xl shadow-lg border-2 border-[#3d2daa]/20">
+                <div className="bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] text-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-bold shadow-xl">
                   99.9%
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {isArabic ? 'دقة الفهم' : 'Understanding Accuracy'}
+                  {isArabic ? 'دقة عالية في فهم المكالمات' : 'High Call Understanding Accuracy'}
                 </h3>
-                <p className="text-gray-600">
-                  {isArabic ? 'معدل دقة عالي في فهم طلبات العملاء' : 'High accuracy rate in understanding customer requests'}
+                <p className="text-gray-600 text-sm">
+                  {isArabic ? 'دقة عالية في فهم المكالمات تصل إلى 99.9%' : 'Call understanding accuracy up to 99.9%'}
                 </p>
               </div>
               
-              <div className="text-center">
-                <div className="bg-gradient-to-r from-green-500 to-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-                  &lt; 2s
+              <div className="text-center p-8 bg-white rounded-2xl shadow-lg border-2 border-[#6e59cf]/20">
+                <div className="bg-gradient-to-r from-[#6e59cf] to-[#ff443b] text-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-xl">
+                  &lt; 2{isArabic ? 'ث' : 's'}
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {isArabic ? 'وقت الاستجابة' : 'Response Time'}
+                  {isArabic ? 'زمن استجابة' : 'Response Time'}
                 </h3>
-                <p className="text-gray-600">
-                  {isArabic ? 'استجابة فورية في أقل من ثانيتين' : 'Instant response in less than 2 seconds'}
+                <p className="text-gray-600 text-sm">
+                  {isArabic ? 'زمن استجابة أقل من ثانيتين' : 'Response time less than 2 seconds'}
                 </p>
               </div>
               
-              <div className="text-center">
-                <div className="bg-gradient-to-r from-purple-500 to-pink-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              <div className="text-center p-8 bg-white rounded-2xl shadow-lg border-2 border-[#ff443b]/20">
+                <div className="bg-gradient-to-r from-[#ff443b] to-[#3d2daa] text-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-bold shadow-xl">
                   24/7
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {isArabic ? 'التوفر' : 'Availability'}
+                  {isArabic ? 'تشغيل مستمر' : 'Continuous Operation'}
                 </h3>
-                <p className="text-gray-600">
-                  {isArabic ? 'خدمة متواصلة على مدار الساعة' : 'Continuous service around the clock'}
+                <p className="text-gray-600 text-sm">
+                  {isArabic ? 'تشغيل مستمر 24/7' : 'Continuous operation 24/7'}
                 </p>
               </div>
             </div>
@@ -401,30 +473,48 @@ export default function HowItWorks() {
       </Section>
 
       {/* CTA Section */}
-      <Section className="bg-gradient-to-r from-blue-600 to-purple-600 py-16">
+      <Section className="bg-gradient-to-r from-[#3d2daa] via-[#6e59cf] to-[#3d2daa] py-20 relative overflow-hidden">
+        <div className='absolute inset-0 opacity-10'>
+          <div className='absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl'></div>
+          <div className='absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl'></div>
+        </div>
         <Container>
-          <div className="text-center text-white">
-            <h2 className="text-4xl font-bold mb-6">
-              {isArabic ? 'جاهز لتحويل عملك؟' : 'Ready to Transform Your Business?'}
+          <div className="relative z-10 text-center text-white max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t.trySystem}
             </h2>
             <p className="text-xl mb-8 opacity-90">
-              {isArabic 
-                ? 'ابدأ رحلتك مع الذكاء الاصطناعي اليوم'
-                : 'Start your AI journey today'
-              }
+              {t.tryDescription}
             </p>
-            <Button
-              href="https://app.sondos-ai.com/login"
-              external={true}
-              variant="primary"
-              size="lg"
-              className="bg-white text-blue-600 hover:bg-gray-100"
+            <button
+              onClick={handleOpenWidget}
+              className="bg-white text-[#3d2daa] hover:bg-gray-100 px-10 py-4 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-all inline-flex items-center gap-2"
             >
               {t.getStarted}
-            </Button>
+              <ArrowRight className="h-5 w-5" />
+            </button>
           </div>
         </Container>
       </Section>
+
+      {showWidget && (
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm' onClick={() => setShowWidget(false)}>
+          <div className='relative w-full max-w-2xl h-[80vh] bg-white rounded-2xl shadow-2xl' onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => setShowWidget(false)}
+              className='absolute -top-4 -right-4 w-10 h-10 bg-[#ff443b] hover:bg-[#ff443b]/90 text-white rounded-full flex items-center justify-center shadow-lg z-10 transition-colors'
+              aria-label='Close'
+            >
+              ✕
+            </button>
+            <iframe
+              src={widgetUrl}
+              className='w-full h-full rounded-2xl'
+              title='Sondos AI Demo'
+            />
+          </div>
+        </div>
+      )}
     </>
   )
-} 
+}

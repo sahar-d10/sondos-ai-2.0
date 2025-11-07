@@ -4,18 +4,22 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
-- **Integrations Page - Complete Logo Collection**: Added 70+ integration logos across all categories:
+- **Integrations Page - Extended Logo Collection**: Added 120+ integration logos across all categories:
   - **Artificial Intelligence**: OpenAI, Anthropic, Google Gemini, Hugging Face, Cohere, Stability AI
-  - **Business Intelligence**: Tableau, Power BI, Looker, Metabase, dbt, Grafana
+  - **Business Intelligence**: Tableau, Power BI, Looker, Metabase, dbt, Grafana, Google Analytics, Mixpanel, Amplitude, Segment
   - **Forms and Surveys**: Typeform, Google Forms, SurveyMonkey, Jotform, Formstack
   - **Human Resources**: BambooHR, Workday, Gusto, Rippling, Greenhouse
-  - **Developer Tools**: GitHub, GitLab, Vercel, Netlify, Heroku, AWS, Google Cloud, Azure, Docker, Postman
-  - **Communication**: Discord, Microsoft Teams (in addition to existing Slack, Zoom, Telegram, WhatsApp, Twilio)
-  - **Commerce**: BigCommerce, Magento (in addition to existing Shopify, WooCommerce)
-  - **Marketing**: Facebook Ads, Instagram, TikTok, Twitter/X, Pinterest (expanded from existing tools)
-  - **Productivity**: ClickUp, Basecamp, Evernote (expanded collection)
-  - **Payment Processing**: Square, Adyen, Braintree (expanded from Stripe, PayPal)
-  - All categories now have complete logo coverage with proper brand colors
+  - **Developer Tools**: GitHub, GitLab, Vercel, Netlify, Heroku, AWS, Google Cloud, Azure, Docker, Postman, Supabase, n8n, Make, Bubble, Figma
+  - **Communication**: Discord, Microsoft Teams, Slack, Zoom, Telegram, WhatsApp, Twilio
+  - **Commerce**: BigCommerce, Magento, Shopify, WooCommerce, Etsy, Amazon, eBay
+  - **Marketing**: Facebook Ads, Instagram, TikTok, Twitter/X, Pinterest, Mailchimp, Klaviyo, SendGrid, Constant Contact, ConvertKit, AWeber, Buffer, Hootsuite, Later, Canva
+  - **Productivity**: ClickUp, Basecamp, Evernote, Monday.com, Asana, Trello, Jira, Airtable, Notion, Calendly, Cal.com, Miro, Smartsheet, Wrike, Teamwork
+  - **Payment Processing**: Square, Adyen, Braintree, Stripe, PayPal
+  - **Sales and CRM**: Salesforce, HubSpot, Pipedrive, Zoho CRM, Monday CRM, Copper, ActiveCampaign
+  - **Customer Support**: Zendesk, Intercom, Freshdesk
+  - **General**: ZeroBounce, Zapier, IFTTT, Integromat, Pabbly
+  - **Core**: Cloudflare, DigitalOcean, Linode, Firebase, Twilio
+  - All categories now have comprehensive logo coverage with proper brand colors and authentic icons
 - **WhatsApp Chatbot Button**: Updated to number +966 11 510 2700. Button appears on all pages via Layout component, remains fixed on screen at all scroll positions (z-index: 50, bottom-6 right-6).
 - **Scroll to Top Button**: Repositioned from `bottom-6` to `bottom-24` to prevent overlap with WhatsApp button. Both buttons now properly separated.
 - **Footer Navigation Links**: All footer links now use wouter's Link component for instant navigation with automatic scroll-to-top behavior. Added aria-labels for accessibility. Routes configured:

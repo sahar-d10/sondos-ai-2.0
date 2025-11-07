@@ -57,7 +57,7 @@ export default function LogoMarquee() {
       <style>{`
         @keyframes marquee {
           0% {
-            transform: translateX(0%);
+            transform: translateX(0);
           }
           100% {
             transform: translateX(-50%);
@@ -65,9 +65,9 @@ export default function LogoMarquee() {
         }
         
         .animate-marquee {
-          display: flex;
-          width: max-content;
-          animation: marquee 30s linear infinite;
+          display: inline-flex;
+          animation: marquee 20s linear infinite;
+          will-change: transform;
         }
         
         .animate-marquee:hover {

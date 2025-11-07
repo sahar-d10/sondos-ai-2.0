@@ -4,19 +4,23 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
-- **Sondos Form Modal Integration**: Integrated Sondos form URL as a clean modal popup:
-  - Created FormModal component with professional styling
-  - Button "ابدأ تجربتك المجانية" (Start Your Free Trial) now opens modal instead of redirecting
-  - Modal features: white background, rounded corners, close button (X), responsive width (max-width: 480px)
-  - Smooth fade-in animation on open
-  - Full screen height on mobile devices
-  - Form URL embedded: https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw
-  - Scrolling allowed inside iframe only
-  - Backdrop blur effect with click-to-close functionality
-  - Escape key support for accessibility
-  - Body scroll lock when modal is open
-  - Fixed analytics tracking issue that prevented modal from opening
-  - Both CTA buttons ("ابدأ تجربتك المجانية" and "احجز عرض تجريبي") now open the form modal
+- **Sondos Form Modal Integration** (COMPLETED): Clean, professional modal popup for Sondos form:
+  - **Implementation**: React Portal with createPortal for proper z-index layering
+  - **Trigger**: Both CTA buttons ("ابدأ تجربتك المجانية" and "احجز عرض تجريبي") open the modal
+  - **Form URL**: https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw
+  - **Design Features**:
+    - Black/80 backdrop covering entire viewport
+    - White rounded card (max-w-lg) centered on screen
+    - Close button (X) with white/90 background in top-right
+    - Responsive iframe (85vh height, max 700px)
+    - z-index: 9999 for proper stacking
+  - **UX Features**:
+    - Click backdrop to close
+    - Press Escape to close
+    - Body scroll lock when open
+    - Smooth transitions
+    - RTL/LTR support
+  - **Technical**: Analytics tracking wrapped in try-catch to prevent blocking modal open
 
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section

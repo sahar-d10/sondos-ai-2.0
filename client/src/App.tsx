@@ -9,6 +9,7 @@ import Analytics from '@/components/Analytics'
 import PerformanceOptimizer from '@/components/PerformanceOptimizer'
 import PerformanceMonitor from '@/components/PerformanceMonitor'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import ScrollToTop from '@/components/ScrollToTop'
 
 import Home from '@/pages/Home'
 import Industries from '@/pages/Industries'
@@ -41,25 +42,28 @@ function Router() {
   }
 
   return (
-    <Switch>
-      <Route path='/' component={Home} />
-      {/* Solution route hidden as requested */}
-      <Route path='/industries' component={Industries} />
-      <Route path='/pricing' component={Pricing} />
-      <Route path='/integrations' component={Integrations} />
-      <Route path='/resources' component={Resources} />
-      {/* <Route path='/blog' component={Blog} /> Hidden as requested */}
-      <Route path='/case-studies' component={CaseStudies} />
-      <Route path='/about' component={About} />
-      <Route path='/blog' component={Blog} />
-      <Route path='/blog/:id' component={BlogPost} />
-      <Route path='/how-it-works' component={HowItWorks} />
-      <Route path='/privacy' component={Privacy} />
-      <Route path='/terms' component={Terms} />
-      <Route path='/login' component={Login} />
-      <Route path='/signup' component={Signup} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path='/' component={Home} />
+        {/* Solution route hidden as requested */}
+        <Route path='/industries' component={Industries} />
+        <Route path='/pricing' component={Pricing} />
+        <Route path='/integrations' component={Integrations} />
+        <Route path='/resources' component={Resources} />
+        {/* <Route path='/blog' component={Blog} /> Hidden as requested */}
+        <Route path='/case-studies' component={CaseStudies} />
+        <Route path='/about' component={About} />
+        <Route path='/blog' component={Blog} />
+        <Route path='/blog/:id' component={BlogPost} />
+        <Route path='/how-it-works' component={HowItWorks} />
+        <Route path='/privacy' component={Privacy} />
+        <Route path='/terms' component={Terms} />
+        <Route path='/login' component={Login} />
+        <Route path='/signup' component={Signup} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   )
 }
 

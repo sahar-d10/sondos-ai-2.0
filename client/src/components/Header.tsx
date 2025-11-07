@@ -38,6 +38,12 @@ export default function Header() {
   const navigationItems: NavigationItem[] = [
     { 
       type: 'link', 
+      href: '/about', 
+      label: locale === 'ar' ? 'من نحن' : 'About',
+      ariaLabel: locale === 'ar' ? 'من نحن' : 'About'
+    },
+    { 
+      type: 'link', 
       href: '/industries', 
       label: locale === 'ar' ? 'خدماتنا' : 'Our Services',
       ariaLabel: locale === 'ar' ? 'خدماتنا' : 'Our Services'
@@ -81,12 +87,6 @@ export default function Header() {
           label: locale === 'ar' ? 'دراسات الحالة' : 'Case Studies'
         },
       ]
-    },
-    { 
-      type: 'link', 
-      href: '/about', 
-      label: locale === 'ar' ? 'من نحن' : 'About',
-      ariaLabel: locale === 'ar' ? 'من نحن' : 'About'
     },
   ]
 

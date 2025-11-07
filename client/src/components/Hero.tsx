@@ -4,6 +4,7 @@ import Container from './Container'
 import Section from './Section'
 import Button from './Button'
 import LogoMarquee from './LogoMarquee'
+import FormModal from './FormModal'
 import { useLanguage } from '@/hooks/useLanguage'
 import { messages } from '@/lib/messages'
 import { trackDemoRequest, trackEvent } from '@/lib/analytics-helpers'
@@ -13,8 +14,7 @@ export default function Hero() {
   const { locale } = useLanguage()
   const t = messages[locale as keyof typeof messages] || messages.en
 
-  const [showWidget, setShowWidget] = useState(false)
-  const [widgetUrl, setWidgetUrl] = useState('')
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   // Scroll animation hooks
   const { ref: heroRef, inView: heroInView } = useInView({
@@ -139,27 +139,6 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* Widget */}
-            {showWidget && (
-              <div className='mt-8 max-w-4xl mx-auto animate-fade-in-up'>
-                <div className='flex justify-end mb-4'>
-                  <Button
-                    onClick={() => setShowWidget(false)}
-                    variant="secondary"
-                    size="sm"
-                  >
-                    {locale === 'ar' ? 'إغلاق' : 'Close'}
-                  </Button>
-                </div>
-                <iframe
-                  src={widgetUrl}
-                  className='w-full h-[600px] border-0 rounded-2xl shadow-2xl'
-                  title="Sondos AI Widget"
-                  allow="fullscreen; microphone; camera; autoplay; encrypted-media"
-                />
-              </div>
-            )}
-
             {/* CTA Buttons */}
             <div 
               ref={ctaRef}
@@ -174,8 +153,7 @@ export default function Hero() {
                 onClick={() => {
                   trackDemoRequest()
                   trackEvent('cta_clicked', 'engagement', 'app_signup')
-                  setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
-                  setShowWidget(true)
+                  setIsModalOpen(true)
                 }}
                 aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
               >
@@ -192,8 +170,7 @@ export default function Hero() {
                 className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
                 onClick={() => {
                   trackEvent('cta_clicked', 'engagement', 'book_demo')
-                  setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
-                  setShowWidget(true)
+                  setIsModalOpen(true)
                 }}
                 aria-label={locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
               >
@@ -204,6 +181,13 @@ export default function Hero() {
           </div>
         </div>
       </Container>
+
+      {/* Sondos Form Modal */}
+      <FormModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        formUrl="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw"
+      />
     </Section>
   )
 }

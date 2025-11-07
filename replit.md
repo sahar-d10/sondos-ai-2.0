@@ -4,8 +4,18 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
-- **WhatsApp Button**: Updated WhatsApp contact number to +966 11 520 5416. Button now appears on all pages via Layout component and remains fixed on screen at all scroll positions.
+- **WhatsApp Chatbot Button**: Updated to number +966 11 510 2700. Button appears on all pages via Layout component, remains fixed on screen at all scroll positions (z-index: 50, bottom-6 right-6).
 - **Scroll to Top Button**: Repositioned from `bottom-6` to `bottom-24` to prevent overlap with WhatsApp button. Both buttons now properly separated.
+- **Footer Navigation Links**: All footer links now use wouter's Link component for instant navigation. Added aria-labels for accessibility. No scroll-to behavior or preventDefault() blocking clicks. Routes configured:
+  - خدماتنا (Our Services) → /industries
+  - الأسعار (Pricing) → /pricing  
+  - التكاملات (Integrations) → /integrations
+  - الموارد (Resources) → /resources
+  - المدونة (Blog) → /blog
+  - الحالات (Cases) → /case-studies
+  - ابدأ الآن (Get Started) → external link to app login
+  - سياسة الخصوصية (Privacy Policy) → /privacy
+  - شروط الخدمة (Terms) → /terms
 - **Footer Social Media Links**: Updated to Twitter/X (@call_sondos), LinkedIn, TikTok (@sondos__ai), Instagram (@sondos__ai). Removed Snapchat. Updated phone number to +966 11 520 5416.
 - **Partner Logos Marquee**: Implemented smooth infinite scroll animation with colorful brand logos (3x duplication for seamless loop), 30s animation, pause on hover, and fade edges.
 - **External Links**: All external links now open immediately with proper `window.open()` settings (noopener, noreferrer).

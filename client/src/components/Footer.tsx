@@ -268,6 +268,7 @@ export default function Footer() {
                         <Link
                           href={link.href}
                           className='footer-link touch-target text-responsive-sm block text-gray-300 transition-colors hover:text-white'
+                          aria-label={link.label}
                         >
                           {link.label}
                         </Link>

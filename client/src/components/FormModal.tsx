@@ -14,7 +14,10 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
 
   useEffect(() => {
     if (isOpen) {
+      console.log('✅ Modal is NOW OPEN!')
       document.body.style.overflow = 'hidden'
+    } else {
+      console.log('❌ Modal is CLOSED')
     }
     return () => {
       document.body.style.overflow = 'unset'
@@ -31,7 +34,12 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     }
   }, [isOpen, onClose])
 
-  if (!isOpen) return null
+  if (!isOpen) {
+    console.log('⚠️ Modal not rendered (isOpen is false)')
+    return null
+  }
+
+  console.log('🚀 Rendering modal with Portal to document.body')
 
   const backdropStyle: React.CSSProperties = {
     position: 'fixed',

@@ -151,9 +151,13 @@ export default function Hero() {
                 size="lg"
                 className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
                 onClick={() => {
-                  trackDemoRequest()
-                  trackEvent('cta_clicked', 'engagement', 'app_signup')
                   setIsModalOpen(true)
+                  try {
+                    trackDemoRequest()
+                    trackEvent('cta_clicked', 'engagement', 'app_signup')
+                  } catch (e) {
+                    console.log('Analytics tracking skipped')
+                  }
                 }}
                 aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
               >
@@ -169,8 +173,12 @@ export default function Hero() {
                 size="lg"
                 className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
                 onClick={() => {
-                  trackEvent('cta_clicked', 'engagement', 'book_demo')
                   setIsModalOpen(true)
+                  try {
+                    trackEvent('cta_clicked', 'engagement', 'book_demo')
+                  } catch (e) {
+                    console.log('Analytics tracking skipped')
+                  }
                 }}
                 aria-label={locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
               >

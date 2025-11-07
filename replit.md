@@ -15,6 +15,8 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - Backdrop blur effect with click-to-close functionality
   - Escape key support for accessibility
   - Body scroll lock when modal is open
+  - Fixed analytics tracking issue that prevented modal from opening
+  - Both CTA buttons ("ابدأ تجربتك المجانية" and "احجز عرض تجريبي") now open the form modal
 
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section

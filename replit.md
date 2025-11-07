@@ -7,12 +7,13 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section
   - Added "Contact Us" link prominently
-  - Enhanced contact information cards with icons (Email, Phone, WhatsApp)
+  - Contact information (Email, Phone, WhatsApp) aligned to the right with RTL support
+  - Scroll-to-top button centered at bottom of footer (no longer fixed position)
   - Improved social media icons with hover effects
   - Better organized footer sections with clean borders
   - Added smooth transitions and hover animations
   - Gradient background (gray-900 to gray-950)
-  - Responsive design for all screen sizes
+  - Responsive design for all screen sizes with no overlapping elements
   - Quick access to all important pages and legal documents
 
 - **Contact Us Page Added**: Created comprehensive "/contact" page with:

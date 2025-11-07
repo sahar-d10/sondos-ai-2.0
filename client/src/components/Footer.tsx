@@ -199,7 +199,7 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div className='border-t border-gray-800 pt-8 pb-8'>
-            <div className='flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8'>
+            <div className='flex flex-col sm:flex-row items-start justify-end rtl:justify-start gap-6 sm:gap-8'>
               <a href='mailto:info@sondos-ai.com' className='flex items-center gap-3 text-gray-300 hover:text-white transition-colors'>
                 <Mail className='h-5 w-5 text-[#6e59cf]' />
                 <span className='text-sm'>info@sondos-ai.com</span>
@@ -241,20 +241,22 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
+          {/* Back to Top Button - Centered at Bottom */}
+          <div className={`flex justify-center pt-6 transition-all duration-300 ${
+            showBackToTop ? 'opacity-100 max-h-20' : 'opacity-0 max-h-0 overflow-hidden pointer-events-none'
+          }`}>
+            <button
+              onClick={scrollToTop}
+              className='back-to-top touch-target hover:bg-primary/90 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 hover:scale-110'
+              aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Back to top of page'}
+              title={locale === 'ar' ? 'اضغط للعودة إلى أعلى الصفحة' : 'Click to go back to top'}
+            >
+              <ArrowUp className='h-5 w-5' />
+            </button>
+          </div>
         </div>
       </Container>
-
-      {/* Back to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className={`back-to-top touch-target hover:bg-primary/90 fixed bottom-24 right-6 z-50 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 hover:scale-110 ${
-          showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
-        }`}
-        aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Back to top of page'}
-        title={locale === 'ar' ? 'اضغط للعودة إلى أعلى الصفحة' : 'Click to go back to top'}
-      >
-        <ArrowUp className='h-5 w-5' />
-      </button>
     </footer>
   )
 }

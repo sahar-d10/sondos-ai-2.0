@@ -198,43 +198,22 @@ export default function Footer() {
           </div>
 
           {/* Contact Information */}
-          <div className='border-t border-gray-800 pt-8 mb-8'>
-            <div className='grid grid-cols-1 sm:grid-cols-3 gap-6'>
-              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
-                <div className='w-10 h-10 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-lg flex items-center justify-center flex-shrink-0'>
-                  <Mail className='h-5 w-5 text-white' />
-                </div>
-                <div>
-                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}</p>
-                  <a href='mailto:info@sondos-ai.com' className='text-responsive-sm hover:text-white transition-colors'>
-                    info@sondos-ai.com
-                  </a>
-                </div>
-              </div>
+          <div className='border-t border-gray-800 pt-8 pb-8'>
+            <div className='flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8'>
+              <a href='mailto:info@sondos-ai.com' className='flex items-center gap-3 text-gray-300 hover:text-white transition-colors'>
+                <Mail className='h-5 w-5 text-[#6e59cf]' />
+                <span className='text-sm'>info@sondos-ai.com</span>
+              </a>
 
-              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
-                <div className='w-10 h-10 bg-gradient-to-br from-[#6e59cf] to-[#ff443b] rounded-lg flex items-center justify-center flex-shrink-0'>
-                  <Phone className='h-5 w-5 text-white' />
-                </div>
-                <div>
-                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'الهاتف' : 'Phone'}</p>
-                  <a href='tel:+966539332954' className='text-responsive-sm ltr hover:text-white transition-colors' dir='ltr'>
-                    +966 53 933 2954
-                  </a>
-                </div>
-              </div>
+              <a href='tel:+966539332954' className='flex items-center gap-3 text-gray-300 hover:text-white transition-colors'>
+                <Phone className='h-5 w-5 text-[#ff443b]' />
+                <span className='text-sm ltr' dir='ltr'>+966 53 933 2954</span>
+              </a>
 
-              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
-                <div className='w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0'>
-                  <MessageCircle className='h-5 w-5 text-white' />
-                </div>
-                <div>
-                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'واتساب' : 'WhatsApp'}</p>
-                  <a href='https://wa.me/966539332954' target='_blank' rel='noopener noreferrer' className='text-responsive-sm hover:text-white transition-colors'>
-                    {locale === 'ar' ? 'تواصل الآن' : 'Chat Now'}
-                  </a>
-                </div>
-              </div>
+              <a href='https://wa.me/966539332954' target='_blank' rel='noopener noreferrer' className='flex items-center gap-3 text-gray-300 hover:text-white transition-colors'>
+                <MessageCircle className='h-5 w-5 text-green-500' />
+                <span className='text-sm'>{locale === 'ar' ? 'واتساب' : 'WhatsApp'}</span>
+              </a>
             </div>
           </div>
 

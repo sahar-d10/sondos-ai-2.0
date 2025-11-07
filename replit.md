@@ -5,7 +5,7 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 # Recent Changes (November 7, 2025)
 
 - **Contact Us Page Added**: Created comprehensive "/contact" page with:
-  - Email: support@sondos-ai.com
+  - Email: info@sondos-ai.com
   - Phone: +966 53 933 2954
   - Location: Saudi Arabia
   - 24-hour response time guarantee

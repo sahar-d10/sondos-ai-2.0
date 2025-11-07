@@ -77,10 +77,10 @@ export default function Contact() {
                     {locale === 'ar' ? '📧 البريد الإلكتروني' : '📧 Email'}
                   </h3>
                   <a 
-                    href='mailto:support@sondos-ai.com'
+                    href='mailto:info@sondos-ai.com'
                     className='text-[#3d2daa] hover:text-[#6e59cf] font-medium transition-colors'
                   >
-                    support@sondos-ai.com
+                    info@sondos-ai.com
                   </a>
                 </div>
               </div>

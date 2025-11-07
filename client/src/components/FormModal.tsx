@@ -46,35 +46,33 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     <div 
       className='fixed inset-0 flex items-center justify-center p-4'
       style={{
-        zIndex: 50,
+        zIndex: 9999,
         backgroundColor: 'rgba(0, 0, 0, 0.75)'
       }}
       onClick={onClose}
     >
       <div 
-        className='relative w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden'
+        className='relative w-full max-w-md bg-white rounded-2xl shadow-2xl'
         onClick={(e) => e.stopPropagation()}
         role='dialog'
         aria-modal='true'
         aria-label={locale === 'ar' ? 'نموذج سندس AI' : 'Sondos AI Form'}
-        style={{
-          maxHeight: '90vh'
-        }}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className='absolute top-4 right-4 z-10 rounded-full bg-gray-100 p-2 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
+          className='absolute top-3 right-3 rounded-full bg-gray-100 p-2 text-gray-600 hover:bg-gray-200 hover:text-gray-900 transition-colors'
           aria-label={locale === 'ar' ? 'إغلاق النموذج' : 'Close form'}
+          style={{ zIndex: 10 }}
         >
           <X className='h-5 w-5' />
         </button>
 
-        {/* Iframe */}
-        <div className='w-full' style={{ height: '80vh', maxHeight: '700px', minHeight: '500px' }}>
+        {/* Iframe Container */}
+        <div className='w-full overflow-hidden rounded-2xl' style={{ height: '85vh', maxHeight: '700px', minHeight: '500px' }}>
           <iframe
             src={formUrl}
-            className='h-full w-full border-0'
+            className='w-full h-full border-0'
             title={locale === 'ar' ? 'نموذج سندس AI' : 'Sondos AI Form'}
             allow='fullscreen; clipboard-write'
             loading='eager'

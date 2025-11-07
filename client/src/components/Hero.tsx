@@ -151,9 +151,7 @@ export default function Hero() {
                 size="lg"
                 className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
                 onClick={() => {
-                  console.log('🔴 BUTTON CLICKED!')
                   setIsModalOpen(true)
-                  console.log('🔴 Modal state:', isModalOpen, '→ true')
                   try {
                     trackDemoRequest()
                     trackEvent('cta_clicked', 'engagement', 'app_signup')

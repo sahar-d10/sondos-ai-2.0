@@ -15,10 +15,7 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
     }
-
     return () => {
       document.body.style.overflow = 'unset'
     }
@@ -26,61 +23,47 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
+      if (e.key === 'Escape') onClose()
     }
-
     if (isOpen) {
       document.addEventListener('keydown', handleEscape)
-    }
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
+      return () => document.removeEventListener('keydown', handleEscape)
     }
   }, [isOpen, onClose])
 
   if (!isOpen) return null
 
-  const modalContent = (
+  return createPortal(
     <div 
-      className='fixed inset-0 flex items-center justify-center p-4'
-      style={{
-        zIndex: 9999,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)'
-      }}
+      className='fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80'
       onClick={onClose}
     >
       <div 
-        className='relative w-full max-w-md bg-white rounded-2xl shadow-2xl'
+        className='relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden'
         onClick={(e) => e.stopPropagation()}
         role='dialog'
         aria-modal='true'
         aria-label={locale === 'ar' ? 'نموذج سندس AI' : 'Sondos AI Form'}
+        style={{ maxHeight: '90vh' }}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
-          className='absolute top-3 right-3 rounded-full bg-gray-100 p-2 text-gray-600 hover:bg-gray-200 hover:text-gray-900 transition-colors'
-          aria-label={locale === 'ar' ? 'إغلاق النموذج' : 'Close form'}
-          style={{ zIndex: 10 }}
+          className='absolute top-4 right-4 z-10 rounded-full bg-white/90 backdrop-blur p-2 text-gray-700 hover:bg-white hover:text-gray-900 shadow-lg transition-all'
+          aria-label={locale === 'ar' ? 'إغلاق' : 'Close'}
         >
-          <X className='h-5 w-5' />
+          <X className='w-5 h-5' />
         </button>
 
-        {/* Iframe Container */}
-        <div className='w-full overflow-hidden rounded-2xl' style={{ height: '85vh', maxHeight: '700px', minHeight: '500px' }}>
+        <div className='w-full h-[85vh] max-h-[700px]'>
           <iframe
             src={formUrl}
             className='w-full h-full border-0'
             title={locale === 'ar' ? 'نموذج سندس AI' : 'Sondos AI Form'}
             allow='fullscreen; clipboard-write'
-            loading='eager'
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
-
-  return createPortal(modalContent, document.body)
 }

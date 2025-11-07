@@ -12,8 +12,10 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
   const { locale } = useLanguage()
 
   useEffect(() => {
+    console.log('🔔 FormModal isOpen changed:', isOpen)
     if (isOpen) {
       document.body.style.overflow = 'hidden'
+      console.log('🚀 Modal should be visible now')
     } else {
       document.body.style.overflow = 'unset'
     }
@@ -39,19 +41,44 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     }
   }, [isOpen, onClose])
 
-  if (!isOpen) return null
+  if (!isOpen) {
+    console.log('❌ Modal is closed - returning null')
+    return null
+  }
+
+  console.log('🎉 Modal is OPEN - rendering now!')
 
   return (
     <>
       {/* Backdrop */}
       <div
-        className='fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] transition-opacity duration-300 animate-fade-in'
+        className='fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 animate-fade-in'
         onClick={onClose}
         aria-hidden='true'
+        style={{ 
+          zIndex: 9998,
+          backgroundColor: 'rgba(0, 0, 0, 0.7)',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backdropFilter: 'blur(4px)'
+        }}
       />
 
       {/* Modal Container */}
-      <div className='fixed inset-0 z-[101] overflow-y-auto'>
+      <div 
+        className='fixed inset-0 overflow-y-auto'
+        style={{
+          zIndex: 9999,
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0
+        }}
+      >
         <div className='flex min-h-full items-center justify-center p-4 sm:p-6'>
           <div
             className='relative w-full max-w-[480px] bg-white rounded-2xl shadow-2xl animate-scale-in'

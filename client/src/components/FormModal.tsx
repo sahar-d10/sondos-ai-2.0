@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 
@@ -12,10 +13,8 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
   const { locale } = useLanguage()
 
   useEffect(() => {
-    console.log('🔔 FormModal isOpen changed:', isOpen)
     if (isOpen) {
       document.body.style.overflow = 'hidden'
-      console.log('🚀 Modal should be visible now')
     } else {
       document.body.style.overflow = 'unset'
     }
@@ -41,14 +40,9 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     }
   }, [isOpen, onClose])
 
-  if (!isOpen) {
-    console.log('❌ Modal is closed - returning null')
-    return null
-  }
+  if (!isOpen) return null
 
-  console.log('🎉 Modal is OPEN - rendering now!')
-
-  return (
+  const modalContent = (
     <>
       {/* Backdrop */}
       <div
@@ -85,7 +79,7 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
             onClick={(e) => e.stopPropagation()}
             role='dialog'
             aria-modal='true'
-            aria-labelledby='modal-title'
+            aria-label={locale === 'ar' ? 'نموذج سندس AI' : 'Sondos AI Form'}
           >
             {/* Close Button */}
             <button
@@ -156,4 +150,6 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
       `}</style>
     </>
   )
+
+  return createPortal(modalContent, document.body)
 }

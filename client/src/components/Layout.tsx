@@ -1,5 +1,6 @@
 import Header from './Header'
 import Footer from './Footer'
+import WhatsAppButton from './WhatsAppButton'
 import React, { Suspense } from 'react'
 
 interface LayoutProps {
@@ -34,6 +35,7 @@ export default function Layout({ children }: LayoutProps) {
       </Suspense>
       <main>{children}</main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }

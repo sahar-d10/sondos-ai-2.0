@@ -309,7 +309,7 @@ export default function Footer() {
       {/* Back to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`back-to-top touch-target hover:bg-primary/90 fixed bottom-6 right-6 z-50 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 ${
+        className={`back-to-top touch-target hover:bg-primary/90 fixed bottom-24 right-6 z-50 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 ${
           showBackToTop ? 'visible' : ''
         }`}
         aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Back to top of page'}

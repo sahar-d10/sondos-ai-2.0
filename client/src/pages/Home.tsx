@@ -7,7 +7,6 @@ import UseCases from '@/components/UseCases'
 import HowItWorks from '@/components/HowItWorks'
 import FinalCTA from '@/components/FinalCTA'
 import NewTestimonials from '@/components/NewTestimonials'
-import WhatsAppButton from '@/components/WhatsAppButton'
 import SEOHead from '@/components/SEOHead'
 
 export default function Home() {
@@ -41,9 +40,6 @@ export default function Home() {
 
       {/* Final CTA - ابدأ الآن */}
       <FinalCTA />
-
-      {/* WhatsApp Floating Button */}
-      <WhatsAppButton />
     </>
   )
 }

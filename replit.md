@@ -2,10 +2,19 @@
 
 This project is a multi-page AI voice agent SaaS application built with React, TypeScript, and Vite. It provides AI-powered phone call automation for businesses, handling customer support, appointment booking, lead qualification, and sales calls. The platform features a modern web interface with multi-language support (8 languages including RTL for Arabic), comprehensive pricing plans, industry-specific solutions, and a white-label offering. The core business vision is to empower companies with 24/7 AI sales and support agents, significantly increasing sales and customer engagement while reducing operational costs.
 
+# Recent Changes (November 7, 2025)
+
+- **WhatsApp Button**: Updated WhatsApp contact number to +966 11 520 5416. Button now appears on all pages via Layout component and remains fixed on screen at all scroll positions.
+- **Scroll to Top Button**: Repositioned from `bottom-6` to `bottom-24` to prevent overlap with WhatsApp button. Both buttons now properly separated.
+- **Footer Social Media Links**: Updated to Twitter/X (@call_sondos), LinkedIn, TikTok (@sondos__ai), Instagram (@sondos__ai). Removed Snapchat. Updated phone number to +966 11 520 5416.
+- **Partner Logos Marquee**: Implemented smooth infinite scroll animation with colorful brand logos (3x duplication for seamless loop), 30s animation, pause on hover, and fade edges.
+- **External Links**: All external links now open immediately with proper `window.open()` settings (noopener, noreferrer).
+
 # User Preferences
 
 - Preferred communication style: Simple, everyday language.
 - Brand Colors: Blue #3d2daa (primary), Purple #6e59cf (secondary), Red #ff443b (accent)
+- Contact: WhatsApp +966 11 520 5416, Email info@sondos-ai.com
 
 # System Architecture
 

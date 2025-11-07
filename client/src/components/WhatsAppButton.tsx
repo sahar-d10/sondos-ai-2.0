@@ -5,7 +5,7 @@ export default function WhatsAppButton() {
   const { locale } = useLanguage()
 
   const handleClick = () => {
-    window.open('https://wa.me/966500000000', '_blank')
+    window.open('https://wa.me/966115205416', '_blank', 'noopener,noreferrer')
   }
 
   return (

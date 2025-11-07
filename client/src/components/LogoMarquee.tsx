@@ -22,56 +22,79 @@ export default function LogoMarquee() {
     triggerOnce: true,
   })
 
-  // تكرار الشعارات لإنشاء تأثير حلقة مستمرة
-  const duplicatedLogos = [...partnerLogos, ...partnerLogos]
+  // تكرار الشعارات 3 مرات لإنشاء تأثير حلقة مستمرة
+  const duplicatedLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos]
 
   return (
     <div 
       ref={ref}
       className={`
-        relative overflow-hidden
+        relative overflow-hidden w-full
         transition-all duration-1000 ease-out
         ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
       `}
+      style={{ height: '80px' }}
     >
       {/* Gradient overlays for fade effect */}
-      <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-gray-50 to-transparent"></div>
-      <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-gray-50 to-transparent"></div>
+      <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-white to-transparent"></div>
+      <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-white to-transparent"></div>
       
-      <div className="flex animate-marquee hover:pause-animation">
-        {duplicatedLogos.map((partner, index) => (
-          <div
-            key={`${partner.iconSlug}-${index}`}
-            className='mx-8 flex items-center justify-center transition-all duration-300 hover:scale-110'
-          >
-            <img
-              src={`https://cdn.simpleicons.org/${partner.iconSlug}/${partner.color}`}
-              alt={partner.name}
-              className='h-10 md:h-12 w-auto opacity-70 hover:opacity-100 transition-opacity duration-300'
-              title={partner.name}
-            />
-          </div>
-        ))}
+      <div className="marquee-container">
+        <div className="marquee-content">
+          {duplicatedLogos.map((partner, index) => (
+            <div
+              key={`${partner.iconSlug}-${index}`}
+              className='logo-item'
+            >
+              <img
+                src={`https://cdn.simpleicons.org/${partner.iconSlug}/${partner.color}`}
+                alt={partner.name}
+                className='h-10 w-auto'
+                title={partner.name}
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       <style>{`
-        @keyframes marquee {
-          0% {
+        @keyframes scroll {
+          from {
             transform: translateX(0);
           }
-          100% {
-            transform: translateX(-50%);
+          to {
+            transform: translateX(calc(-100% / 3));
           }
         }
         
-        .animate-marquee {
-          display: inline-flex;
-          animation: marquee 20s linear infinite;
-          will-change: transform;
+        .marquee-container {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          overflow: hidden;
         }
         
-        .animate-marquee:hover {
+        .marquee-content {
+          display: flex;
+          align-items: center;
+          gap: 3rem;
+          animation: scroll 30s linear infinite;
+        }
+        
+        .marquee-content:hover {
           animation-play-state: paused;
+        }
+        
+        .logo-item {
+          flex-shrink: 0;
+          opacity: 0.7;
+          transition: all 0.3s ease;
+        }
+        
+        .logo-item:hover {
+          opacity: 1;
+          transform: scale(1.1);
         }
       `}</style>
     </div>

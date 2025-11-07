@@ -88,6 +88,7 @@ export default function Footer() {
         { label: t.nav.industries, href: '/industries' },
         { label: t.nav.pricing, href: '/pricing' },
         { label: t.nav.integrations, href: '/integrations' },
+        { label: locale === 'ar' ? 'تواصل معنا' : 'Contact Us', href: '/contact' },
         { label: t.nav.getStarted, href: 'https://app.sondos-ai.com/login', external: true },
       ],
     },

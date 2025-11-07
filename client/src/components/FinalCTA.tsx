@@ -3,6 +3,7 @@ import Section from './Section'
 import Button from './Button'
 import { useLanguage } from '@/hooks/useLanguage'
 import { Rocket, Play } from 'lucide-react'
+import { Link } from 'wouter'
 
 export default function FinalCTA() {
   const { locale } = useLanguage()
@@ -45,16 +46,15 @@ export default function FinalCTA() {
               {locale === 'ar' ? 'جرّب مجانًا' : 'Try for Free'}
             </Button>
             
-            <Button
-              variant="primary"
-              size="lg"
-              className='btn-responsive touch-target bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 border-2 border-white/20'
-              onClick={() => {
-                window.location.href = 'https://wa.me/yourphonenumber'
-              }}
-            >
-              {locale === 'ar' ? 'تواصل معنا الآن' : 'Contact Us Now'}
-            </Button>
+            <Link href='/contact'>
+              <Button
+                variant="primary"
+                size="lg"
+                className='btn-responsive touch-target bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 border-2 border-white/20'
+              >
+                {locale === 'ar' ? 'تواصل معنا الآن' : 'Contact Us Now'}
+              </Button>
+            </Link>
           </div>
         </div>
       </Container>

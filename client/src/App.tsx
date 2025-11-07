@@ -21,6 +21,7 @@ import About from '@/pages/About'
 import Blog from '@/pages/Blog'
 import BlogPost from '@/pages/BlogPost'
 import HowItWorks from '@/pages/HowItWorks'
+import Contact from '@/pages/Contact'
 import Login from '@/pages/Login'
 import Signup from '@/pages/Signup'
 import Privacy from '@/pages/Privacy'
@@ -54,6 +55,7 @@ function Router() {
         {/* <Route path='/blog' component={Blog} /> Hidden as requested */}
         <Route path='/case-studies' component={CaseStudies} />
         <Route path='/about' component={About} />
+        <Route path='/contact' component={Contact} />
         <Route path='/blog' component={Blog} />
         <Route path='/blog/:id' component={BlogPost} />
         <Route path='/how-it-works' component={HowItWorks} />

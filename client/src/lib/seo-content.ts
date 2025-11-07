@@ -8,7 +8,7 @@ export const seoContent = {
       ar: 'سندس AI - حوّل مكالماتك إلى تجربة ذكية وآلية بالكامل'
     },
     description: {
-      en: 'Sondos - Your intelligent phone assistant. Receive customer calls and respond automatically with natural voice, 24/7. Supporting 40+ languages with advanced AI technology.',
+      en: 'Sondos AI - Your intelligent phone assistant. Receive customer calls and respond automatically with natural voice, 24/7. Supporting 40+ languages with advanced AI technology.',
       ar: 'سندس – مساعدك الذكي للمكالمات الهاتفية. استقبل مكالمات عملائك، وأجب عليهم آليًا بصوتٍ طبيعي، على مدار الساعة. دعم 40+ لغة بتقنية ذكاء اصطناعي متطورة.'
     },
     keywords: {

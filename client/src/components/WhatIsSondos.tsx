@@ -12,7 +12,7 @@ export default function WhatIsSondos() {
         <div className='max-w-4xl mx-auto text-center'>
           {/* Title */}
           <h2 className='text-responsive-3xl sm:text-responsive-4xl font-bold mb-6 text-gray-900'>
-            {locale === 'ar' ? 'ما هي منصة سندس؟' : 'What is Sondos Platform?'}
+            {locale === 'ar' ? 'ما هي منصة سندس؟' : 'What is Sondos AI Platform?'}
           </h2>
 
           {/* Description */}
@@ -20,7 +20,7 @@ export default function WhatIsSondos() {
             <p className='text-responsive-lg text-gray-700 leading-relaxed'>
               {locale === 'ar'
                 ? 'منصة سندس هي نظام ذكاء اصطناعي متطور متخصص في إدارة المكالمات الصوتية بشكل ذكي وسلس.'
-                : 'Sondos platform is an advanced AI system specialized in managing voice calls intelligently and seamlessly.'}
+                : 'Sondos AI platform is an advanced AI system specialized in managing voice calls intelligently and seamlessly.'}
             </p>
 
             <p className='text-responsive-lg text-gray-700 leading-relaxed'>
@@ -32,7 +32,7 @@ export default function WhatIsSondos() {
             <p className='text-responsive-xl font-semibold text-primary mt-8'>
               {locale === 'ar'
                 ? 'انطلق بمشروعك بثقة، ودع "سندس" تتولى القيادة.'
-                : 'Launch your project with confidence, and let "Sondos" take the lead.'}
+                : 'Launch your project with confidence, and let "Sondos AI" take the lead.'}
             </p>
           </div>
 

@@ -218,7 +218,7 @@ export default function SEOHead({
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'Sondos AI',
-            alternateName: ['سندس AI', 'Sondos'],
+            alternateName: ['سندس AI', 'Sondos AI'],
             url: url,
             logo: `${url}/assets/sondos-lockup-light.png`,
             description: finalDescription,

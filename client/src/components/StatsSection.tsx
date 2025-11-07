@@ -31,7 +31,7 @@ export default function StatsSection() {
     {
       number: '+10,000',
       label: isArabic ? 'مستخدم نشط' : 'Active Users',
-      description: isArabic ? 'شركات تنمو مع سندس' : 'Companies growing with Sondos',
+      description: isArabic ? 'شركات تنمو مع سندس' : 'Companies growing with Sondos AI',
       icon: Users,
     },
   ]

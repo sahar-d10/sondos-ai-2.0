@@ -4,6 +4,14 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
+- **Brand Name Update**: Changed all references from "Sondos" to "Sondos AI" across the entire website including:
+  - Logo component (header and footer)
+  - SEO metadata and schema markup
+  - Page titles and descriptions
+  - Component text content
+  - Training academy references
+  - All user-facing text
+
 - **Integrations Page - Extended Logo Collection**: Added 120+ integration logos across all categories:
   - **Artificial Intelligence**: OpenAI, Anthropic, Google Gemini, Hugging Face, Cohere, Stability AI
   - **Business Intelligence**: Tableau, Power BI, Looker, Metabase, dbt, Grafana, Google Analytics, Mixpanel, Amplitude, Segment

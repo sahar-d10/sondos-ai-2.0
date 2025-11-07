@@ -10,6 +10,7 @@ import {
   Award,
   Shield,
   Zap,
+  MessageCircle,
 } from 'lucide-react'
 import Container from './Container'
 import Logo from './Logo'
@@ -38,9 +39,7 @@ interface SocialLink {
 export default function Footer() {
   const { locale } = useLanguage()
   const t = messages[locale as keyof typeof messages] || messages.en
-  const [email, setEmail] = useState('')
   const [showBackToTop, setShowBackToTop] = useState(false)
-  const [isSubscribing, setIsSubscribing] = useState(false)
 
   // Show back to top button when scrolled
   useEffect(() => {
@@ -109,29 +108,13 @@ export default function Footer() {
     },
   ]
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email.trim()) return
-
-    setIsSubscribing(true)
-    try {
-      // Newsletter subscription logic here
-      // console.log('Newsletter subscription:', email)
-      setEmail('')
-    } catch (error) {
-      // console.error('Newsletter subscription error:', error)
-    } finally {
-      setIsSubscribing(false)
-    }
-  }
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <footer
-      className='footer-responsive relative bg-gray-900 text-white'
+      className='footer-responsive relative bg-gradient-to-b from-gray-900 to-gray-950 text-white'
       role='contentinfo'
       aria-label={
         locale === 'ar'
@@ -142,10 +125,10 @@ export default function Footer() {
       {/* Main Footer Content */}
       <Container>
         <div className='py-12 sm:py-16 lg:py-20'>
-          {/* Top Section - Company Info and Newsletter */}
-          <div className='mb-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12'>
+          {/* Top Section - Company Info */}
+          <div className='mb-12 grid grid-cols-1 gap-12 lg:grid-cols-3'>
             {/* Company Information */}
-            <div className='space-y-6'>
+            <div className='lg:col-span-1 space-y-6'>
               <div className='flex items-center space-x-3 rtl:space-x-reverse'>
                 <Logo
                   variant='light'
@@ -162,27 +145,6 @@ export default function Footer() {
                   : 'Sondos AI - Advanced AI platform for intelligent communication solutions. We revolutionize how businesses interact with their customers through sophisticated AI agents.'}
               </p>
 
-              {/* Contact Information */}
-              <div className='space-y-3'>
-                <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse'>
-                  <Mail className='h-5 w-5 text-primary' />
-                  <span className='text-responsive-sm'>info@sondos-ai.com</span>
-                </div>
-                <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse'>
-                  <Phone className='h-5 w-5 text-primary' />
-                  <span className='text-responsive-sm ltr' dir='ltr'>
-                    +966 11 520 5416
-                  </span>
-                </div>
-
-                <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse'>
-                  <MapPin className='h-5 w-5 text-primary' />
-                  <span className='text-responsive-sm'>
-                    {locale === 'ar' ? 'الرياض، المملكة العربية السعودية' : 'Riyadh, Saudi Arabia'}
-                  </span>
-                </div>
-              </div>
-
               {/* Social Links */}
               <div className='flex space-x-4 rtl:space-x-reverse'>
                 {socialLinks.map(social => (
@@ -191,7 +153,7 @@ export default function Footer() {
                     href={social.href}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className={`social-link touch-target flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-all duration-300 ${social.color} hover:bg-gray-700`}
+                    className={`social-link touch-target flex h-12 w-12 items-center justify-center rounded-full bg-gray-800/50 text-gray-300 transition-all duration-300 ${social.color} hover:bg-gray-700 hover:scale-110`}
                     aria-label={`${social.name} - ${locale === 'ar' ? 'يفتح في نافذة جديدة' : 'opens in new window'}`}
                   >
                     {social.icon}
@@ -200,85 +162,80 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Newsletter Subscription */}
-            <div className='space-y-6'>
-              <div>
-                <h3 className='text-responsive-xl mb-2 font-bold text-white'>
-                  {locale === 'ar' ? 'اشترك في النشرة الإخبارية' : 'Subscribe to Newsletter'}
-                </h3>
-                <p className='text-responsive-sm text-gray-300'>
-                  {locale === 'ar'
-                    ? 'احصل على آخر التحديثات والأخبار حول الذكاء الاصطناعي وحلول الاتصال'
-                    : 'Get the latest updates and news about AI and communication solutions'}
-                </p>
-              </div>
-
-              <form onSubmit={handleNewsletterSubmit} className='space-y-4'>
-                <div className='flex flex-col gap-3 sm:flex-row'>
-                  <input
-                    type='email'
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder={locale === 'ar' ? 'بريدك الإلكتروني' : 'Your email'}
-                    className='input-responsive flex-1 rounded-lg border border-gray-700 bg-gray-800 text-white placeholder-gray-400 focus:border-transparent focus:ring-2 focus:ring-primary'
-                    required
-                    aria-label={
-                      locale === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'
-                    }
-                  />
-                  <button
-                    type='submit'
-                    disabled={isSubscribing}
-                    className='btn-responsive touch-target hover:bg-primary/90 rounded-lg bg-primary px-6 py-3 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50'
-                    aria-label={
-                      locale === 'ar' ? 'اشتراك في النشرة الإخبارية' : 'Subscribe to newsletter'
-                    }
-                  >
-                    {isSubscribing
-                      ? locale === 'ar'
-                        ? 'جاري الاشتراك...'
-                        : 'Subscribing...'
-                      : locale === 'ar'
-                        ? 'اشتراك'
-                        : 'Subscribe'}
-                  </button>
+            {/* Footer Links Sections */}
+            <div className='lg:col-span-2 grid grid-cols-1 gap-8 sm:grid-cols-3'>
+              {footerSections.map(section => (
+                <div key={section.title} className='space-y-4'>
+                  <h4 className='text-responsive-lg font-bold text-white border-b border-gray-800 pb-2'>{section.title}</h4>
+                  <ul className='space-y-3'>
+                    {section.links.map(link => (
+                      <li key={link.href}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='footer-link touch-target text-responsive-sm block text-gray-400 transition-colors hover:text-white hover:translate-x-1 rtl:hover:-translate-x-1 duration-200'
+                            aria-label={`${link.label} - ${locale === 'ar' ? 'يفتح في نافذة جديدة' : 'opens in new window'}`}
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className='footer-link touch-target text-responsive-sm block text-gray-400 transition-all hover:text-white hover:translate-x-1 rtl:hover:-translate-x-1 duration-200'
+                            aria-label={link.label}
+                          >
+                            {link.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </form>
+              ))}
             </div>
           </div>
 
-          {/* Middle Section - Footer Links */}
-          <div className='grid grid-cols-1 gap-8 border-t border-gray-800 py-8 sm:grid-cols-2 lg:grid-cols-3'>
-            {footerSections.map(section => (
-              <div key={section.title} className='space-y-4'>
-                <h4 className='text-responsive-lg font-semibold text-white'>{section.title}</h4>
-                <ul className='space-y-2'>
-                  {section.links.map(link => (
-                    <li key={link.href}>
-                      {link.external ? (
-                        <a
-                          href={link.href}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          className='footer-link touch-target text-responsive-sm block text-gray-300 transition-colors hover:text-white'
-                          aria-label={`${link.label} - ${locale === 'ar' ? 'يفتح في نافذة جديدة' : 'opens in new window'}`}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className='footer-link touch-target text-responsive-sm block text-gray-300 transition-colors hover:text-white'
-                          aria-label={link.label}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+          {/* Contact Information */}
+          <div className='border-t border-gray-800 pt-8 mb-8'>
+            <div className='grid grid-cols-1 sm:grid-cols-3 gap-6'>
+              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
+                <div className='w-10 h-10 bg-gradient-to-br from-[#3d2daa] to-[#6e59cf] rounded-lg flex items-center justify-center flex-shrink-0'>
+                  <Mail className='h-5 w-5 text-white' />
+                </div>
+                <div>
+                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}</p>
+                  <a href='mailto:info@sondos-ai.com' className='text-responsive-sm hover:text-white transition-colors'>
+                    info@sondos-ai.com
+                  </a>
+                </div>
               </div>
-            ))}
+
+              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
+                <div className='w-10 h-10 bg-gradient-to-br from-[#6e59cf] to-[#ff443b] rounded-lg flex items-center justify-center flex-shrink-0'>
+                  <Phone className='h-5 w-5 text-white' />
+                </div>
+                <div>
+                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'الهاتف' : 'Phone'}</p>
+                  <a href='tel:+966539332954' className='text-responsive-sm ltr hover:text-white transition-colors' dir='ltr'>
+                    +966 53 933 2954
+                  </a>
+                </div>
+              </div>
+
+              <div className='flex items-center space-x-3 text-gray-300 rtl:space-x-reverse bg-gray-800/30 rounded-lg p-4 hover:bg-gray-800/50 transition-all duration-300'>
+                <div className='w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0'>
+                  <MessageCircle className='h-5 w-5 text-white' />
+                </div>
+                <div>
+                  <p className='text-xs text-gray-500 mb-1'>{locale === 'ar' ? 'واتساب' : 'WhatsApp'}</p>
+                  <a href='https://wa.me/966539332954' target='_blank' rel='noopener noreferrer' className='text-responsive-sm hover:text-white transition-colors'>
+                    {locale === 'ar' ? 'تواصل الآن' : 'Chat Now'}
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Bottom Section - Copyright and Additional Info */}
@@ -291,15 +248,15 @@ export default function Footer() {
             </div>
 
             <div className='text-responsive-sm flex items-center space-x-6 text-gray-400 rtl:space-x-reverse'>
-              <div className='flex items-center space-x-2 rtl:space-x-reverse'>
+              <div className='flex items-center space-x-2 rtl:space-x-reverse hover:text-green-400 transition-colors cursor-default'>
                 <Shield className='h-4 w-4 text-green-400' />
                 <span>{locale === 'ar' ? 'آمن 100%' : '100% Secure'}</span>
               </div>
-              <div className='flex items-center space-x-2 rtl:space-x-reverse'>
+              <div className='flex items-center space-x-2 rtl:space-x-reverse hover:text-yellow-400 transition-colors cursor-default'>
                 <Zap className='h-4 w-4 text-yellow-400' />
                 <span>{locale === 'ar' ? 'سريع' : 'Fast'}</span>
               </div>
-              <div className='flex items-center space-x-2 rtl:space-x-reverse'>
+              <div className='flex items-center space-x-2 rtl:space-x-reverse hover:text-blue-400 transition-colors cursor-default'>
                 <Award className='h-4 w-4 text-blue-400' />
                 <span>{locale === 'ar' ? 'موثوق' : 'Reliable'}</span>
               </div>
@@ -311,8 +268,8 @@ export default function Footer() {
       {/* Back to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`back-to-top touch-target hover:bg-primary/90 fixed bottom-24 right-6 z-50 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 ${
-          showBackToTop ? 'visible' : ''
+        className={`back-to-top touch-target hover:bg-primary/90 fixed bottom-24 right-6 z-50 rounded-full bg-primary p-3 text-white shadow-lg transition-all duration-300 hover:scale-110 ${
+          showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
         }`}
         aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Back to top of page'}
         title={locale === 'ar' ? 'اضغط للعودة إلى أعلى الصفحة' : 'Click to go back to top'}

@@ -4,6 +4,17 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
+- **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
+  - Removed newsletter subscription section
+  - Added "Contact Us" link prominently
+  - Enhanced contact information cards with icons (Email, Phone, WhatsApp)
+  - Improved social media icons with hover effects
+  - Better organized footer sections with clean borders
+  - Added smooth transitions and hover animations
+  - Gradient background (gray-900 to gray-950)
+  - Responsive design for all screen sizes
+  - Quick access to all important pages and legal documents
+
 - **Contact Us Page Added**: Created comprehensive "/contact" page with:
   - Email: info@sondos-ai.com
   - Phone: +966 53 933 2954

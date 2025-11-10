@@ -2,6 +2,7 @@ import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react'
 import Container from '@/components/Container'
 import Section from '@/components/Section'
 import SEOHead from '@/components/SEOHead'
+import ContactForm from '@/components/ContactForm'
 import { useLanguage } from '@/hooks/useLanguage'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
@@ -57,6 +58,16 @@ export default function Contact() {
                 : 'Have a project or inquiry? We\'re happy to help 👇'
               }
             </p>
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className='mb-20 max-w-5xl mx-auto'
+          >
+            <ContactForm formUrl="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw" />
           </motion.div>
 
           {/* Contact Cards */}

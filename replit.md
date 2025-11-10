@@ -4,30 +4,29 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
-- **Sondos Form Modal Integration** (November 10, 2025): Clean, professional modal popup for Sondos form:
-  - **Implementation**: Direct render with inline styles (removed React Portal for maximum compatibility)
-  - **Trigger Buttons**: 
+- **Sondos Form Integrated into Contact Page** (November 10, 2025): Sondos form permanently placed on Contact Us page:
+  - **Implementation**: Created ContactForm component with iframe-based form (no modal)
+  - **Location**: Contact Us page (/contact) - form appears at top after header
+  - **Trigger Buttons** (all redirect to /contact page):
     - Hero section: "ابدأ تجربتك المجانية" and "احجز عرض تجريبي"
-    - Header: "جرب مجاناً" (replaced old widget redirect)
+    - Header: "جرب مجاناً"
   - **Form URL**: https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw
   - **Design Features**:
-    - Black/80 backdrop covering entire viewport (fixed position)
-    - White rounded card (max-width: 32rem) centered on screen
-    - Close button (X) with white/90 background in top-right
-    - Responsive iframe (85vh height, max 700px)
-    - z-index: 999999 for absolute top stacking
-    - All styles applied as inline CSS for maximum reliability
-  - **UX Features**:
-    - Click backdrop to close
-    - Press Escape to close
-    - Body scroll lock when open
-    - Smooth transitions
-    - RTL/LTR support
+    - White card with gradient header (purple to red)
+    - Responsive iframe (700px height)
+    - Shadow and border styling for premium look
+    - RTL/LTR support for bilingual content
+  - **Contact Page Structure**:
+    1. Header with title "تواصل معنا"
+    2. Contact Form (new - at top)
+    3. Contact Cards (Email, Phone)
+    4. Response Time indicator
+    5. WhatsApp CTA button
+    6. FAQ section
   - **Technical**: 
-    - Analytics tracking wrapped in try-catch to prevent blocking
-    - Direct rendering without React Portal for better cross-browser compatibility
-    - Console debugging logs for troubleshooting
-    - Shared modal state between Header and Hero components
+    - Removed modal functionality completely
+    - All CTA buttons now use Link components to navigate to /contact
+    - Form displays immediately when page loads (no popup)
 
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section

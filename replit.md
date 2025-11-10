@@ -4,23 +4,27 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
-- **Sondos Form Modal Integration** (COMPLETED): Clean, professional modal popup for Sondos form:
-  - **Implementation**: React Portal with createPortal for proper z-index layering
+- **Sondos Form Modal Integration** (November 10, 2025): Clean, professional modal popup for Sondos form:
+  - **Implementation**: Direct render with inline styles (removed React Portal for maximum compatibility)
   - **Trigger**: Both CTA buttons ("ابدأ تجربتك المجانية" and "احجز عرض تجريبي") open the modal
   - **Form URL**: https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw
   - **Design Features**:
-    - Black/80 backdrop covering entire viewport
-    - White rounded card (max-w-lg) centered on screen
+    - Black/80 backdrop covering entire viewport (fixed position)
+    - White rounded card (max-width: 32rem) centered on screen
     - Close button (X) with white/90 background in top-right
     - Responsive iframe (85vh height, max 700px)
-    - z-index: 9999 for proper stacking
+    - z-index: 999999 for absolute top stacking
+    - All styles applied as inline CSS for maximum reliability
   - **UX Features**:
     - Click backdrop to close
     - Press Escape to close
     - Body scroll lock when open
     - Smooth transitions
     - RTL/LTR support
-  - **Technical**: Analytics tracking wrapped in try-catch to prevent blocking modal open
+  - **Technical**: 
+    - Analytics tracking wrapped in try-catch to prevent blocking
+    - Direct rendering without React Portal for better cross-browser compatibility
+    - Console debugging logs for troubleshooting
 
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section

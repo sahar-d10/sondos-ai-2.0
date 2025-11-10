@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 
@@ -34,12 +33,9 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     }
   }, [isOpen, onClose])
 
-  if (!isOpen) {
-    console.log('⚠️ Modal not rendered (isOpen is false)')
-    return null
-  }
+  if (!isOpen) return null
 
-  console.log('🚀 Rendering modal with Portal to document.body')
+  console.log('🚀 Rendering modal WITHOUT Portal (direct render)')
 
   const backdropStyle: React.CSSProperties = {
     position: 'fixed',
@@ -52,7 +48,8 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     alignItems: 'center',
     justifyContent: 'center',
     padding: '1rem',
-    zIndex: 99999
+    zIndex: 999999,
+    pointerEvents: 'auto'
   }
 
   const modalBoxStyle: React.CSSProperties = {
@@ -63,7 +60,10 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     borderRadius: '1rem',
     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
     overflow: 'hidden',
-    maxHeight: '90vh'
+    maxHeight: '90vh',
+    pointerEvents: 'auto',
+    opacity: 1,
+    visibility: 'visible'
   }
 
   const closeButtonStyle: React.CSSProperties = {
@@ -92,7 +92,8 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
     border: 'none'
   }
 
-  return createPortal(
+  // Render directly without Portal
+  return (
     <div style={backdropStyle} onClick={onClose}>
       <div 
         style={modalBoxStyle}
@@ -118,7 +119,6 @@ export default function FormModal({ isOpen, onClose, formUrl }: FormModalProps) 
           />
         </div>
       </div>
-    </div>,
-    document.body
+    </div>
   )
 }

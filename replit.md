@@ -4,6 +4,12 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
+- **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:
+  - Added GTM script in `<head>` section for full tracking capabilities
+  - Added GTM noscript iframe in `<body>` for fallback tracking
+  - Enables comprehensive event tracking, conversion tracking, and analytics across the entire website
+  - GTM ID: GTM-MR43ZXK5
+
 - **Sondos Form Integrated into Contact Page** (November 10, 2025): Sondos form permanently placed on Contact Us page:
   - **Implementation**: Created ContactForm component with iframe-based form (no modal)
   - **Location**: Contact Us page (/contact) - form appears at top after header

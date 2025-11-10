@@ -4,6 +4,7 @@ import { Link, useLocation } from 'wouter'
 import Container from './Container'
 import Logo from './Logo'
 import LangSwitcher from './LangSwitcher'
+import FormModal from './FormModal'
 import { useLanguage } from '@/hooks/useLanguage'
 
 /**
@@ -27,8 +28,7 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showSearch, setShowSearch] = useState(false)
-  const [showWidget, setShowWidget] = useState(false)
-  const [widgetUrl, setWidgetUrl] = useState('')
+  const [isModalOpen, setIsModalOpen] = useState(false)
   
   // Router and language hooks
   const [location] = useLocation()
@@ -101,10 +101,10 @@ export default function Header() {
     },
     {
       type: 'cta',
-      href: 'https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e',
+      href: 'modal', // Special identifier for modal trigger
       label: locale === 'ar' ? 'جرب مجاناً' : 'Try Free Demo',
       variant: 'primary',
-      external: true
+      external: false
     },
   ]
 
@@ -172,13 +172,13 @@ export default function Header() {
     }
 
     if (item.type === 'cta') {
-      if (item.href === 'https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e') {
+      if (item.href === 'modal') {
         return (
           <button
-            key={item.href}
+            key={item.label}
             onClick={() => {
-              setWidgetUrl(item.href!)
-              setShowWidget(true)
+              console.log('🎯 Header CTA clicked - Opening modal')
+              setIsModalOpen(true)
             }}
             className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
           >
@@ -408,27 +408,12 @@ export default function Header() {
         )}
       </header>
 
-      {/* Widget Modal */}
-      {showWidget && (
-        <div className='fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50'>
-          <div className='bg-white rounded-lg shadow-lg max-w-4xl w-full mx-4 max-h-[90vh] overflow-hidden'>
-            <div className='flex justify-end p-4'>
-              <button
-                onClick={() => setShowWidget(false)}
-                className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors"
-              >
-                {locale === 'ar' ? 'إغلاق' : 'Close'}
-              </button>
-            </div>
-            <iframe
-              src={widgetUrl}
-              className='w-full h-[600px] border-0'
-              title="Sondos AI Widget"
-              allow="fullscreen; microphone; camera; autoplay; encrypted-media"
-            />
-          </div>
-        </div>
-      )}
+      {/* Sondos Form Modal */}
+      <FormModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        formUrl="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw"
+      />
     </>
   )
 }

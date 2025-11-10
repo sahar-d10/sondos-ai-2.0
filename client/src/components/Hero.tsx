@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useInView } from 'react-intersection-observer'
+import { Link } from 'wouter'
 import Container from './Container'
 import Section from './Section'
 import Button from './Button'
 import LogoMarquee from './LogoMarquee'
-import FormModal from './FormModal'
 import { useLanguage } from '@/hooks/useLanguage'
 import { messages } from '@/lib/messages'
 import { trackDemoRequest, trackEvent } from '@/lib/analytics-helpers'
@@ -13,8 +13,6 @@ import { Play, Sparkles, TrendingUp, Users, CheckCircle2 } from 'lucide-react'
 export default function Hero() {
   const { locale } = useLanguage()
   const t = messages[locale as keyof typeof messages] || messages.en
-
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   // Scroll animation hooks
   const { ref: heroRef, inView: heroInView } = useInView({
@@ -146,56 +144,51 @@ export default function Hero() {
                 ctaInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              <Button
-                variant="primary"
-                size="lg"
-                className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
-                onClick={() => {
-                  setIsModalOpen(true)
-                  try {
-                    trackDemoRequest()
-                    trackEvent('cta_clicked', 'engagement', 'app_signup')
-                  } catch (e) {
-                    // Analytics tracking skipped
-                  }
-                }}
-                aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
-              >
-                <div className='flex items-center gap-2 relative z-10'>
-                  <Sparkles className='h-5 w-5 group-hover:scale-110 transition-transform' aria-hidden="true" />
-                  <span>{locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}</span>
-                </div>
-                <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
-              </Button>
+              <Link href="/contact">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
+                  onClick={() => {
+                    try {
+                      trackDemoRequest()
+                      trackEvent('cta_clicked', 'engagement', 'app_signup')
+                    } catch (e) {
+                      // Analytics tracking skipped
+                    }
+                  }}
+                  aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
+                >
+                  <div className='flex items-center gap-2 relative z-10'>
+                    <Sparkles className='h-5 w-5 group-hover:scale-110 transition-transform' aria-hidden="true" />
+                    <span>{locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}</span>
+                  </div>
+                  <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+                </Button>
+              </Link>
               
-              <Button
-                variant="secondary"
-                size="lg"
-                className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
-                onClick={() => {
-                  setIsModalOpen(true)
-                  try {
-                    trackEvent('cta_clicked', 'engagement', 'book_demo')
-                  } catch (e) {
-                    console.log('Analytics tracking skipped')
-                  }
-                }}
-                aria-label={locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
-              >
-                <Play className='h-5 w-5 ml-2' />
-                {locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
-              </Button>
+              <Link href="/contact">
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className='bg-white border-2 border-[#3d2daa] text-[#3d2daa] hover:bg-[#eef2ff] transition-all duration-300 hover:-translate-y-1 font-semibold px-8 py-4 rounded-xl shadow-md hover:shadow-lg'
+                  onClick={() => {
+                    try {
+                      trackEvent('cta_clicked', 'engagement', 'book_demo')
+                    } catch (e) {
+                      console.log('Analytics tracking skipped')
+                    }
+                  }}
+                  aria-label={locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
+                >
+                  <Play className='h-5 w-5 ml-2' />
+                  {locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
       </Container>
-
-      {/* Sondos Form Modal */}
-      <FormModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        formUrl="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw"
-      />
     </Section>
   )
 }

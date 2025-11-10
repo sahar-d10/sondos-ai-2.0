@@ -4,7 +4,6 @@ import { Link, useLocation } from 'wouter'
 import Container from './Container'
 import Logo from './Logo'
 import LangSwitcher from './LangSwitcher'
-import FormModal from './FormModal'
 import { useLanguage } from '@/hooks/useLanguage'
 
 /**
@@ -28,7 +27,6 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showSearch, setShowSearch] = useState(false)
-  const [isModalOpen, setIsModalOpen] = useState(false)
   
   // Router and language hooks
   const [location] = useLocation()
@@ -101,7 +99,7 @@ export default function Header() {
     },
     {
       type: 'cta',
-      href: 'modal', // Special identifier for modal trigger
+      href: '/contact',
       label: locale === 'ar' ? 'جرب مجاناً' : 'Try Free Demo',
       variant: 'primary',
       external: false
@@ -172,18 +170,15 @@ export default function Header() {
     }
 
     if (item.type === 'cta') {
-      if (item.href === 'modal') {
+      if (item.href === '/contact') {
         return (
-          <button
-            key={item.label}
-            onClick={() => {
-              console.log('🎯 Header CTA clicked - Opening modal')
-              setIsModalOpen(true)
-            }}
+          <Link
+            key={item.href}
+            href={item.href}
             className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             {item.label}
-          </button>
+          </Link>
         )
       }
       if (item.external) {
@@ -408,12 +403,6 @@ export default function Header() {
         )}
       </header>
 
-      {/* Sondos Form Modal */}
-      <FormModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        formUrl="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw"
-      />
     </>
   )
 }

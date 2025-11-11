@@ -19,10 +19,10 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - **Sheet Columns**: Timestamp, Name, Email, Phone
   - **Apps Script Web App URL**: `https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec`
   - **Email Notifications**: ✅ WORKING - Sends email to rania.t@d10.sa with all submission details including email address
-  - **Success Flow**: Shows success message with "Call Now" button (tel:+966115205416 - regular phone call with + prefix, not WhatsApp) after submission
+  - **Success Flow**: Shows success message with contact information (phone number displayed without clickable button to avoid WhatsApp opening)
   - **Homepage Integration**: "ابدأ تجربتك المجانية" button opens /free-trial page in new tab
   - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
-  - **Documentation**: Complete setup guides in UPDATE_EMAIL_FIELD.md, PHONE_VALIDATION_ADDED.md, PHONE_SPACES_FIX.md, and FREE_TRIAL_SETUP_COMPLETE.md
+  - **Documentation**: Complete setup guides in UPDATE_EMAIL_FIELD.md, PHONE_VALIDATION_ADDED.md, PHONE_SPACES_FIX.md, CALL_BUTTON_REMOVED.md, and FREE_TRIAL_SETUP_COMPLETE.md
   - **Status**: 100% operational with phone validation - ready for production use
 
 - **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:

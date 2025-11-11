@@ -215,36 +215,30 @@ export default function FreeTrial() {
               >
                 {/* Success Message */}
                 <div className='bg-white rounded-2xl shadow-2xl p-12 border border-gray-200'>
-                  <div className='mb-8'>
-                    <div className='w-24 h-24 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6'>
-                      <CheckCircle className='h-12 w-12 text-white' />
-                    </div>
-                    <h2 className='text-3xl sm:text-4xl font-bold text-gray-900 mb-4'>
-                      {locale === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Your request has been received successfully!'}
-                    </h2>
-                    <p className='text-xl text-gray-600 mb-8'>
-                      {locale === 'ar' 
-                        ? 'سنتواصل معك في أقرب وقت ممكن'
-                        : 'We will contact you as soon as possible'
-                      }
-                    </p>
+                  <div className='w-24 h-24 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6'>
+                    <CheckCircle className='h-12 w-12 text-white' />
                   </div>
-
-                  {/* Call Now Button */}
-                  <a
-                    href='tel:+966115205416'
-                    className='inline-flex items-center gap-3 bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 text-white font-bold text-lg px-8 py-4 rounded-xl transition-all duration-300 hover:-translate-y-1'
-                  >
-                    <Phone className='h-6 w-6' />
-                    <span>{locale === 'ar' ? 'اتصل الآن' : 'Call Now'}</span>
-                  </a>
-
-                  <p className='text-gray-500 mt-6 text-sm'>
+                  <h2 className='text-3xl sm:text-4xl font-bold text-gray-900 mb-4'>
+                    {locale === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Your request has been received successfully!'}
+                  </h2>
+                  <p className='text-xl text-gray-600 mb-6'>
                     {locale === 'ar' 
-                      ? 'أو يمكنك الاتصال بنا مباشرة على: +966 11 520 5416'
-                      : 'Or call us directly at: +966 11 520 5416'
+                      ? 'سنتواصل معك خلال 24 ساعة'
+                      : 'We will contact you within 24 hours'
                     }
                   </p>
+                  
+                  <div className='bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-200 rounded-xl p-6 mt-6'>
+                    <p className='text-lg text-gray-700 mb-2 font-semibold'>
+                      {locale === 'ar' ? 'للتواصل السريع:' : 'For quick contact:'}
+                    </p>
+                    <p className='text-2xl font-bold text-[#3d2daa] mb-1' dir='ltr'>
+                      +966 11 520 5416
+                    </p>
+                    <p className='text-sm text-gray-500'>
+                      {locale === 'ar' ? 'السبت - الخميس (9 صباحاً - 5 مساءً)' : 'Sat - Thu (9 AM - 5 PM)'}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             )}

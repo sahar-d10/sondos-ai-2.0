@@ -7,6 +7,10 @@ interface ContactFormProps {
 
 export default function ContactForm({ formUrl }: ContactFormProps) {
   const { locale } = useLanguage()
+  
+  const actualFormUrl = formUrl.includes('useDraft=true') 
+    ? formUrl 
+    : `${formUrl}${formUrl.includes('?') ? '&' : '?'}useDraft=true`
 
   return (
     <div className='w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200'>
@@ -23,7 +27,7 @@ export default function ContactForm({ formUrl }: ContactFormProps) {
       
       <div className='w-full' style={{ height: '700px' }}>
         <iframe
-          src={formUrl}
+          src={actualFormUrl}
           style={{
             width: '100%',
             height: '100%',

@@ -99,10 +99,10 @@ export default function Header() {
     },
     {
       type: 'cta',
-      href: '/contact',
+      href: 'https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true',
       label: locale === 'ar' ? 'جرب مجاناً' : 'Try Free Demo',
       variant: 'primary',
-      external: false
+      external: true
     },
   ]
 
@@ -170,17 +170,6 @@ export default function Header() {
     }
 
     if (item.type === 'cta') {
-      if (item.href === '/contact') {
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
-          >
-            {item.label}
-          </Link>
-        )
-      }
       if (item.external) {
         return (
           <a
@@ -198,7 +187,7 @@ export default function Header() {
         <Link
           key={item.href}
           href={item.href!}
-          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 hover:-translate-y-0.5 transition-all duration-300"
         >
           {item.label}
         </Link>

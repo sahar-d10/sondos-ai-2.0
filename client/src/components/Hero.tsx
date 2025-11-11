@@ -144,7 +144,11 @@ export default function Hero() {
                 ctaInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              <Link href="/contact">
+              <a 
+                href="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button
                   variant="primary"
                   size="lg"
@@ -165,9 +169,13 @@ export default function Hero() {
                   </div>
                   <div className='absolute inset-0 bg-gradient-to-r from-[#ff443b] to-[#3d2daa] opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                 </Button>
-              </Link>
+              </a>
               
-              <Link href="/contact">
+              <a 
+                href="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button
                   variant="secondary"
                   size="lg"
@@ -184,7 +192,7 @@ export default function Hero() {
                   <Play className='h-5 w-5 ml-2' />
                   {locale === 'ar' ? 'احجز عرض تجريبي' : 'Book a Demo'}
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>

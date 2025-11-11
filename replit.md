@@ -5,17 +5,19 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 # Recent Changes (November 7, 2025)
 
 - **Free Trial Request Page** (November 11, 2025): ✅ FULLY WORKING - Complete /free-trial flow with Google Sheets backend:
-  - **New Page**: `/free-trial` with simple form (Name, Phone, Submit button)
+  - **New Page**: `/free-trial` with form (Name, Email, Phone fields)
+  - **Form Fields**: Name, Email (new), Phone - all required with validation
   - **Google Sheets Integration**: ✅ TESTED & WORKING - Saves submissions to Google Sheets via Apps Script
   - **Google Sheet ID**: `1_qNaz1SpsK3ILb6dqZrzWd1hka_6jUxddwklD-0eP80`
   - **Sheet Name**: `Sondos AI - Free Trial Requests`
+  - **Sheet Columns**: Timestamp, Name, Email, Phone
   - **Apps Script Web App URL**: `https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec`
-  - **Email Notifications**: ✅ WORKING - Sends email to rania.t@d10.sa on each submission
-  - **Success Flow**: Shows success message with "Call Now" button (tel:966115205416) after submission
+  - **Email Notifications**: ✅ WORKING - Sends email to rania.t@d10.sa with all submission details including email address
+  - **Success Flow**: Shows success message with "Call Now" button (tel:966115205416 - regular phone call, not WhatsApp) after submission
   - **Homepage Integration**: "ابدأ تجربتك المجانية" button opens /free-trial page in new tab
   - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
-  - **Documentation**: Complete setup guide in FREE_TRIAL_SETUP_COMPLETE.md
-  - **Status**: 100% operational - tested with successful data submission to Google Sheet
+  - **Documentation**: Complete setup guide in UPDATE_EMAIL_FIELD.md and FREE_TRIAL_SETUP_COMPLETE.md
+  - **Status**: 100% operational with email field - ready for production use
 
 - **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:
   - Added GTM script in `<head>` section for full tracking capabilities

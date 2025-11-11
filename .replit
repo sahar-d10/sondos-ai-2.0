@@ -47,12 +47,12 @@ localPort = 34263
 externalPort = 3003
 
 [[ports]]
-localPort = 37765
-externalPort = 4200
+localPort = 35571
+externalPort = 5000
 
 [[ports]]
-localPort = 40619
-externalPort = 5000
+localPort = 37765
+externalPort = 4200
 
 [nix]
 channel = "stable-25_05"

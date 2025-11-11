@@ -9,7 +9,7 @@ import { motion } from 'framer-motion'
 
 export default function FreeTrial() {
   const { locale } = useLanguage()
-  const [formData, setFormData] = useState({ name: '', phone: '' })
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [error, setError] = useState('')
@@ -25,6 +25,7 @@ export default function FreeTrial() {
       // Use GET request with query parameters for better compatibility with Google Apps Script
       const params = new URLSearchParams({
         name: formData.name,
+        email: formData.email,
         phone: formData.phone
       })
       
@@ -104,6 +105,27 @@ export default function FreeTrial() {
                         onChange={handleChange}
                         className='w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-xl focus:border-[#3d2daa] focus:ring-2 focus:ring-[#3d2daa]/20 transition-all outline-none'
                         placeholder={locale === 'ar' ? 'أدخل اسمك الكامل' : 'Enter your full name'}
+                      />
+                    </div>
+
+                    {/* Email Field */}
+                    <div>
+                      <label 
+                        htmlFor='email' 
+                        className='block text-lg font-semibold text-gray-900 mb-2'
+                      >
+                        {locale === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
+                        <span className='text-red-500 ml-1'>*</span>
+                      </label>
+                      <input
+                        type='email'
+                        id='email'
+                        name='email'
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        className='w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-xl focus:border-[#3d2daa] focus:ring-2 focus:ring-[#3d2daa]/20 transition-all outline-none'
+                        placeholder={locale === 'ar' ? 'example@email.com' : 'example@email.com'}
                       />
                     </div>
 

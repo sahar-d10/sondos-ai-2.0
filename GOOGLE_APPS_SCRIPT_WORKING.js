@@ -11,9 +11,11 @@ function doGet(e) {
     
     // استقبال البيانات من query parameters
     const name = e.parameter.name || '';
+    const email = e.parameter.email || '';
     const phone = e.parameter.phone || '';
     
     Logger.log('📥 الاسم: ' + name);
+    Logger.log('📧 البريد: ' + email);
     Logger.log('📱 الجوال: ' + phone);
     
     // فتح الشيت
@@ -28,7 +30,7 @@ function doGet(e) {
     
     // إضافة البيانات
     const timestamp = new Date();
-    sheet.appendRow([timestamp, name, phone]);
+    sheet.appendRow([timestamp, name, email, phone]);
     
     Logger.log('✅ تم إضافة الصف');
     
@@ -39,6 +41,7 @@ function doGet(e) {
       body: `تم استلام طلب تجربة مجانية جديد:
 
 📝 الاسم: ${name || 'غير متوفر'}
+📧 البريد الإلكتروني: ${email || 'غير متوفر'}
 📱 الجوال: ${phone || 'غير متوفر'}
 🕐 الوقت: ${timestamp}
 
@@ -133,6 +136,7 @@ function testDoGet() {
   const testEvent = {
     parameter: {
       name: 'اختبار GET',
+      email: 'test@example.com',
       phone: '+966501234567'
     }
   };

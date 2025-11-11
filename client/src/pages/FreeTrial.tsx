@@ -19,6 +19,16 @@ export default function FreeTrial() {
     setIsSubmitting(true)
     setError('')
 
+    // Validate phone number starts with +
+    if (!formData.phone.startsWith('+')) {
+      setError(locale === 'ar' 
+        ? 'رقم الجوال يجب أن يبدأ بعلامة + (مثال: +966501234567)'
+        : 'Phone number must start with + (example: +966501234567)'
+      )
+      setIsSubmitting(false)
+      return
+    }
+
     try {
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec'
       
@@ -143,11 +153,22 @@ export default function FreeTrial() {
                         id='phone'
                         name='phone'
                         required
+                        pattern='\+[0-9]{10,15}'
                         value={formData.phone}
                         onChange={handleChange}
                         className='w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-xl focus:border-[#3d2daa] focus:ring-2 focus:ring-[#3d2daa]/20 transition-all outline-none'
                         placeholder={locale === 'ar' ? '+966 5X XXX XXXX' : '+966 5X XXX XXXX'}
+                        title={locale === 'ar' 
+                          ? 'يجب أن يبدأ الرقم بعلامة + متبوعة بـ 10-15 رقم (مثال: +966501234567)'
+                          : 'Number must start with + followed by 10-15 digits (example: +966501234567)'
+                        }
                       />
+                      <p className='text-sm text-gray-500 mt-1'>
+                        {locale === 'ar' 
+                          ? 'مثال: +966501234567'
+                          : 'Example: +966501234567'
+                        }
+                      </p>
                     </div>
 
                     {/* Error Message */}

@@ -6,7 +6,12 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 - **Free Trial Request Page** (November 11, 2025): ✅ FULLY WORKING - Complete /free-trial flow with Google Sheets backend:
   - **New Page**: `/free-trial` with form (Name, Email, Phone fields)
-  - **Form Fields**: Name, Email (new), Phone - all required with validation
+  - **Form Fields**: Name, Email, Phone - all required with validation
+  - **Phone Validation**: ✅ MANDATORY - Phone number MUST start with + (example: +966501234567)
+    - JavaScript validation: Checks if number starts with +
+    - HTML pattern validation: `\+[0-9]{10,15}` format
+    - Error message in Arabic/English if validation fails
+    - Helper text below field showing example format
   - **Google Sheets Integration**: ✅ TESTED & WORKING - Saves submissions to Google Sheets via Apps Script
   - **Google Sheet ID**: `1_qNaz1SpsK3ILb6dqZrzWd1hka_6jUxddwklD-0eP80`
   - **Sheet Name**: `Sondos AI - Free Trial Requests`
@@ -16,8 +21,8 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - **Success Flow**: Shows success message with "Call Now" button (tel:+966115205416 - regular phone call with + prefix, not WhatsApp) after submission
   - **Homepage Integration**: "ابدأ تجربتك المجانية" button opens /free-trial page in new tab
   - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
-  - **Documentation**: Complete setup guide in UPDATE_EMAIL_FIELD.md and FREE_TRIAL_SETUP_COMPLETE.md
-  - **Status**: 100% operational with email field - ready for production use
+  - **Documentation**: Complete setup guides in UPDATE_EMAIL_FIELD.md, PHONE_VALIDATION_ADDED.md, and FREE_TRIAL_SETUP_COMPLETE.md
+  - **Status**: 100% operational with phone validation - ready for production use
 
 - **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:
   - Added GTM script in `<head>` section for full tracking capabilities

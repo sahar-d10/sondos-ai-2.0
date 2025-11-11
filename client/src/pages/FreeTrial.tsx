@@ -223,8 +223,8 @@ export default function FreeTrial() {
                   </h2>
                   <p className='text-xl text-gray-600 mb-6'>
                     {locale === 'ar' 
-                      ? 'سنتواصل معك خلال 24 ساعة'
-                      : 'We will contact you within 24 hours'
+                      ? 'وكيلنا الافتراضي سيتصل بك الآن خليك متاح على الرقم اللي أرسلته'
+                      : 'Our virtual assistant will call you now, please be available on the number you sent'
                     }
                   </p>
                   

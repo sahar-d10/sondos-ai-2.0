@@ -13,7 +13,7 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - **Sheet Columns**: Timestamp, Name, Email, Phone
   - **Apps Script Web App URL**: `https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec`
   - **Email Notifications**: ✅ WORKING - Sends email to rania.t@d10.sa with all submission details including email address
-  - **Success Flow**: Shows success message with "Call Now" button (tel:966115205416 - regular phone call, not WhatsApp) after submission
+  - **Success Flow**: Shows success message with "Call Now" button (tel:+966115205416 - regular phone call with + prefix, not WhatsApp) after submission
   - **Homepage Integration**: "ابدأ تجربتك المجانية" button opens /free-trial page in new tab
   - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
   - **Documentation**: Complete setup guide in UPDATE_EMAIL_FIELD.md and FREE_TRIAL_SETUP_COMPLETE.md

@@ -201,7 +201,7 @@ export default function FreeTrial() {
 
                   {/* Call Now Button */}
                   <a
-                    href='tel:966115205416'
+                    href='tel:+966115205416'
                     className='inline-flex items-center gap-3 bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 text-white font-bold text-lg px-8 py-4 rounded-xl transition-all duration-300 hover:-translate-y-1'
                   >
                     <Phone className='h-6 w-6' />

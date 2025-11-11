@@ -35,7 +35,10 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 ## Feature Specifications
 - **Free Trial Request Page**: `/free-trial` and `/contact` pages feature a form (Name, Email, Phone) with mandatory phone validation (starts with +, 10-15 digits). Submissions are saved to Google Sheets and trigger email notifications. Success messages include a WhatsApp button.
 - **Google Tag Manager**: Integrated GTM-MR43ZXK5 for analytics and tracking.
-- **CTA Buttons**: All Call-to-Action buttons across the site link to the `/free-trial` page, except for "How It Works" page buttons which link to the login page.
+- **CTA Buttons**: Unified navigation across the site:
+  - Free Trial buttons (Hero, Header, About, Pricing, FinalCTA) → `/free-trial`
+  - Contact Us buttons (Pricing FAQ, Pricing bottom) → `/contact`
+  - Login buttons (How It Works page) → `https://app.sondos-ai.com/login`
 - **Footer**: Redesigned with contact information, social media links, quick access links, and a scroll-to-top button.
 - **WhatsApp Integration**: WhatsApp number updated to +966 53 933 2954 for calls and +966 11 510 2700 for the chatbot, used in various components and success messages.
 - **Brand Update**: All references changed from "Sondos" to "Sondos AI" site-wide.

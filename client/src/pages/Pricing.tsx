@@ -330,7 +330,7 @@ export default function Pricing() {
               <p className='mb-8 text-lg text-gray-600'>{t.pricingPage.expertTeamHelp}</p>
               <div className='flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6'>
                 <Button
-                  href="https://app.sondos-ai.com/"
+                  href="/contact"
                   external={true}
                   size='lg'
                   onClick={() => trackEvent('faq_contact_click', 'engagement', 'contact_sales')}
@@ -340,7 +340,7 @@ export default function Pricing() {
                   {t.pricingPage.contactSales}
                 </Button>
                 <Button
-                  href="https://app.sondos-ai.com/"
+                  href="/contact"
                   external={true}
                   size='lg'
                   variant='outline'
@@ -396,7 +396,7 @@ export default function Pricing() {
                 {t.pricingPage.startFreeTrial}
               </Button>
               <Button
-                href="https://app.sondos-ai.com/"
+                href="/contact"
                 external={true}
                 size='lg'
                 onClick={() => trackEvent('pricing_final_cta', 'engagement', 'speak_to_sales')}

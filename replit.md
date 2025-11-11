@@ -36,6 +36,8 @@ This project is a multi-page AI voice agent SaaS application built with React, T
     - Hero section: "ابدأ تجربتك المجانية" (Start Your Free Trial) - opens `/free-trial` in new tab
     - Hero section: "احجز عرض تجريبي" (Book a Demo) - opens `/free-trial` in new tab
     - Header: "جرب مجاناً" (Try Free Demo) - opens `/free-trial` in new tab
+    - About page: "ابدأ تجربتك الآن" (Start Your Trial Now) - opens `/free-trial` in new tab
+    - Final CTA section: "جرّب مجانًا" (Try for Free) - opens `/free-trial` in new tab
   - **Technical Implementation**:
     - All buttons use `<a>` tags with `target="_blank"` and `rel="noopener noreferrer"`
     - Analytics tracking preserved on all CTA buttons

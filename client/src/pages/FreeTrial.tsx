@@ -22,17 +22,15 @@ export default function FreeTrial() {
     try {
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec'
       
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors', // Google Apps Script requires no-cors
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          timestamp: new Date().toISOString()
-        })
+      // Use GET request with query parameters for better compatibility with Google Apps Script
+      const params = new URLSearchParams({
+        name: formData.name,
+        phone: formData.phone
+      })
+      
+      const response = await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`, {
+        method: 'GET',
+        mode: 'no-cors'
       })
 
       // With no-cors, we can't read the response, so we assume success

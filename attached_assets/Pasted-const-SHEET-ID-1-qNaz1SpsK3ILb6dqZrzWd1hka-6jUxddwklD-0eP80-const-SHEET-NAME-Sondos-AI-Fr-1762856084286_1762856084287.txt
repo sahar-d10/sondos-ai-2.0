@@ -1,0 +1,130 @@
+const SHEET_ID = '1_qNaz1SpsK3ILb6dqZrzWd1hka_6jUxddwklD-0eP80';
+const SHEET_NAME = 'Sondos AI - Free Trial Requests';
+const EMAIL_RECIPIENT = 'rania.t@d10.sa';
+
+function doPost(e) {
+  try {
+    Logger.log('=== بداية doPost ===');
+    
+    // استقبال البيانات
+    const data = e && e.postData && e.postData.contents 
+      ? JSON.parse(e.postData.contents) 
+      : e.parameter || {};
+    
+    Logger.log('📥 البيانات المستلمة: ' + JSON.stringify(data));
+    
+    // فتح الشيت
+    const spreadsheet = SpreadsheetApp.openById(SHEET_ID);
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    
+    if (!sheet) {
+      Logger.log('❌ الشيت غير موجود!');
+      Logger.log('الشيتات المتاحة: ' + spreadsheet.getSheets().map(s => s.getName()).join(', '));
+      throw new Error('لم يتم العثور على الشيت: ' + SHEET_NAME);
+    }
+    
+    Logger.log('✅ تم العثور على الشيت');
+    
+    // الوقت والتاريخ
+    const timestamp = new Date();
+    const rowData = [
+      timestamp,
+      data.name || '',
+      data.phone || ''
+    ];
+    
+    Logger.log('📝 إضافة البيانات: ' + JSON.stringify(rowData));
+    sheet.appendRow(rowData);
+    Logger.log('✅ تم إضافة الصف بنجاح!');
+    
+    // إرسال بريد إلكتروني
+    Logger.log('📧 إرسال البريد إلى: ' + EMAIL_RECIPIENT);
+    MailApp.sendEmail({
+      to: EMAIL_RECIPIENT,
+      subject: '🔔 طلب تجربة مجانية جديد - Sondos AI',
+      body: `تم استلام طلب تجربة مجانية جديد:
+
+📝 الاسم: ${data.name || 'غير متوفر'}
+📱 الجوال: ${data.phone || 'غير متوفر'}
+🕐 الوقت: ${timestamp}
+
+---
+رسالة تلقائية من موقع Sondos AI`
+    });
+    Logger.log('✅ تم إرسال البريد بنجاح!');
+    
+    Logger.log('=== نهاية doPost - نجح ✅ ===');
+    
+    return ContentService.createTextOutput(JSON.stringify({ 
+      status: 'success',
+      message: 'تم الحفظ والإرسال بنجاح'
+    })).setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    Logger.log('❌ خطأ: ' + error.toString());
+    return ContentService.createTextOutput(JSON.stringify({ 
+      status: 'error',
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// دالة اختبار بسيطة ومباشرة
+function testDoPost() {
+  Logger.log('🧪 ===== بداية الاختبار =====');
+  
+  // إنشاء كائن اختبار بسيط
+  const testEvent = {
+    parameter: {
+      name: 'اختبار سندس',
+      phone: '+966501234567'
+    }
+  };
+  
+  Logger.log('📤 إرسال بيانات الاختبار...');
+  const result = doPost(testEvent);
+  
+  Logger.log('📥 النتيجة: ' + result.getContent());
+  
+  const response = JSON.parse(result.getContent());
+  if (response.status === 'success') {
+    Logger.log('');
+    Logger.log('✅✅✅ الاختبار نجح بنجاح! ✅✅✅');
+    Logger.log('');
+    Logger.log('📋 الآن تحقق من:');
+    Logger.log('   1️⃣ Google Sheet - يجب أن ترى صف جديد');
+    Logger.log('   2️⃣ البريد rania.t@d10.sa - يجب أن يصل إشعار');
+    Logger.log('');
+  } else {
+    Logger.log('❌ فشل: ' + response.message);
+  }
+  
+  Logger.log('🧪 ===== نهاية الاختبار =====');
+}
+
+// دالة اختبار مباشرة بدون parameters
+function addTestRow() {
+  try {
+    Logger.log('➕ إضافة صف اختبار مباشر...');
+    
+    const spreadsheet = SpreadsheetApp.openById(SHEET_ID);
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    
+    if (!sheet) {
+      throw new Error('الشيت غير موجود: ' + SHEET_NAME);
+    }
+    
+    const timestamp = new Date();
+    sheet.appendRow([
+      timestamp,
+      'اختبار مباشر',
+      '+966501234567'
+    ]);
+    
+    Logger.log('✅ تم إضافة صف اختبار بنجاح!');
+    Logger.log('📋 تحقق من Google Sheet الآن');
+    
+  } catch (error) {
+    Logger.log('❌ خطأ: ' + error.toString());
+  }
+}

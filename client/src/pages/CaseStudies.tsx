@@ -601,12 +601,10 @@ export default function CaseStudies() {
                       {cs.conclusion}
                     </p>
                     <Button
+                      href="/free-trial"
+                      external={true}
                       className='w-full rounded-xl py-3 font-bold text-white'
                       style={{ background: 'linear-gradient(135deg, #3d2daa, #16e060)' }}
-                      onClick={() => {
-                        setWidgetUrl('https://app.sondos-ai.com/widget/index.html?assistant_id=11466cb8-a726-4a5e-bd20-fa7b30bbd09e')
-                        setShowWidget(true)
-                      }}
                     >
                       {cs.cta}
                     </Button>

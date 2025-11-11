@@ -321,6 +321,7 @@ export default function Contact() {
                   <a 
                     href='tel:+966539332954'
                     className='text-[#3d2daa] hover:text-[#6e59cf] font-medium transition-colors block mb-2'
+                    dir='ltr'
                   >
                     +966 53 933 2954
                   </a>

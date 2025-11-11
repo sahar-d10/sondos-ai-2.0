@@ -20,8 +20,7 @@ export default function FreeTrial() {
     setError('')
 
     try {
-      // Replace this URL with your deployed Google Apps Script Web App URL
-      const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec'
       
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',

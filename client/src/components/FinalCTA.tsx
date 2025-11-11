@@ -34,17 +34,20 @@ export default function FinalCTA() {
           </p>
 
           <div className='flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center'>
-            <Button
-              variant="secondary"
-              size="lg"
-              className='btn-responsive touch-target bg-white text-blue-600 hover:bg-gray-100'
-              onClick={() => {
-                window.location.href = '#hero-title'
-              }}
+            <a 
+              href="/free-trial"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Play className='h-5 w-5' />
-              {locale === 'ar' ? 'جرّب مجانًا' : 'Try for Free'}
-            </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                className='btn-responsive touch-target bg-white text-blue-600 hover:bg-gray-100'
+              >
+                <Play className='h-5 w-5' />
+                {locale === 'ar' ? 'جرّب مجانًا' : 'Try for Free'}
+              </Button>
+            </a>
             
             <Link href='/contact'>
               <Button

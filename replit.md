@@ -31,18 +31,15 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - Enables comprehensive event tracking, conversion tracking, and analytics across the entire website
   - GTM ID: GTM-MR43ZXK5
 
-- **Sondos Form Direct Link Integration** (November 10, 2025): All CTA buttons now open the Sondos form directly:
-  - **Form URL**: https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true
+- **Free Trial CTA Buttons** (November 11, 2025): All CTA buttons now open the `/free-trial` page:
   - **CTA Buttons Updated**:
-    - Hero section: "ابدأ تجربتك المجانية" (Start Your Free Trial) - opens form in new tab
-    - Hero section: "احجز عرض تجريبي" (Book a Demo) - opens form in new tab
-    - Header: "جرب مجاناً" (Try Free Demo) - opens form in new tab
-  - **Contact Page**: Still displays the form embedded via iframe at /contact page
+    - Hero section: "ابدأ تجربتك المجانية" (Start Your Free Trial) - opens `/free-trial` in new tab
+    - Hero section: "احجز عرض تجريبي" (Book a Demo) - opens `/free-trial` in new tab
+    - Header: "جرب مجاناً" (Try Free Demo) - opens `/free-trial` in new tab
   - **Technical Implementation**:
     - All buttons use `<a>` tags with `target="_blank"` and `rel="noopener noreferrer"`
     - Analytics tracking preserved on all CTA buttons
-    - ContactForm component automatically adds `useDraft=true` parameter if missing
-    - Form opens in new tab for better user experience
+    - Consistent user experience across all entry points
 
 - **Footer Redesigned**: Completely redesigned footer with modern aesthetics:
   - Removed newsletter subscription section

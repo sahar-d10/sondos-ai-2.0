@@ -172,7 +172,7 @@ export default function Hero() {
               </a>
               
               <a 
-                href="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true"
+                href="/free-trial"
                 target="_blank"
                 rel="noopener noreferrer"
               >

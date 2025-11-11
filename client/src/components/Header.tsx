@@ -99,10 +99,10 @@ export default function Header() {
     },
     {
       type: 'cta',
-      href: 'https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true',
+      href: '/free-trial',
       label: locale === 'ar' ? 'جرب مجاناً' : 'Try Free Demo',
       variant: 'primary',
-      external: true
+      external: false
     },
   ]
 

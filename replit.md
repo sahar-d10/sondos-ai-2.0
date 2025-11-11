@@ -53,17 +53,16 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - Responsive design for all screen sizes with no overlapping elements
   - Quick access to all important pages and legal documents
 
-- **Contact Us Page Added**: Created comprehensive "/contact" page with:
-  - Email: info@sondos-ai.com
-  - Phone: +966 53 933 2954
-  - Location: Saudi Arabia
-  - 24-hour response time guarantee
-  - WhatsApp CTA button
-  - FAQ section with 4 common questions about Arabic dialects, employee replacement, equipment needs, and company training
-  - Full RTL/LTR support
-  - Mobile & desktop responsive design
+- **Contact Us Page**: Comprehensive "/contact" page with integrated free trial form:
+  - **Contact Form**: Same form as /free-trial (Name, Email, Phone) with Google Sheets integration
+  - **Form Validation**: Phone number must start with + and contain 10-15 digits
+  - **Success Message**: "وكيلنا الافتراضي سيتصل بك الآن خليك متاح على الرقم اللي أرسلته"
+  - **WhatsApp Integration**: Success page shows WhatsApp button (+966 53 933 2954)
+  - **Contact Information**: Email (info@sondos-ai.com), Phone (+966 53 933 2954), Location (Saudi Arabia)
+  - **FAQ Section**: 4 common questions about Arabic dialects, employee replacement, equipment needs, and company training
+  - **Response Time**: 24-hour response guarantee displayed
+  - **Full RTL/LTR Support**: Works in both Arabic and English
   - Added to footer navigation under "Product" section
-  - "Contact Us Now" buttons throughout site now navigate to /contact page
   
 - **WhatsApp Number Updated**: Changed from +966 11 510 2700 to +966 53 933 2954
   - Updated WhatsAppButton component

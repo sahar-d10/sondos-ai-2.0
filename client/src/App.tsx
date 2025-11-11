@@ -22,6 +22,7 @@ import Blog from '@/pages/Blog'
 import BlogPost from '@/pages/BlogPost'
 import HowItWorks from '@/pages/HowItWorks'
 import Contact from '@/pages/Contact'
+import FreeTrial from '@/pages/FreeTrial'
 import Login from '@/pages/Login'
 import Signup from '@/pages/Signup'
 import Privacy from '@/pages/Privacy'
@@ -56,6 +57,7 @@ function Router() {
         <Route path='/case-studies' component={CaseStudies} />
         <Route path='/about' component={About} />
         <Route path='/contact' component={Contact} />
+        <Route path='/free-trial' component={FreeTrial} />
         <Route path='/blog' component={Blog} />
         <Route path='/blog/:id' component={BlogPost} />
         <Route path='/how-it-works' component={HowItWorks} />

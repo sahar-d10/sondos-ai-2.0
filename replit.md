@@ -4,6 +4,15 @@ This project is a multi-page AI voice agent SaaS application built with React, T
 
 # Recent Changes (November 7, 2025)
 
+- **Free Trial Request Page** (November 10, 2025): Created complete /free-trial flow:
+  - **New Page**: `/free-trial` with simple form (Name, Phone, Submit button)
+  - **Google Sheets Integration**: Saves submissions to Google Sheets via Apps Script
+  - **Email Notifications**: Sends notifications to rania.t@d10.sa on each submission
+  - **Success Flow**: Shows success message with "Call Now" button (tel:966115205416) after submission
+  - **Homepage Integration**: "ابدأ تجربتك المجانية" button now opens /free-trial page in new tab
+  - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
+  - **Setup Guide**: Complete documentation in GOOGLE_APPS_SCRIPT_SETUP.md for backend setup
+
 - **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:
   - Added GTM script in `<head>` section for full tracking capabilities
   - Added GTM noscript iframe in `<body>` for fallback tracking

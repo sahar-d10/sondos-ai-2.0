@@ -145,22 +145,22 @@ export default function Hero() {
               }`}
             >
               <a 
-                href="https://automate.sondos-ai.com/forms/tfSVkx8EvHI1JIHHa1apw?useDraft=true"
+                href="/free-trial"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  try {
+                    trackDemoRequest()
+                    trackEvent('cta_clicked', 'engagement', 'app_signup')
+                  } catch (e) {
+                    // Analytics tracking skipped
+                  }
+                }}
               >
                 <Button
                   variant="primary"
                   size="lg"
                   className='group relative overflow-hidden bg-gradient-to-r from-[#3d2daa] to-[#ff443b] hover:shadow-lg hover:shadow-[#3d2daa]/30 transition-all duration-300 hover:-translate-y-1 text-white font-semibold px-8 py-4 rounded-xl'
-                  onClick={() => {
-                    try {
-                      trackDemoRequest()
-                      trackEvent('cta_clicked', 'engagement', 'app_signup')
-                    } catch (e) {
-                      // Analytics tracking skipped
-                    }
-                  }}
                   aria-label={locale === 'ar' ? 'ابدأ تجربتك المجانية' : 'Start Your Free Trial'}
                 >
                   <div className='flex items-center gap-2 relative z-10'>

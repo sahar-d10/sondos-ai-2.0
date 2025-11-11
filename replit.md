@@ -8,9 +8,10 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - **New Page**: `/free-trial` with form (Name, Email, Phone fields)
   - **Form Fields**: Name, Email, Phone - all required with validation
   - **Phone Validation**: ✅ MANDATORY - Phone number MUST start with + (example: +966501234567)
-    - JavaScript validation: Checks if number starts with +
-    - HTML pattern validation: `\+[0-9]{10,15}` format
-    - Error message in Arabic/English if validation fails
+    - Accepts spaces for better readability (e.g., +966 56 610 0095)
+    - Automatically removes spaces before validation and submission
+    - JavaScript validation: Checks if number starts with + and has 10-15 digits
+    - Error messages in Arabic/English if validation fails
     - Helper text below field showing example format
   - **Google Sheets Integration**: ✅ TESTED & WORKING - Saves submissions to Google Sheets via Apps Script
   - **Google Sheet ID**: `1_qNaz1SpsK3ILb6dqZrzWd1hka_6jUxddwklD-0eP80`
@@ -21,7 +22,7 @@ This project is a multi-page AI voice agent SaaS application built with React, T
   - **Success Flow**: Shows success message with "Call Now" button (tel:+966115205416 - regular phone call with + prefix, not WhatsApp) after submission
   - **Homepage Integration**: "ابدأ تجربتك المجانية" button opens /free-trial page in new tab
   - **Mobile & Desktop Responsive**: Clean design with gradient styling matching brand colors
-  - **Documentation**: Complete setup guides in UPDATE_EMAIL_FIELD.md, PHONE_VALIDATION_ADDED.md, and FREE_TRIAL_SETUP_COMPLETE.md
+  - **Documentation**: Complete setup guides in UPDATE_EMAIL_FIELD.md, PHONE_VALIDATION_ADDED.md, PHONE_SPACES_FIX.md, and FREE_TRIAL_SETUP_COMPLETE.md
   - **Status**: 100% operational with phone validation - ready for production use
 
 - **Google Tag Manager Integration** (November 10, 2025): Integrated Google Tag Manager (GTM-MR43ZXK5) for analytics and tracking:

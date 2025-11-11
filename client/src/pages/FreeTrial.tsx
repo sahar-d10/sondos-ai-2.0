@@ -19,11 +19,25 @@ export default function FreeTrial() {
     setIsSubmitting(true)
     setError('')
 
+    // Remove spaces from phone number for validation
+    const cleanPhone = formData.phone.replace(/\s+/g, '')
+
     // Validate phone number starts with +
-    if (!formData.phone.startsWith('+')) {
+    if (!cleanPhone.startsWith('+')) {
       setError(locale === 'ar' 
         ? 'رقم الجوال يجب أن يبدأ بعلامة + (مثال: +966501234567)'
         : 'Phone number must start with + (example: +966501234567)'
+      )
+      setIsSubmitting(false)
+      return
+    }
+
+    // Validate phone number has at least 10 digits after +
+    const digits = cleanPhone.substring(1) // Remove +
+    if (!/^[0-9]{10,15}$/.test(digits)) {
+      setError(locale === 'ar' 
+        ? 'رقم الجوال يجب أن يحتوي على 10-15 رقم بعد علامة +'
+        : 'Phone number must contain 10-15 digits after +'
       )
       setIsSubmitting(false)
       return
@@ -33,10 +47,11 @@ export default function FreeTrial() {
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm1GkaEb2qH8mxb2Q0JxPPM6fL8rb4wp04nlNCyqw1XWRtYzbJqdhMiz5LVAeRABhG/exec'
       
       // Use GET request with query parameters for better compatibility with Google Apps Script
+      // Send clean phone number without spaces
       const params = new URLSearchParams({
         name: formData.name,
         email: formData.email,
-        phone: formData.phone
+        phone: cleanPhone
       })
       
       const response = await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`, {
@@ -153,15 +168,10 @@ export default function FreeTrial() {
                         id='phone'
                         name='phone'
                         required
-                        pattern='\+[0-9]{10,15}'
                         value={formData.phone}
                         onChange={handleChange}
                         className='w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-xl focus:border-[#3d2daa] focus:ring-2 focus:ring-[#3d2daa]/20 transition-all outline-none'
                         placeholder={locale === 'ar' ? '+966 5X XXX XXXX' : '+966 5X XXX XXXX'}
-                        title={locale === 'ar' 
-                          ? 'يجب أن يبدأ الرقم بعلامة + متبوعة بـ 10-15 رقم (مثال: +966501234567)'
-                          : 'Number must start with + followed by 10-15 digits (example: +966501234567)'
-                        }
                       />
                       <p className='text-sm text-gray-500 mt-1'>
                         {locale === 'ar' 

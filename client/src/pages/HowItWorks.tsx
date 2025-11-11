@@ -362,13 +362,15 @@ export default function HowItWorks() {
             </p>
             
             <div className="flex justify-center">
-              <button 
+              <a 
+                href="https://app.sondos-ai.com/login"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-gradient-to-r from-[#3d2daa] to-[#6e59cf] text-white px-8 py-4 rounded-xl hover:from-[#6e59cf] hover:to-[#3d2daa] transition-all shadow-xl hover:shadow-2xl hover:scale-105 flex items-center justify-center gap-2 text-lg font-semibold"
-                onClick={handleOpenWidget}
               >
                 {t.getStarted}
                 <ArrowRight className="h-5 w-5" />
-              </button>
+              </a>
             </div>
           </div>
         </Container>
@@ -550,13 +552,15 @@ export default function HowItWorks() {
             <p className="text-xl mb-8 opacity-90">
               {t.tryDescription}
             </p>
-            <button
-              onClick={handleOpenWidget}
+            <a
+              href="https://app.sondos-ai.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-white text-[#3d2daa] hover:bg-gray-100 px-10 py-4 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-all inline-flex items-center gap-2"
             >
               {t.getStarted}
               <ArrowRight className="h-5 w-5" />
-            </button>
+            </a>
           </div>
         </Container>
       </Section>

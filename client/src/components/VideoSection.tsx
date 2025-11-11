@@ -7,7 +7,7 @@ export default function VideoSection() {
   })
 
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-10 md:py-12 bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4">
         <div
           ref={ref}
@@ -17,7 +17,7 @@ export default function VideoSection() {
             ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
           `}
         >
-          <div className="w-full lg:w-[85%] xl:w-[80%]">
+          <div className="w-full md:w-[85%] lg:w-[70%] xl:w-[65%]">
             <video
               src="/sonsodv1.mp4"
               controls
